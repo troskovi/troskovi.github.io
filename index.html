@@ -703,6 +703,11 @@ html[data-theme] .entries-table tr.nr-row td, html[data-theme] .entries-table tr
 .to-top.show{ opacity:1; transform:none; pointer-events:auto; }
 .to-top:active{ background:var(--bg-elevated); }
 /* v43: broj kursa od 6+ znakova (npr. 0,0025) sitnije, da uvek stane u kvadrat od 54 px bez obzira na font telefona */
+/* v44: dnevnik grešaka (modul dnevnik-gresaka) */
+.err-count{ display:block; margin:6px auto 0; padding:4px 12px; border-radius:12px; border:1px solid var(--line); background:none; color:#E5484D; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.err-row{ border-top:1px solid var(--line); padding:9px 2px; }
+.err-meta{ font-size:11px; color:var(--text-dim); }
+.err-msg{ font-size:13px; color:var(--text); margin-top:3px; word-break:break-word; }
 .hd-rate .hr-v.hr-v-md{ font-size:13.5px; letter-spacing:-.2px; }
 .hd-rate .hr-v.hr-v-sm{ font-size:12px; letter-spacing:-.2px; }
 
@@ -907,6 +912,10 @@ const I18N = {
     ai_format_off: 'poslednji AI unos: obrazac odgovora nije prihvaćen, korišćen rezervni način.',
     ai_format_reason: 'razlog',
     version_label: 'verzija',
+    errlog_title: 'dnevnik grešaka', errlog_empty: 'Nema zabeleženih grešaka.', errlog_hint: 'Greške koje se dese na ovom telefonu. Kad nešto ne radi kako treba, dodirni „Kopiraj“ i nalepi tekst u čet sa Claude-om.',
+    errlog_copy: 'Kopiraj', errlog_clear: 'Obriši dnevnik', errlog_copy_title: 'Troškovi — dnevnik grešaka', errlog_copied: 'Dnevnik je kopiran — nalepi ga u čet.',
+    errlog_copy_failed: 'Kopiranje nije uspelo.', errlog_clear_q: 'Obrisati dnevnik grešaka?', errlog_clear_yes: 'Da, obriši', errlog_cleared: 'Dnevnik je obrisan.',
+    errlog_where_app: 'aplikacija', errlog_where_save: 'čuvanje',
     found_label: 'pronađeno', undo: 'korak nazad', redo: 'korak napred',
     hd_project: 'Projekat', hd_search: 'Pretraži', hd_currency: 'Valuta', hd_sort: 'Sortiraj', hd_receipt: 'Račun',
     base_row: 'Obračun u', base_title: 'obračunska valuta', rate_row: 'Kurs', no_rate: 'nema kurs', enter_rate: 'upiši kurs ›', sw_delete: 'Izbriši', rate_last: 'poslednji upisan kurs:', cat_title: 'po kategorijama', cat_none: 'Nema stavki sa kursom.', cat_per_day: 'prosek po danu', chat_q1: 'koliko sam potrošio na hranu?', chat_q2: 'koji je moj najveći trošak?', chat_q3: 'koliko trošim po danu?',
@@ -985,7 +994,7 @@ const I18N = {
     server_timeout: 'server nije odgovorio na vreme (20 sekundi). proveri internet i probaj ponovo.',
     cannot_connect_ai: 'ne mogu da se povežem sa AI servisom:',
     gemini_busy: 'Google AI je trenutno preopterećen. Aplikacija je pokušala 4 puta, i sa rezervnim modelom. Probaj ponovo za par minuta.',
-    gemini_rate_limited: 'Google AI je trenutno odbio zahtev zbog ograničenja broja zahteva na tvom nalogu. Sačekaj malo pa probaj ponovo.',
+    gemini_rate_limited: 'Google AI je odbio zahtev (429 – ograničenje na tvom nalogu, i na rezervnom modelu).', google_msg: 'Poruka Google-a:',
     attach_photo: 'dodaj fotografiju računa',
     attach_camera: 'kamera',
     attach_gallery: 'galerija',
@@ -1080,6 +1089,10 @@ const I18N = {
     ai_format_off: 'last AI entry: response template not accepted, fallback used.',
     ai_format_reason: 'reason',
     version_label: 'version',
+    errlog_title: 'error log', errlog_empty: 'No errors recorded.', errlog_hint: 'Errors that happened on this phone. When something does not work right, tap “Copy” and paste the text into the chat with Claude.',
+    errlog_copy: 'Copy', errlog_clear: 'Clear log', errlog_copy_title: 'Expenses — error log', errlog_copied: 'The log is copied — paste it into the chat.',
+    errlog_copy_failed: 'Copying failed.', errlog_clear_q: 'Clear the error log?', errlog_clear_yes: 'Yes, clear', errlog_cleared: 'The log is cleared.',
+    errlog_where_app: 'app', errlog_where_save: 'saving',
     found_label: 'found', undo: 'undo', redo: 'redo',
     hd_project: 'Project', hd_search: 'Search', hd_currency: 'Currency', hd_sort: 'Sort', hd_receipt: 'Receipt',
     base_row: 'Totals in', base_title: 'totals currency', rate_row: 'Rate', no_rate: 'no rate', enter_rate: 'enter rate ›', sw_delete: 'Delete', rate_last: 'last entered rate:', cat_title: 'by category', cat_none: 'No items with a rate.', cat_per_day: 'average per day', chat_q1: 'how much did I spend on food?', chat_q2: 'what is my biggest expense?', chat_q3: 'how much do I spend per day?',
@@ -1158,7 +1171,7 @@ const I18N = {
     server_timeout: 'the server didn\'t respond in time (20 seconds). check your internet and try again.',
     cannot_connect_ai: 'could not connect to the AI service:',
     gemini_busy: 'Google AI is overloaded right now. The app tried 4 times, including a backup model. Try again in a few minutes.',
-    gemini_rate_limited: 'Google AI refused the request because of your account\'s request limit. Wait a little and try again.',
+    gemini_rate_limited: 'Google AI refused the request (429 – a limit on your account, also on the backup model).', google_msg: 'Google says:',
     attach_photo: 'add receipt photo',
     attach_camera: 'camera',
     attach_gallery: 'gallery',
@@ -1312,7 +1325,7 @@ const THEMES = [
 ];
 function getTheme(){
   const v = lsGet('troskovi:theme');
-  return (v && THEMES.some(x=>x.id===v.value)) ? v.value : 'klasicna';
+  return (v && THEMES.some(x=>x.id===v.value)) ? v.value : 'ponoc';
 }
 function themeName(id){
   const th = THEMES.find(x=>x.id===id) || THEMES.find(x=>x.id==='klasicna');
@@ -1613,7 +1626,9 @@ async function loadAll(){
 /* v34: lsSet vraća null kad upis ne uspe (pun prostor, zabrana) — ranije se to tiho gutalo: trošak se video na ekranu,
    a posle zatvaranja nestajao. Sada odmah crveno upozorenje (najviše jednom u 4 s). */
 let _saveFailAt = 0;
-function warnSaveFailed(){ const n = Date.now(); if(n - _saveFailAt < 4000) return; _saveFailAt = n; showBanner(t('save_failed')); }
+/* MODUL bekap-bezbednost v1 (Troškovi je izvor; ostalo: lsSet, persistChecked, shareBackup, storagePersisted) */
+function warnSaveFailed(){ const n = Date.now(); if(n - _saveFailAt < 4000) return; _saveFailAt = n; showBanner(t('save_failed')); logError(t('errlog_where_save'), t('save_failed')); }
+function saveFailActive(){ return Date.now() - _saveFailAt < 6000; }
 function persistChecked(key, val){ if(lsSet(key, val)===null){ warnSaveFailed(); return false; } return true; }
 function persistProjects(){ persistChecked('troskovi:projects', JSON.stringify(projects)); }
 function persistLastProject(){ lsSet('troskovi:lastProjectId', currentProjectId); }
@@ -1629,7 +1644,60 @@ function loadProjectData(pid){
 }
 function persistEntries(){ persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 43; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 44; /* svaka objava: +1, i isti broj u linku ?v=N */
+/* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
+   ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
+const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
+function getErrLog(){ try{ const v = localStorage.getItem(ERRLOG_KEY); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function logError(where, msg){
+  try{
+    const list = getErrLog();
+    list.unshift({ at: new Date().toISOString(), v: APP_VERSION, where: String(where||''), msg: String(msg||'').slice(0,400) });
+    localStorage.setItem(ERRLOG_KEY, JSON.stringify(list.slice(0, ERRLOG_MAX)));
+  }catch(e){}
+  try{ updateErrBadge(); }catch(e){}
+}
+window.addEventListener('error', (e)=>{
+  if(!e || !e.message) return;
+  const f = e.filename ? ' — '+String(e.filename).split('/').pop().split('?')[0]+':'+e.lineno : '';
+  logError(t('errlog_where_app'), e.message + f);
+});
+window.addEventListener('unhandledrejection', (e)=>{
+  const r = e && e.reason; logError(t('errlog_where_app'), (r && r.message) ? r.message : String(r));
+});
+function greskeRec(n){
+  if(resolveAppLanguage()!=='sr-RS') return n===1 ? 'error' : 'errors';
+  const d=n%10, s=n%100; if(d===1 && s!==11) return 'greška'; if(d>=2 && d<=4 && (s<12 || s>14)) return 'greške'; return 'grešaka';
+}
+function errBadgeHtml(){ const n = getErrLog().length; return n ? '<button class="err-count" id="errCount" onclick="openSettingsSub(\'errlog\')">'+n+' '+greskeRec(n)+'</button>' : ''; }
+function updateErrBadge(){ const v = document.getElementById('appVersionLabel'); if(v) v.innerHTML = t('version_label')+' '+APP_VERSION+errBadgeHtml(); }
+function errTimeText(iso){ const d = new Date(iso), p = n=>String(n).padStart(2,'0'); return p(d.getDate())+'.'+p(d.getMonth()+1)+'. '+p(d.getHours())+':'+p(d.getMinutes()); }
+function errLogText(){ return getErrLog().map(x=> errTimeText(x.at)+' · v'+x.v+' · '+x.where+'\n'+x.msg).join('\n\n'); }
+function errLogBodyHtml(){
+  const list = getErrLog();
+  if(!list.length) return '<div class="settings-hint">'+t('errlog_empty')+'</div>';
+  return '<div class="settings-hint" style="padding-bottom:10px;">'+t('errlog_hint')+'</div>'+
+    '<div class="modal-actions" style="margin-bottom:6px;"><button class="save-btn" id="errCopyBtn" onclick="copyErrLog()">'+t('errlog_copy')+'</button><button class="cancel-btn" id="errClearBtn" onclick="clearErrLog()">'+t('errlog_clear')+'</button></div>'+
+    list.map(x=>'<div class="err-row"><div class="err-meta">'+escapeHtml(errTimeText(x.at)+' · v'+x.v+' · '+x.where)+'</div><div class="err-msg">'+escapeHtml(x.msg)+'</div></div>').join('');
+}
+function copyErrLog(){
+  const txt = t('errlog_copy_title')+'\n\n'+errLogText();
+  const ok = ()=> showBanner(t('errlog_copied'), 'info');
+  const fallback = ()=>{
+    const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:-1000px;opacity:0;';
+    document.body.appendChild(ta); ta.select(); let done = false; try{ done = document.execCommand('copy'); }catch(e){}
+    ta.remove(); if(done) ok(); else showBanner(t('errlog_copy_failed'));
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+}
+function clearErrLog(){
+  showConfirmModal(t('errlog_clear_q'), ()=>{
+    try{ localStorage.removeItem(ERRLOG_KEY); }catch(e){}
+    updateErrBadge(); const bd = document.querySelector('#settingsModal .set-body'); if(bd) bd.innerHTML = errLogBodyHtml();
+    showBanner(t('errlog_cleared'), 'info');
+  }, t('errlog_clear_yes'));
+}
+
 function getApiKey(){ const k = lsGet('app:apiKey'); return k ? k.value : ''; }
 function setApiKey(key){ lsSet('app:apiKey', key); }
 /* ishod poslednjeg AI unosa: koji oblik zahteva je server prihvatio i zašto je odbio ostale */
@@ -1782,16 +1850,18 @@ function createProject(name, language){
 /* v9: obaveštenje gore (po uzoru na Stanje guma v4), bez „Vrati“ (Zoranova odluka 12.10.).
    Stoji ms (4 s, posle čuvanja/izmene 5 s, greška 6 s) i samo nestane; dodir ga ne zatvara i propušta dodir.
    Ako vreme istekne dok je prst na ekranu, čeka da se prst podigne. Dok stoji, ekran se spusti za visinu obaveštenja. */
+/* MODUL obavestenja v1 (renderNote prilagođen: --note-h, setHdBottom, polje za unos) */
 let _note = null, _noteTimer = null, _noteWait = false, _ptrDown = 0;
 function showNote(msg, opt){
   opt = opt || {};
+  if(!opt.warn && typeof saveFailActive==='function' && saveFailActive()) return;   /* ne prekrivati „NIJE SAČUVANO!“ */
   _note = { text: String(msg), warn: !!opt.warn };
   clearTimeout(_noteTimer); _noteWait = false;
   _noteTimer = setTimeout(noteTimeUp, opt.ms || (opt.warn ? 6000 : 4000));
   renderNote();
 }
 function showBanner(msg, type){ showNote(msg, { warn: (type||'error')!=='info' }); }
-function noteTimeUp(){ if(_ptrDown > 0){ _noteWait = true; return; } hideNote(); }
+function noteTimeUp(){ if(_ptrDown > 0){ _noteWait = true; _noteTimer = setTimeout(()=>{ _ptrDown = 0; hideNote(); }, 4000); return; } hideNote(); }
 function hideNote(){ _note = null; clearTimeout(_noteTimer); _noteWait = false; renderNote(); }
 function renderNote(){
   const top = document.getElementById('noteTop'); if(!top) return;
@@ -2101,7 +2171,7 @@ const AI_MODEL_KEY = 'troskovi:aiModel';
 function aiModelId(){ const v = lsGet(AI_MODEL_KEY); return (v && aidnModel(v.value)) ? v.value : AIDN_MODELS[0].id; }
 function aiModels(){ const m = aiModelId(); return [m, (AIDN_MODELS.find(x=>x.id !== m) || {}).id]; }
 function pickAiModel(id){ if(!aidnModel(id)) return; lsSet(AI_MODEL_KEY, id); openSettingsSub('ai'); }
-/* MODUL gemini v3 */
+/* MODUL gemini v6 */
 /* izvor: Arhiva v173–174 (brzina AI, probano na telefonu 20.10.2026.); v3: Troškovi v40 (20.10.2026.)
 Isti poziv kao v1: geminiFetch([glavni, rezervni], body, timeoutMs[, think[, log]]) → Response u obliku generateContent
 (resp.ok / resp.status / resp.json()), pa ostatak aplikacije ostaje isti. Greške kroz geminiHttpError.
@@ -2125,6 +2195,7 @@ function geminiErrorText(body){
   return String(body||'');
 }
 function geminiHttpError(status, body){
+  logError('Gemini', status+': '+geminiErrorText(body).slice(0,200));   /* dnevnik-gresaka */
   if(status===401) return new Error('Google nije prihvatio ključ (401 - neautorizovan). Proveri da li si ključ tačno nalepio u Podešavanjima, ili napravi nov ključ na aistudio.google.com.');
   if(status===400 && /API key/i.test(body)) return new Error('Gemini API ključ nije važeći. Proveri ga u Podešavanjima.');
   return new Error('Gemini greška ('+status+'): '+geminiErrorText(body).slice(0,200));
@@ -2146,7 +2217,7 @@ function geminiCollect(txt){
   if(!frames.length) return null;
   const er = frames.find(f=>f.error);
   if(er) return {error:er.error};
-  let text = '', finish = '', usage = null, pf = null, cand = false;
+  let text = '', finish = '', usage = null, pf = null, cand = false, gm = null;
   frames.forEach(f=>{
     if(f.promptFeedback) pf = f.promptFeedback;
     if(f.usageMetadata) usage = f.usageMetadata;
@@ -2154,9 +2225,11 @@ function geminiCollect(txt){
     if(!c) return;
     cand = true;
     if(c.finishReason) finish = c.finishReason;
+    if(c.groundingMetadata) gm = c.groundingMetadata;   /* v4 */
     ((c.content || {}).parts || []).forEach(p=>{ if(typeof p.text === 'string' && !p.thought) text += p.text; });
   });
   const data = {candidates:cand ? [{content:{role:'model', parts:[{text}]}, finishReason:finish}] : [], usageMetadata:usage || {}};
+  if(gm && data.candidates[0]) data.candidates[0].groundingMetadata = gm;
   if(pf) data.promptFeedback = pf;
   return {data};
 }
@@ -2196,7 +2269,8 @@ async function geminiAttempt(model, bodyStr, key, ctl, idleMs, onFirst){
     return {st:'N', msg:e && e.message};
   }finally{ clearTimeout(idle); }
 }
-function geminiFetch(models, body, timeoutMs, think, log){
+function geminiFetch(models, body, timeoutMs, think, log, opts){
+  opts = opts || {};
   const key = getApiKey();
   const queue = [[models[0],0],[models[1],0],[models[0],1000],[models[1],2000]].filter(x=>x[0]);
   const cache = {};
@@ -2206,7 +2280,7 @@ function geminiFetch(models, body, timeoutMs, think, log){
     if(think && think[m]) b = Object.assign({}, body, {generationConfig:Object.assign({}, body.generationConfig || {}, {thinkingConfig:{thinkingLevel:think[m]}})});
     return (cache[m] = JSON.stringify(b));
   };
-  const hedgeMs = models[1] && !(think && think[models[0]]) ? GEMINI_HEDGE_MS + Math.round(bodyFor(models[0]).length / 1048576 * GEMINI_HEDGE_PER_MB) : 0;
+  const hedgeMs = (models[1] || opts.hedgeSame) && !(think && think[models[0]]) ? (opts.hedgeMs || GEMINI_HEDGE_MS) + Math.round(bodyFor(models[0]).length / 1048576 * GEMINI_HEDGE_PER_MB) : 0;
   return new Promise((resolve, reject)=>{
     let next = 0, pending = 0, tries = 0, done = false, lastErr = null, hardErr = null, netMsg = '', pauseTm = null, hedgeTm = null;
     const live = new Map(), dead = new Set();   /* ctl → {m, t0, first} */
@@ -2222,8 +2296,10 @@ function geminiFetch(models, body, timeoutMs, think, log){
     const end = ()=>{
       const e = hardErr || lastErr;
       if(e && e.st !== 'T') return finish(()=>{
-        if(e.st === 429 && !hardErr) reject(new Error(t('gemini_rate_limited')));
-        else if(GEMINI_RETRY_STATUS.indexOf(e.st) >= 0 && !hardErr) reject(new Error(t('gemini_busy').replace('4', tries)));
+        /* v5: uz našu poruku ide i tačan tekst Google-a (pouka Apoteka v57: 429 nije uvek „sačekaj malo“) */
+        const gt = e.txt ? ' ' + t('google_msg') + ' ' + geminiErrorText(e.txt).slice(0, 220) : '';
+        if(e.st === 429 && !hardErr) reject(new Error(t('gemini_rate_limited') + gt));
+        else if(GEMINI_RETRY_STATUS.indexOf(e.st) >= 0 && !hardErr) reject(new Error(t('gemini_busy').replace('4', tries) + gt));
         else { e.res.geminiModel = e.m; resolve(e.res); }
       });
       if(e) return finish(()=>reject(new Error(t('server_timeout'))));
@@ -2232,7 +2308,7 @@ function geminiFetch(models, body, timeoutMs, think, log){
     async function run(m){
       const idx = tries++, ctl = new AbortController(), me = {m, t0:Date.now(), first:false};
       live.set(ctl, me);
-      if(idx === 0 && hedgeMs) hedgeTm = setTimeout(()=>{ hedgeTm = null; if(!done && next === 1) start(false); }, hedgeMs);
+      if(idx === 0 && hedgeMs) hedgeTm = setTimeout(()=>{ hedgeTm = null; if(done || next !== 1) return; if(opts.hedgeSame){ pending++; run(models[0]); } else start(false); }, hedgeMs);
       const r = await geminiAttempt(m, bodyFor(m), key, ctl, timeoutMs, ()=>{ me.first = true; if(idx === 0 && hedgeTm){ clearTimeout(hedgeTm); hedgeTm = null; } });
       live.delete(ctl); pending--;
       if(done || r.st === 'X') return;
@@ -2256,7 +2332,7 @@ function geminiFetch(models, body, timeoutMs, think, log){
       if(!pending) end();
     }
     start(false);
-  });
+  }).catch(err=>{ logError('Gemini', err && err.message ? err.message : err); throw err; });   /* dnevnik-gresaka */
 }
 
 async function callGeminiForExpenses(contentPart, isAudio, isImage, jobName){
@@ -2443,8 +2519,10 @@ function refocusInput(){
    odmah iznad polja za unos; bez animacije. */
 /* v42: vidi se cela grupa poslednje stavke sa redom „ukupno“; ako je to poslednja grupa, ekran ide skroz dole. */
 function scrollToLastEntry(){
-  if(!entries.length) return;
-  const id = entries[entries.length-1].id;
+  if(entries.length) scrollToEntry(entries[entries.length-1].id, true);
+}
+/* v44: i posle unosa vidi se cela grupa stavke sa redom „ukupno“; poslednja grupa → ekran skroz dole (kao v42 pri otvaranju) */
+function scrollToEntry(id, instant){
   setTimeout(()=>{
     const row = document.getElementById('entry-'+id);
     const block = row && row.closest('.group-block');
@@ -2457,18 +2535,11 @@ function scrollToLastEntry(){
       const bbH = bottomBar ? bottomBar.offsetHeight : 0;
       targetY = window.scrollY + block.getBoundingClientRect().bottom - (window.innerHeight - bbH) + 14;
     }
-    window.scrollTo({ top: Math.max(0, Math.min(maxY, targetY)), behavior: 'instant' });
-  }, 80);
-}
-function scrollToEntry(id, instant){
-  setTimeout(()=>{
-    const row = document.getElementById('entry-'+id);
-    if(!row) return;
-    const bottomBar = document.querySelector('.bottom-bar');
-    const bottomBarHeight = bottomBar ? bottomBar.offsetHeight : 0;
-    const rowRect = row.getBoundingClientRect();
-    const targetY = window.scrollY + rowRect.bottom - (window.innerHeight - bottomBarHeight) + 14;
-    window.scrollTo({ top: Math.max(0, targetY), behavior: instant ? 'instant' : 'smooth' });
+    /* duga grupa: sama stavka ne sme da ode ispod zaglavlja */
+    const top = document.querySelector('.topbar');
+    const rowLimit = window.scrollY + row.getBoundingClientRect().top - (top ? top.getBoundingClientRect().bottom : 0) - 8;
+    targetY = Math.min(targetY, rowLimit);
+    window.scrollTo({ top: Math.max(0, Math.min(maxY, targetY)), behavior: instant ? 'instant' : 'smooth' });
   }, 80);
 }
 async function submitManualText(){
@@ -3476,12 +3547,12 @@ function renderSettingsTiles(){
     settingsTile(ic('✨','sSpark'), t('tile_ai'), (getApiKey() ? t('key_status_set') : t('key_status_missing'))+' · '+aidnModel(aiModelId()).name, "openSettingsSub('ai')")+
     settingsTile(ic('♻️','sRestore'), t('tr_tile'), trashTileSub(), "openSettingsSub('trash')")+
     settingsTile(ic('📖','sBook'), t('guide_tile'), t('guide_sub'), "openSettingsSub('guide')")+
-    '<div class="settings-hint" id="appVersionLabel" style="text-align:center; padding-top:16px;">'+t('version_label')+' '+APP_VERSION+'</div>'+
+    '<div class="settings-hint" id="appVersionLabel" style="text-align:center; padding-top:16px;">'+t('version_label')+' '+APP_VERSION+errBadgeHtml()+'</div>'+
     '</div>';
   m.scrollTop = 0;
 }
 /* v12: korisničko uputstvo (Podešavanja → uputstvo), kao u Arhivi: naslovi koji se otvaraju dodirom */
-const GUIDE = { 'sr-RS': [["Unos troška", "Dodirni polje dole i upiši trošak, ili ga izgovori preko mikrofona na tastaturi, npr. „kafa 300 dinara“ ili „gorivo 6200 i parking 900“. Dok pišeš, polje se raširi do zaglavlja; dodir van polja ili korak nazad ga zatvara. Prazno polje se skupi u jedan red drugim dodirom, strelicom ili tasterom obriši, a tastatura ostaje otvorena.", "Strelica ili taster Enter šalje tekst. AI izdvaja opis, iznos, valutu i kategoriju; više troškova u jednoj rečenici postaju posebne stavke. Datum je današnji, osim kad ga kažeš (npr. „juče“ ili „10. oktobra“).", "Trošak se čuva odmah, a gore piše šta je sačuvano; nova stavka u spisku kratko zasija. Tastatura ostaje otvorena za sledeći unos. Ako isti trošak već postoji u projektu, aplikacija prvo pita da li da ga doda ponovo."], ["Slika računa", "Kvadrat „Račun“ u zaglavlju nudi kameru, galeriju ili fajl (slika ili PDF). Izabrana slika se vidi iznad polja za unos; možeš dopisati napomenu i dodirnuti strelicu.", "AI čita stavke i datum sa računa. Kad pojedinačne stavke nisu čitljive, uzima ukupan iznos kao jednu stavku."], ["Ispravka i brisanje", "Dodir na stavku otvara „izmeni stavku“ preko celog ekrana: datum, opis, iznos, valuta, kategorija i napomena. Datum koji ne postoji (npr. 32.10.) se ne čuva: polje pocrveni i gore piše upozorenje. Strelice ↶ ↷ gore vraćaju kucanje reč po reč. Ispod polja „kategorija“ su postojeće kategorije projekta za dodir. „sačuvaj“ čuva izmenu, „otkaži“ ili korak nazad izlazi bez izmene.", "Crvena kanta briše stavku: prvo pita, pa stavka ide u korpu, odakle može da se vrati. Isto radi i prevlačenje stavke ulevo u spisku: zdesna uklizi crveno „Izbriši“ (telefon kratko zazuji kad ostane otvoreno); dodir na stavku ga samo skloni."], ["Zaglavlje", "Gore je naziv projekta (dodir otvara sve projekte), datum projekta („od 13.09.2026“; dodir otvara „podaci o projektu“, gde se menja) i ⚙ za Podešavanja.", "Ispod su kvadrati: Projekat (nov projekat), Pretraži, Valuta, Sortiraj i Račun. Kartica „ukupno“ pokazuje zbir projekta i broj stavki; dodir na nju otvara zbir po kategorijama (iznos i procenat, za vreme pretrage samo pronađeno) i prosek po danu."], ["Projekti", "Dodir na naziv projekta otvara sve projekte preko celog ekrana; gore je pretraga po nazivu, a dodir na projekat ga otvara. Nov projekat praviš kvadratom „Projekat“.", "Dug pritisak na projekat ga označava i otvara traku izbora sa tri dugmeta: „izmeni“ (naziv i datum projekta, kad je izabran tačno jedan), „izvezi“ (JSON fajl izabranih) i „obriši“ (ide u korpu). ✕ prekida izbor."], ["Valute i kurs", "Svaki projekat ima obračunsku valutu: sve stavke i zbirovi su krupno u njoj, a originalni iznos sitno ispod, kad je u drugoj valuti.", "Prozor „Valuta“ menja obračunsku valutu i za svaku stranu valutu iz stavki ima jedan kurs, za ceo projekat. Kurs se upisuje kao „1 strana valuta = koliko obračunske“ (npr. 1 HUF = 0,30 RSD).", "Kad nekoj valuti nedostaje kurs, kvadrat „Valuta“, njen red u prozoru Valuta i svaka njena stavka dobijaju zlatni okvir, a „upiši kurs ›“ vodi pravo na upis; kad se kurs upiše, vraćaju se u boju teme. Ispod zbira piše „+ N stavki bez kursa ›“. Polje za kurs nove valute je prazno; ispod je predlog „poslednji upisan kurs“ (iz bilo kog projekta, sa datumom) — dodir ga upisuje u polje, a važi tek kad pritisneš „sačuvaj“. Kvadrat „Valuta“ pokazuje valutu kojoj nedostaje kurs, a inače poslednju menjanu."], ["Pretraga i sortiranje", "Kvadrat „Pretraži“ otvara polje za reč (npr. „kafa“). Dok pretraga traje, kartica „ukupno“ pokazuje zbir samo pronađenih stavki. ✕ ili brisanje reči vraća ukupno projekta.", "Kvadrat „Sortiraj“ ređa stavke po datumu (uz datum piše i dan, npr. „pon 12.10.“), po kategoriji ili po nazivu.", "Kad otvoriš aplikaciju ili promeniš projekat, spisak stoji na poslednjoj unetoj stavci, zajedno sa zbirom njenog dana (ili kategorije), iznad polja za unos. Kad se spisak pomeri naniže, iznad polja se pojavi okrugla strelica: dodir vraća na vrh spiska."], ["AI čet", "Dugme sa oblačićem dole levo otvara razgovor sa AI. Pitaj bilo šta o troškovima svih projekata, npr. „koliko sam potrošio na hranu?“, ili dodirni jedno od gotovih pitanja.", "AI može da predloži izmenu (dodaj, izmeni ili obriši stavku), ali je ne radi sam: predlog primenjuješ tek kad ga potvrdiš. Obrisano iz četa takođe ide u korpu."], ["Obaveštenja", "Posle svake radnje gore se pojavi obaveštenje. Kvačica znači da je urađeno, a crveni znak „!“ da nešto treba proveriti (npr. nema interneta ili ključa).", "Obaveštenje posle par sekundi samo nestane; dodir ga ne zatvara, pa za to vreme možeš normalno da radiš. Dok stoji, ekran je spušten, ne zaklonjen."], ["Korpa", "Obrisani troškovi i projekti idu u korpu (Podešavanja → korpa) i tamo čekaju zadati broj dana (podrazumevano 30), a zatim se trajno brišu pri otvaranju aplikacije.", "Dodir na stavku u korpi je označava; dole se pojave „Vrati“ i „Obriši trajno“. Projekat se vraća sa svim stavkama i kursevima. Trošak se vraća u svoj projekat, a ako taj projekat više ne postoji, u otvoren projekat.", "„isprazni korpu“ trajno briše sve. Trajno brisanje uvek još jednom pita."], ["Rezervna kopija", "Podaci se čuvaju samo u Chrome-u na ovom telefonu: kad se u Chrome-u obrišu podaci sajta troskovi.github.io, podaci nestaju. Zato redovno čuvaj rezervnu kopiju.", "Podešavanja → rezervna kopija: „podeli kopiju“ otvara meni za deljenje, pa kopiju jednim dodirom pošalješ u Google Drive ili mejlom, da ne ostane samo na ovom telefonu. „izvezi“ preuzima isti fajl u Preuzimanja, a „uvezi“ ga vraća. Kad prođe zadati broj dana bez kopije (podrazumevano 7), na vrhu se pojavi crvena traka-podsetnik.", "Korpa i Gemini ključ ne idu u rezervnu kopiju.", "Aplikacija traži od Chrome-a trajno čuvanje podataka; da li je odobreno, piše na dnu ekrana rezervne kopije. Ako upis u memoriju telefona ikad ne uspe (npr. pun prostor), odmah se pojavi crveno upozorenje „NIJE SAČUVANO!“."], ["Excel", "Podešavanja → Excel: izvoz otvorenog projekta u Excel tabelu, ili uvoz tabele u ovaj ili u nov projekat. Red sa datumom koji ne postoji ili nije prepoznat dobija današnji datum, a obaveštenje posle uvoza kaže koliko je takvih."], ["Ostala podešavanja", "Podešavanja imaju dve grupe: „ovaj projekat“ (podaci o projektu, Excel, obriši projekat) i „aplikacija · svi projekti“ (sve ostalo). Podaci o projektu: naziv i datum projekta (datum koji ne postoji se ne čuva). Jezik aplikacije: automatski po telefonu, srpski ili engleski; važi za celu aplikaciju i sve projekte, a na tom jeziku su i opisi troškova koje piše AI. Tema: pet izgleda, promena se vidi odmah.", "AI obrada: Gemini API ključ (pravi se besplatno na aistudio.google.com, Get API key, i čuva samo na ovom telefonu; bez ključa unos glasom, tekstom i slikom ne radi), izbor modela, trošak i poslednje obrade. Izabrani model radi sve AI poslove. Uz Flash-Lite, ako za 3 sekunde ne počne da odgovara, uskače i 3.8 Flash; 3.8 Flash prvo razmišlja, pa se čeka, a Flash-Lite uskače samo ako on javi grešku ili ne odgovori.", "Na dnu Podešavanja piše broj verzije aplikacije."]], 'en-US': [["Adding an expense", "Tap the field at the bottom and type an expense, or dictate it with the keyboard microphone, e.g. “coffee 3 euros” or “fuel 60 and parking 9”. While you type, the field grows up to the header; tapping outside it or going back closes it. An empty field shrinks back to one line with a second tap, the arrow or the delete key, and the keyboard stays open.", "The arrow or the Enter key sends the text. AI picks out the description, amount, currency and category; several expenses in one sentence become separate items. The date is today, unless you say one (e.g. “yesterday” or “October 10”).", "The expense is saved right away and a notice at the top says what was saved; the new item briefly glows in the list. The keyboard stays open for the next entry. If the same expense already exists in the project, the app first asks whether to add it again."], ["Receipt photo", "The “Receipt” square in the header offers the camera, the gallery or a file (image or PDF). The chosen image is shown above the input field; you can add a note and tap the arrow.", "AI reads the items and the date from the receipt. When single items are not readable, it takes the total as one item."], ["Editing and deleting", "Tapping an item opens “edit item” on the full screen: date, description, amount, currency, category and note. A date that does not exist (e.g. Oct 32) is not saved: the field turns red and a warning appears at the top. The ↶ ↷ arrows at the top undo typing word by word. Below the “category” field are the project’s existing categories to tap. “save” saves the change, “cancel” or going back leaves without changes.", "The red bin deletes the item: it asks first, then the item goes to the trash, where it can be restored. Swiping an item left in the list does the same: a red “Delete” slides in from the right (the phone buzzes briefly when it stays open); tapping the item just hides it."], ["Header", "At the top are the project name (tap to open all projects), the project date (“since 13.09.2026”; tap to open “project details”, where it is changed) and ⚙ for Settings.", "Below are the squares: Project (new project), Search, Currency, Sort and Receipt. The “total” card shows the project total and the number of items; tapping it opens totals by category (amount and percentage, only the found items while searching) and the average per day."], ["Projects", "Tapping the project name opens all projects on the full screen; search by name is at the top, and tapping a project opens it. Make a new project with the “Project” square.", "Long-press a project to select it and open the selection bar: “edit” (project name and date, when exactly one is selected), “export” (a JSON file of the selected) and “delete” (goes to the trash). ✕ ends the selection."], ["Currencies and rates", "Every project has an accounting currency: all items and totals are shown large in it, with the original amount small below when it is in another currency.", "The “Currency” window changes the accounting currency and has one rate for each foreign currency in the items, for the whole project. Enter the rate as “1 foreign currency = how much of the accounting currency” (e.g. 1 HUF = 0.30 RSD).", "When a currency has no rate, the “Currency” square, its row in the Currency window and each of its items get a gold frame, and “enter rate ›” goes straight to entering it; once the rate is entered they return to the theme colour. Below the total it says “+ N items without rate ›”. The rate field for a new currency is empty; below it is a “last entered rate” suggestion (from any project, with its date) — tapping it fills the field, and it applies only after “save”. The “Currency” square shows the currency missing a rate, otherwise the one changed last."], ["Search and sorting", "The “Search” square opens a field for a word (e.g. “coffee”). While searching, the “total” card shows the sum of the found items only. ✕ or clearing the word brings back the project total.", "The “Sort” square orders items by date (with the weekday, e.g. “Mon 12.10.”), by category or by name.", "When you open the app or switch projects, the list shows the last item you entered together with the total of its day (or category), above the input field. When the list is scrolled down, a round arrow appears above the input field: tap it to go back to the top."], ["AI chat", "The speech-bubble button at the bottom left opens a chat with AI. Ask anything about the expenses of all projects, e.g. “how much did I spend on food?”, or tap one of the ready questions.", "AI can suggest a change (add, edit or delete an item), but never makes it on its own: a suggestion is applied only when you confirm it. Items deleted from the chat also go to the trash."], ["Notices", "After every action a notice appears at the top. A check mark means it is done, a red “!” that something needs checking (e.g. no internet or no key).", "The notice disappears on its own after a few seconds; tapping does not close it, so you can keep working. While it is shown, the screen moves down instead of being covered."], ["Trash", "Deleted expenses and projects go to the trash (Settings → trash) and wait there for the set number of days (30 by default), after which they are deleted for good when the app opens.", "Tapping an item in the trash selects it; “Restore” and “Delete forever” appear at the bottom. A project is restored with all its items and rates. An expense goes back to its project, or to the open project if its project no longer exists.", "“empty trash” deletes everything for good. Deleting for good always asks once more."], ["Backup", "Data is stored only in Chrome on this phone: clearing the site data of troskovi.github.io in Chrome removes it. That is why you should save a backup regularly.", "Settings → backup: “share backup” opens the share menu, so one tap sends the backup to Google Drive or by email and it does not stay only on this phone. “export” downloads the same file to Downloads, and “import” restores it. When the set number of days passes without a backup (7 by default), a red reminder bar appears at the top.", "The trash and the Gemini key are not in the backup.", "The app asks Chrome to keep its data permanently; whether that was granted is shown at the bottom of the backup screen. If saving to phone storage ever fails (e.g. storage full), a red “NOT SAVED!” warning appears right away."], ["Excel", "Settings → Excel: export the open project to an Excel sheet, or import a sheet into this project or a new one. A row with a date that does not exist or is not recognized gets today’s date, and the notice after the import says how many there were."], ["Other settings", "Settings have two groups: “this project” (project details, Excel, delete project) and “app · all projects” (everything else). Project details: project name and date (a date that does not exist is not saved). App language: automatic by phone, Serbian or English; it applies to the whole app and all projects, and AI writes the expense descriptions in it. Theme: five looks, the change shows right away.", "AI processing: the Gemini API key (made for free at aistudio.google.com, Get API key, and stored only on this phone; without a key, voice, text and photo entry do not work), model choice, cost and recent jobs. The chosen model does all AI work. With Flash-Lite, if it does not start answering in 3 seconds, 3.8 Flash steps in too; 3.8 Flash thinks first, so the app waits for it, and Flash-Lite steps in only if it reports an error or does not answer.", "The app version number is at the bottom of Settings."]] };
+const GUIDE = { 'sr-RS': [["Unos troška", "Dodirni polje dole i upiši trošak, ili ga izgovori preko mikrofona na tastaturi, npr. „kafa 300 dinara“ ili „gorivo 6200 i parking 900“. Dok pišeš, polje se raširi do zaglavlja; dodir van polja ili korak nazad ga zatvara. Prazno polje se skupi u jedan red drugim dodirom, strelicom ili tasterom obriši, a tastatura ostaje otvorena.", "Strelica ili taster Enter šalje tekst. AI izdvaja opis, iznos, valutu i kategoriju; više troškova u jednoj rečenici postaju posebne stavke. Datum je današnji, osim kad ga kažeš (npr. „juče“ ili „10. oktobra“).", "Trošak se čuva odmah, a gore piše šta je sačuvano; nova stavka u spisku kratko zasija. Tastatura ostaje otvorena za sledeći unos. Ako isti trošak već postoji u projektu, aplikacija prvo pita da li da ga doda ponovo."], ["Slika računa", "Kvadrat „Račun“ u zaglavlju nudi kameru, galeriju ili fajl (slika ili PDF). Izabrana slika se vidi iznad polja za unos; možeš dopisati napomenu i dodirnuti strelicu.", "AI čita stavke i datum sa računa. Kad pojedinačne stavke nisu čitljive, uzima ukupan iznos kao jednu stavku."], ["Ispravka i brisanje", "Dodir na stavku otvara „izmeni stavku“ preko celog ekrana: datum, opis, iznos, valuta, kategorija i napomena. Datum koji ne postoji (npr. 32.10.) se ne čuva: polje pocrveni i gore piše upozorenje. Strelice ↶ ↷ gore vraćaju kucanje reč po reč. Ispod polja „kategorija“ su postojeće kategorije projekta za dodir. „sačuvaj“ čuva izmenu, „otkaži“ ili korak nazad izlazi bez izmene.", "Crvena kanta briše stavku: prvo pita, pa stavka ide u korpu, odakle može da se vrati. Isto radi i prevlačenje stavke ulevo u spisku: zdesna uklizi crveno „Izbriši“ (telefon kratko zazuji kad ostane otvoreno); dodir na stavku ga samo skloni."], ["Zaglavlje", "Gore je naziv projekta (dodir otvara sve projekte), datum projekta („od 13.09.2026“; dodir otvara „podaci o projektu“, gde se menja) i ⚙ za Podešavanja.", "Ispod su kvadrati: Projekat (nov projekat), Pretraži, Valuta, Sortiraj i Račun. Kartica „ukupno“ pokazuje zbir projekta i broj stavki; dodir na nju otvara zbir po kategorijama (iznos i procenat, za vreme pretrage samo pronađeno) i prosek po danu."], ["Projekti", "Dodir na naziv projekta otvara sve projekte preko celog ekrana; gore je pretraga po nazivu, a dodir na projekat ga otvara. Nov projekat praviš kvadratom „Projekat“.", "Dug pritisak na projekat ga označava i otvara traku izbora sa tri dugmeta: „izmeni“ (naziv i datum projekta, kad je izabran tačno jedan), „izvezi“ (JSON fajl izabranih) i „obriši“ (ide u korpu). ✕ prekida izbor."], ["Valute i kurs", "Svaki projekat ima obračunsku valutu: sve stavke i zbirovi su krupno u njoj, a originalni iznos sitno ispod, kad je u drugoj valuti.", "Prozor „Valuta“ menja obračunsku valutu i za svaku stranu valutu iz stavki ima jedan kurs, za ceo projekat. Kurs se upisuje kao „1 strana valuta = koliko obračunske“ (npr. 1 HUF = 0,30 RSD).", "Kad nekoj valuti nedostaje kurs, kvadrat „Valuta“, njen red u prozoru Valuta i svaka njena stavka dobijaju zlatni okvir, a „upiši kurs ›“ vodi pravo na upis; kad se kurs upiše, vraćaju se u boju teme. Ispod zbira piše „+ N stavki bez kursa ›“. Polje za kurs nove valute je prazno; ispod je predlog „poslednji upisan kurs“ (iz bilo kog projekta, sa datumom) — dodir ga upisuje u polje, a važi tek kad pritisneš „sačuvaj“. Kvadrat „Valuta“ pokazuje valutu kojoj nedostaje kurs, a inače poslednju menjanu."], ["Pretraga i sortiranje", "Kvadrat „Pretraži“ otvara polje za reč (npr. „kafa“). Dok pretraga traje, kartica „ukupno“ pokazuje zbir samo pronađenih stavki. ✕ ili brisanje reči vraća ukupno projekta.", "Kvadrat „Sortiraj“ ređa stavke po datumu (uz datum piše i dan, npr. „pon 12.10.“), po kategoriji ili po nazivu.", "Kad otvoriš aplikaciju, promeniš projekat ili uneseš trošak, spisak stoji na poslednjoj unetoj stavci, zajedno sa zbirom njenog dana (ili kategorije), iznad polja za unos. Kad se spisak pomeri naniže, iznad polja se pojavi okrugla strelica: dodir vraća na vrh spiska."], ["AI čet", "Dugme sa oblačićem dole levo otvara razgovor sa AI. Pitaj bilo šta o troškovima svih projekata, npr. „koliko sam potrošio na hranu?“, ili dodirni jedno od gotovih pitanja.", "AI može da predloži izmenu (dodaj, izmeni ili obriši stavku), ali je ne radi sam: predlog primenjuješ tek kad ga potvrdiš. Obrisano iz četa takođe ide u korpu."], ["Obaveštenja", "Posle svake radnje gore se pojavi obaveštenje. Kvačica znači da je urađeno, a crveni znak „!“ da nešto treba proveriti (npr. nema interneta ili ključa).", "Obaveštenje posle par sekundi samo nestane; dodir ga ne zatvara, pa za to vreme možeš normalno da radiš. Dok stoji, ekran je spušten, ne zaklonjen."], ["Korpa", "Obrisani troškovi i projekti idu u korpu (Podešavanja → korpa) i tamo čekaju zadati broj dana (podrazumevano 30), a zatim se trajno brišu pri otvaranju aplikacije.", "Dodir na stavku u korpi je označava; dole se pojave „Vrati“ i „Obriši trajno“. Projekat se vraća sa svim stavkama i kursevima. Trošak se vraća u svoj projekat, a ako taj projekat više ne postoji, u otvoren projekat.", "„isprazni korpu“ trajno briše sve. Trajno brisanje uvek još jednom pita."], ["Rezervna kopija", "Podaci se čuvaju samo u Chrome-u na ovom telefonu: kad se u Chrome-u obrišu podaci sajta troskovi.github.io, podaci nestaju. Zato redovno čuvaj rezervnu kopiju.", "Podešavanja → rezervna kopija: „podeli kopiju“ otvara meni za deljenje, pa kopiju jednim dodirom pošalješ u Google Drive ili mejlom, da ne ostane samo na ovom telefonu. „izvezi“ preuzima isti fajl u Preuzimanja, a „uvezi“ ga vraća. Kad prođe zadati broj dana bez kopije (podrazumevano 7), na vrhu se pojavi crvena traka-podsetnik.", "Korpa i Gemini ključ ne idu u rezervnu kopiju.", "Aplikacija traži od Chrome-a trajno čuvanje podataka; da li je odobreno, piše na dnu ekrana rezervne kopije. Ako upis u memoriju telefona ikad ne uspe (npr. pun prostor), odmah se pojavi crveno upozorenje „NIJE SAČUVANO!“."], ["Excel", "Podešavanja → Excel: izvoz otvorenog projekta u Excel tabelu, ili uvoz tabele u ovaj ili u nov projekat. Red sa datumom koji ne postoji ili nije prepoznat dobija današnji datum, a obaveštenje posle uvoza kaže koliko je takvih."], ["Ostala podešavanja", "Podešavanja imaju dve grupe: „ovaj projekat“ (podaci o projektu, Excel, obriši projekat) i „aplikacija · svi projekti“ (sve ostalo). Podaci o projektu: naziv i datum projekta (datum koji ne postoji se ne čuva). Jezik aplikacije: automatski po telefonu, srpski ili engleski; važi za celu aplikaciju i sve projekte, a na tom jeziku su i opisi troškova koje piše AI. Tema: pet izgleda, promena se vidi odmah.", "AI obrada: Gemini API ključ (pravi se besplatno na aistudio.google.com, Get API key, i čuva samo na ovom telefonu; bez ključa unos glasom, tekstom i slikom ne radi), izbor modela, trošak i poslednje obrade. Izabrani model radi sve AI poslove. Uz Flash-Lite, ako za 3 sekunde ne počne da odgovara, uskače i 3.8 Flash; 3.8 Flash prvo razmišlja, pa se čeka, a Flash-Lite uskače samo ako on javi grešku ili ne odgovori.", "Na dnu Podešavanja piše broj verzije aplikacije. Ako se na telefonu desi greška, ispod verzije se pojavi crveno „N greške“: dodir otvara dnevnik grešaka, a „Kopiraj“ ga kopira da ga pošalješ."]], 'en-US': [["Adding an expense", "Tap the field at the bottom and type an expense, or dictate it with the keyboard microphone, e.g. “coffee 3 euros” or “fuel 60 and parking 9”. While you type, the field grows up to the header; tapping outside it or going back closes it. An empty field shrinks back to one line with a second tap, the arrow or the delete key, and the keyboard stays open.", "The arrow or the Enter key sends the text. AI picks out the description, amount, currency and category; several expenses in one sentence become separate items. The date is today, unless you say one (e.g. “yesterday” or “October 10”).", "The expense is saved right away and a notice at the top says what was saved; the new item briefly glows in the list. The keyboard stays open for the next entry. If the same expense already exists in the project, the app first asks whether to add it again."], ["Receipt photo", "The “Receipt” square in the header offers the camera, the gallery or a file (image or PDF). The chosen image is shown above the input field; you can add a note and tap the arrow.", "AI reads the items and the date from the receipt. When single items are not readable, it takes the total as one item."], ["Editing and deleting", "Tapping an item opens “edit item” on the full screen: date, description, amount, currency, category and note. A date that does not exist (e.g. Oct 32) is not saved: the field turns red and a warning appears at the top. The ↶ ↷ arrows at the top undo typing word by word. Below the “category” field are the project’s existing categories to tap. “save” saves the change, “cancel” or going back leaves without changes.", "The red bin deletes the item: it asks first, then the item goes to the trash, where it can be restored. Swiping an item left in the list does the same: a red “Delete” slides in from the right (the phone buzzes briefly when it stays open); tapping the item just hides it."], ["Header", "At the top are the project name (tap to open all projects), the project date (“since 13.09.2026”; tap to open “project details”, where it is changed) and ⚙ for Settings.", "Below are the squares: Project (new project), Search, Currency, Sort and Receipt. The “total” card shows the project total and the number of items; tapping it opens totals by category (amount and percentage, only the found items while searching) and the average per day."], ["Projects", "Tapping the project name opens all projects on the full screen; search by name is at the top, and tapping a project opens it. Make a new project with the “Project” square.", "Long-press a project to select it and open the selection bar: “edit” (project name and date, when exactly one is selected), “export” (a JSON file of the selected) and “delete” (goes to the trash). ✕ ends the selection."], ["Currencies and rates", "Every project has an accounting currency: all items and totals are shown large in it, with the original amount small below when it is in another currency.", "The “Currency” window changes the accounting currency and has one rate for each foreign currency in the items, for the whole project. Enter the rate as “1 foreign currency = how much of the accounting currency” (e.g. 1 HUF = 0.30 RSD).", "When a currency has no rate, the “Currency” square, its row in the Currency window and each of its items get a gold frame, and “enter rate ›” goes straight to entering it; once the rate is entered they return to the theme colour. Below the total it says “+ N items without rate ›”. The rate field for a new currency is empty; below it is a “last entered rate” suggestion (from any project, with its date) — tapping it fills the field, and it applies only after “save”. The “Currency” square shows the currency missing a rate, otherwise the one changed last."], ["Search and sorting", "The “Search” square opens a field for a word (e.g. “coffee”). While searching, the “total” card shows the sum of the found items only. ✕ or clearing the word brings back the project total.", "The “Sort” square orders items by date (with the weekday, e.g. “Mon 12.10.”), by category or by name.", "When you open the app, switch projects or add an expense, the list shows the last item you entered together with the total of its day (or category), above the input field. When the list is scrolled down, a round arrow appears above the input field: tap it to go back to the top."], ["AI chat", "The speech-bubble button at the bottom left opens a chat with AI. Ask anything about the expenses of all projects, e.g. “how much did I spend on food?”, or tap one of the ready questions.", "AI can suggest a change (add, edit or delete an item), but never makes it on its own: a suggestion is applied only when you confirm it. Items deleted from the chat also go to the trash."], ["Notices", "After every action a notice appears at the top. A check mark means it is done, a red “!” that something needs checking (e.g. no internet or no key).", "The notice disappears on its own after a few seconds; tapping does not close it, so you can keep working. While it is shown, the screen moves down instead of being covered."], ["Trash", "Deleted expenses and projects go to the trash (Settings → trash) and wait there for the set number of days (30 by default), after which they are deleted for good when the app opens.", "Tapping an item in the trash selects it; “Restore” and “Delete forever” appear at the bottom. A project is restored with all its items and rates. An expense goes back to its project, or to the open project if its project no longer exists.", "“empty trash” deletes everything for good. Deleting for good always asks once more."], ["Backup", "Data is stored only in Chrome on this phone: clearing the site data of troskovi.github.io in Chrome removes it. That is why you should save a backup regularly.", "Settings → backup: “share backup” opens the share menu, so one tap sends the backup to Google Drive or by email and it does not stay only on this phone. “export” downloads the same file to Downloads, and “import” restores it. When the set number of days passes without a backup (7 by default), a red reminder bar appears at the top.", "The trash and the Gemini key are not in the backup.", "The app asks Chrome to keep its data permanently; whether that was granted is shown at the bottom of the backup screen. If saving to phone storage ever fails (e.g. storage full), a red “NOT SAVED!” warning appears right away."], ["Excel", "Settings → Excel: export the open project to an Excel sheet, or import a sheet into this project or a new one. A row with a date that does not exist or is not recognized gets today’s date, and the notice after the import says how many there were."], ["Other settings", "Settings have two groups: “this project” (project details, Excel, delete project) and “app · all projects” (everything else). Project details: project name and date (a date that does not exist is not saved). App language: automatic by phone, Serbian or English; it applies to the whole app and all projects, and AI writes the expense descriptions in it. Theme: five looks, the change shows right away.", "AI processing: the Gemini API key (made for free at aistudio.google.com, Get API key, and stored only on this phone; without a key, voice, text and photo entry do not work), model choice, cost and recent jobs. The chosen model does all AI work. With Flash-Lite, if it does not start answering in 3 seconds, 3.8 Flash steps in too; 3.8 Flash thinks first, so the app waits for it, and Flash-Lite steps in only if it reports an error or does not answer.", "The app version number is at the bottom of Settings. If an error happens on the phone, a red “N errors” appears below it: tap it to open the error log, and “Copy” copies it so you can send it."]] };
 function guideHtml(){
   const secs = GUIDE[resolveAppLanguage()] || GUIDE['sr-RS'];
   return '<div class="settings-hint guide-intro">'+t('guide_intro')+'</div>'+
@@ -3557,6 +3628,9 @@ function openSettingsSub(which){
         '<span class="t-check">'+(x.id===am?'✓':'')+'</span></button>').join('')+
       '<div class="settings-hint" style="padding-top:0;">'+t('ai_model_hint')+'</div>'+
       aiDnevnikHtml();
+  } else if(which==='errlog'){
+    title = t('errlog_title');
+    body = errLogBodyHtml();
   } else if(which==='guide'){
     title = t('guide_tile');
     body = guideHtml();
@@ -4179,6 +4253,9 @@ document.getElementById('toTopBtn').onclick = ()=>{ document.getElementById('toT
 window.addEventListener('scroll', toTopSync, {passive:true});
 window.addEventListener('resize', toTopSync);
 document.addEventListener('focusin', toTopSync); document.addEventListener('focusout', toTopSync);
+/* v44: nov korisnik dobija Ponoć (stavke 48+ px, Androidova najmanja dodirna površina); ko već ima podatke a temu nije
+   birao, ostaje na Klasičnoj koju je do sada video. */
+try{ if(!lsGet('troskovi:theme') && lsGet('troskovi:projects')) lsSet('troskovi:theme', 'klasicna'); }catch(e){}
 applyTheme(getTheme());
 try{ history.scrollRestoration = 'manual'; }catch(e){}
 loadAll();
