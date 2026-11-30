@@ -1,4 +1,4 @@
-const CACHE_NAME = 'troskovi-cache-v44';
+const CACHE_NAME = 'troskovi-cache-v45';
 const FILES_TO_CACHE = [
   './index.html',
   './manifest.json',

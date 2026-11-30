@@ -705,6 +705,7 @@ html[data-theme] .entries-table tr.nr-row td, html[data-theme] .entries-table tr
 /* v43: broj kursa od 6+ znakova (npr. 0,0025) sitnije, da uvek stane u kvadrat od 54 px bez obzira na font telefona */
 /* v44: dnevnik grešaka (modul dnevnik-gresaka) */
 .err-count{ display:block; margin:6px auto 0; padding:4px 12px; border-radius:12px; border:1px solid var(--line); background:none; color:#E5484D; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+#settingsModal .err-count, #settingsModal .modal-actions button{ font-family:inherit; }
 .err-row{ border-top:1px solid var(--line); padding:9px 2px; }
 .err-meta{ font-size:11px; color:var(--text-dim); }
 .err-msg{ font-size:13px; color:var(--text); margin-top:3px; word-break:break-word; }
@@ -1644,7 +1645,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 44; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 45; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
