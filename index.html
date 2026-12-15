@@ -73,23 +73,7 @@
 
   .topbar{ position:sticky; top:0; z-index:10; background:var(--bg); padding:12px 12px 6px; border-bottom:1px solid var(--line); }
   .tb-row{ display:flex; align-items:stretch; gap:7px; min-width:0; }
-  .tb-half{ flex:1 1 50%; min-width:0; display:flex; align-items:center; }
-
-  .project-switch{ display:flex; align-items:center; gap:6px; background:var(--bg-card); border-radius:12px; padding:10px 11px; cursor:pointer; border:1px solid var(--line); width:100%; min-width:0; }
-  .project-switch .name{ font-size:14.5px; font-weight:700; color:var(--blue-deep); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 auto; font-family:var(--font-title); }
-  .proj-date-inline{ font-size:10.5px; color:var(--text-dim); font-weight:600; flex:none; border-left:1px solid var(--line); padding-left:6px; margin-left:2px; }
-  .project-switch .chev{ color:var(--text-dim); font-size:12px; margin-left:auto; flex:none; }
   .icon-btn{ width:36px; height:36px; border-radius:10px; background:var(--bg-card); border:1px solid var(--line); color:var(--blue-deep); font-size:14px; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none; }
-
-  .view-toggle{ display:flex; gap:3px; background:var(--bg-card); border-radius:9px; padding:2px; border:1px solid var(--line); width:100%; height:36px; }
-  .view-toggle button{ flex:1; border:none; background:transparent; padding:0 3px; font-size:11px; font-weight:700; color:var(--text-dim); border-radius:7px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .view-toggle button.active{ background:var(--accent); color:var(--on-accent); }
-  .cur-toggle{ display:flex; gap:3px; background:var(--bg-card); border-radius:9px; padding:2px; border:1px solid var(--line); flex:none; height:36px; }
-  .cur-toggle button{ border:none; background:transparent; padding:0 7px; font-size:10px; font-weight:700; color:var(--text-dim); border-radius:6px; cursor:pointer; }
-  .cur-toggle button.active{ background:var(--gold); color:var(--on-gold); }
-
-  .rate-row{ display:flex; align-items:center; gap:6px; width:100%; }
-  .rate-icon-btn{ width:36px; height:36px; border-radius:10px; border:1px solid var(--gold-deep); background:var(--rate-bg); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; flex:none; line-height:1.15; gap:0; padding:0 2px; text-align:center; }
 
   /* v3: zaglavlje po uzoru na Arhivu — red naziva između dve linije + kvadratne ikonice sa natpisom */
   .hd-row{ display:flex; align-items:center; gap:8px; height:46px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); min-width:0; }
@@ -112,13 +96,10 @@
   .pick-row .pv{ color:var(--text-dim); font-size:14px; white-space:nowrap; }
   .pick-row .pv.acc{ color:var(--hd-acc, var(--blue-deep)); font-weight:600; }
   .pick-row .ok{ color:var(--hd-acc, var(--blue-deep)); font-weight:700; font-size:17px; }
-  .pick-row .cur-toggle button{ padding:0 12px; font-size:13px; }
-  .rate-icon-btn .ri-ic{ font-size:8px; color:var(--gold-deep); font-weight:700; }
-  .rate-icon-btn .ri-val{ font-size:12px; font-weight:800; color:var(--gold-deep); }
   .tr2-total{ width:100%; text-align:right; background:var(--accent); border-radius:10px; padding:7px 12px; position:relative; overflow:hidden; }
   .tr2-total .tr2-proj{ display:none; }
   .tr2-left{ display:contents; }
-  .icon-btn svg, .plus-btn svg, .send-btn svg{ display:none; }
+  .icon-btn svg, .send-btn svg{ display:none; }
   .tr2-total .tr2-label{ display:block; font-size:8.5px; color:var(--total-label); text-transform:uppercase; letter-spacing:0.3px; position:relative; }
   .tr2-total .tr2-val{ display:block; font-size:16px; font-weight:800; color:var(--total-val); font-family:var(--font-num); position:relative; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
@@ -155,8 +136,6 @@
   /* donja traka: gore polje za unos preko cele širine, dole 💬 | široko dugme za slanje | + */
   .entry-row-actions{ gap:12px; }
   .bottom-bar .entry-row-actions .send-btn{ flex:1 1 auto; width:auto; border-radius:999px; }
-  .plus-btn{ width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--bg-card); color:var(--blue-deep); font-size:22px; font-weight:600; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none; line-height:1; }
-  .chat-btn{ font-size:18px; border-color:var(--chat-soft-line); background:var(--chat-soft); }
 
   .chat-overlay{ position:fixed; inset:0; background:var(--surface); z-index:40; display:flex; flex-direction:column; }
   .chat-header{ display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line); flex:none; }
@@ -209,9 +188,6 @@
   .proj-item{ display:flex; align-items:center; gap:10px; padding:13px 12px; border-radius:12px; margin-bottom:6px; background:var(--bg-card); cursor:pointer; border:1px solid var(--line); }
   .proj-item.active{ border:1.5px solid var(--gold); background:var(--warm); }
   .proj-item .pname{ flex:1; font-size:15px; font-weight:600; }
-
-  .settings-section{ margin-bottom:20px; }
-  .settings-section-label{ font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px; padding:0 4px 7px; }
   .settings-card{ background:var(--bg-card); border-radius:13px; border:1px solid var(--line); overflow:hidden; }
   /* MODUL ai-dnevnik v1 (css; --ink → --text, --ink-dim → --text-dim, --danger → --coral) */
   .ai-set-lbl{ font-size:12px; color:var(--text-dim); margin:18px 4px 8px; text-transform:lowercase; }
@@ -235,8 +211,6 @@
   .settings-row .row-label{ flex:1; font-size:14px; font-weight:600; color:var(--text); }
   .settings-row .row-label small{ display:block; font-size:12px; font-weight:400; color:var(--text-dim); margin-top:2px; }   /* v46 */
   .settings-row .chevron{ color:var(--text-dim); font-size:13px; flex:none; }
-  .settings-danger-row{ color:var(--coral); }
-  .settings-danger-row .row-label{ color:var(--coral); }
   .settings-hint{ font-size:11px; color:var(--text-dim); padding:8px 4px 0; line-height:1.5; }
   .modal-backdrop.settings-screen{ background:var(--bg); }
   .modal-backdrop.settings-screen .modal{ inset:0; top:0; left:0; transform:none; width:100%; max-width:none; height:100%; max-height:none; border-radius:0; padding:0 0 calc(24px + env(safe-area-inset-bottom)); background:var(--bg); }
@@ -289,20 +263,9 @@ html[data-theme="banka"]{
 }
 [data-theme="banka"] .num, [data-theme="banka"] td.col-amt{ font-variant-numeric:lining-nums tabular-nums; }
 [data-theme="banka"] .topbar{ background:rgba(246,245,241,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:none; padding:14px 14px 8px; }
-[data-theme="banka"] .project-switch{ border:none; background:transparent; padding:4px 2px; }
-[data-theme="banka"] .project-switch .name{ font-size:22px; font-weight:600; letter-spacing:-.2px; color:var(--blue-deep); }
-[data-theme="banka"] .proj-date-inline{ font-size:11.5px; border:1px solid var(--line); background:#fff; border-radius:20px; padding:5px 10px; font-weight:600; }
-[data-theme="banka"] .project-switch .chev{ display:none; }
 [data-theme="banka"] .icon-btn{ width:40px; height:40px; border-radius:50%; background:#fff; border:1px solid var(--line); box-shadow:0 1px 2px rgba(14,39,71,.06); }
-[data-theme="banka"] .icon-btn .ic-emoji, [data-theme="banka"] .plus-btn .ic-emoji, [data-theme="banka"] .send-btn .ic-emoji{ display:none; }
-[data-theme="banka"] .icon-btn svg, [data-theme="banka"] .plus-btn svg, [data-theme="banka"] .send-btn svg{ display:block; }
-[data-theme="banka"] .view-toggle{ background:#EAE6DC; border:none; border-radius:22px; padding:3px; height:38px; }
-[data-theme="banka"] .view-toggle button{ border-radius:19px; font-size:12px; font-weight:600; color:#6B6F78; }
-[data-theme="banka"] .view-toggle button.active{ background:#fff; color:var(--blue-deep); box-shadow:0 1px 3px rgba(14,39,71,.15); }
-[data-theme="banka"] .cur-toggle{ background:#EAE6DC; border:none; border-radius:22px; padding:3px; height:38px; }
-[data-theme="banka"] .cur-toggle button{ border-radius:19px; font-size:11px; padding:0 9px; }
-[data-theme="banka"] .cur-toggle button.active{ background:var(--gold); }
-[data-theme="banka"] .rate-icon-btn{ width:38px; height:38px; border-radius:50%; background:#fff; border:1px solid var(--gold); }
+[data-theme="banka"] .icon-btn .ic-emoji, [data-theme="banka"] .send-btn .ic-emoji{ display:none; }
+[data-theme="banka"] .icon-btn svg, [data-theme="banka"] .send-btn svg{ display:block; }
 /* glavna kartica */
 [data-theme="banka"] .tr2-total{
   margin-top:4px; border-radius:16px; padding:10px 16px; text-align:left; display:flex; align-items:center; gap:10px;
@@ -334,7 +297,6 @@ html[data-theme="banka"]{
 [data-theme="banka"] tr.total-row td.col-amt{ font-size:17px !important; color:var(--gold-deep); }
 /* donja traka */
 [data-theme="banka"] .bottom-bar{ left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:8px; border:1px solid rgba(230,225,214,.9); border-radius:34px; background:rgba(255,255,255,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 12px 30px -12px rgba(14,39,71,.35); }
-[data-theme="banka"] .plus-btn{ width:44px; height:44px; background:#F4F1EA; border:none; color:var(--blue-deep); }
 [data-theme="banka"] .entry-input-wrap{ background:#F4F1EA; border:none; }
 [data-theme="banka"] .send-btn{ width:50px; height:50px; background:linear-gradient(140deg,#16365F,#0E2747); box-shadow:inset 0 0 0 1px rgba(212,178,110,.5); color:#E8CE92; }
 
@@ -350,20 +312,9 @@ html[data-theme="crna"]{
 }
 [data-theme="crna"] .num, [data-theme="crna"] td.col-amt{ font-variant-numeric:lining-nums tabular-nums; }
 [data-theme="crna"] .topbar{ background:rgba(27,27,30,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:none; padding:14px 14px 8px; }
-[data-theme="crna"] .project-switch{ border:none; background:transparent; padding:4px 2px; }
-[data-theme="crna"] .project-switch .name{ font-size:22px; font-weight:600; color:#F1ECE1; }
-[data-theme="crna"] .proj-date-inline{ font-size:11.5px; border:1px solid #3A3A40; background:#26262A; border-radius:20px; padding:5px 10px; color:#A8A399; }
-[data-theme="crna"] .project-switch .chev{ display:none; }
 [data-theme="crna"] .icon-btn{ width:40px; height:40px; border-radius:50%; background:#26262A; border:1px solid #3A3A40; color:var(--gold-deep); }
-[data-theme="crna"] .icon-btn .ic-emoji, [data-theme="crna"] .plus-btn .ic-emoji, [data-theme="crna"] .send-btn .ic-emoji{ display:none; }
-[data-theme="crna"] .icon-btn svg, [data-theme="crna"] .plus-btn svg, [data-theme="crna"] .send-btn svg{ display:block; }
-[data-theme="crna"] .view-toggle, [data-theme="crna"] .cur-toggle{ background:#26262A; border:1px solid #34343A; border-radius:22px; padding:3px; height:38px; }
-[data-theme="crna"] .view-toggle button, [data-theme="crna"] .cur-toggle button{ border-radius:19px; font-weight:600; color:#8E8A82; }
-[data-theme="crna"] .view-toggle button{ font-size:12px; }
-[data-theme="crna"] .view-toggle button.active{ background:#3A3A40; color:var(--gold-deep); }
-[data-theme="crna"] .cur-toggle button.active{ background:var(--gold); color:#1B1B1E; }
-[data-theme="crna"] .rate-icon-btn{ width:38px; height:38px; border-radius:50%; background:#26262A; border:1px solid var(--gold); }
-[data-theme="crna"] .rate-icon-btn .ri-ic, [data-theme="crna"] .rate-icon-btn .ri-val{ color:var(--gold-deep); }
+[data-theme="crna"] .icon-btn .ic-emoji, [data-theme="crna"] .send-btn .ic-emoji{ display:none; }
+[data-theme="crna"] .icon-btn svg, [data-theme="crna"] .send-btn svg{ display:block; }
 [data-theme="crna"] .tr2-total{
   margin-top:4px; border-radius:16px; padding:10px 16px; text-align:left; display:flex; align-items:center; gap:10px;
   background:
@@ -391,7 +342,6 @@ html[data-theme="crna"]{
 [data-theme="crna"] tr.total-row td{ background:#1F1F23; color:var(--gold-deep); border-top:1px solid rgba(205,178,122,.3); font-size:13px; font-weight:600; padding:11px 16px; }
 [data-theme="crna"] tr.total-row td.col-amt{ font-size:17px !important; color:var(--gold-deep); }
 [data-theme="crna"] .bottom-bar{ left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:8px; border:1px solid #34343A; border-radius:34px; background:rgba(38,38,42,.9); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 14px 30px -10px rgba(0,0,0,.8); }
-[data-theme="crna"] .plus-btn{ background:#303035; border:none; color:var(--gold-deep); }
 [data-theme="crna"] .entry-input-wrap{ background:#303035; border:none; }
 [data-theme="crna"] .send-btn{ width:50px; height:50px; background:linear-gradient(160deg,#E4CD98,#B8995C); color:#1B1B1E; }
 
@@ -407,19 +357,9 @@ html[data-theme="koza"]{
 }
 [data-theme="koza"] .num, [data-theme="koza"] td.col-amt{ font-variant-numeric:lining-nums tabular-nums; }
 [data-theme="koza"] .topbar{ background:var(--bg); border-bottom:none; padding:14px 14px 8px; }
-[data-theme="koza"] .project-switch{ border:none; background:transparent; padding:0 2px; }
-[data-theme="koza"] .project-switch .name{ font-size:32px; font-weight:700; color:var(--blue-deep); line-height:1.1; }
-[data-theme="koza"] .proj-date-inline{ font-family:"TR Serif",serif; font-size:14px; color:var(--text-dim); border-left:1px solid var(--line); }
-[data-theme="koza"] .project-switch .chev{ display:none; }
 [data-theme="koza"] .icon-btn{ width:40px; height:40px; border-radius:50%; background:var(--bg-card); border:1px solid var(--line); color:var(--blue-deep); }
-[data-theme="koza"] .icon-btn .ic-emoji, [data-theme="koza"] .plus-btn .ic-emoji, [data-theme="koza"] .send-btn .ic-emoji{ display:none; }
-[data-theme="koza"] .icon-btn svg, [data-theme="koza"] .plus-btn svg, [data-theme="koza"] .send-btn svg{ display:block; }
-[data-theme="koza"] .view-toggle, [data-theme="koza"] .cur-toggle{ background:#E4D9C2; border:none; border-radius:22px; padding:3px; height:38px; }
-[data-theme="koza"] .view-toggle button, [data-theme="koza"] .cur-toggle button{ border-radius:19px; font-weight:600; color:#7A6F5B; }
-[data-theme="koza"] .view-toggle button{ font-size:12px; }
-[data-theme="koza"] .view-toggle button.active{ background:var(--blue-deep); color:#EAD9AE; }
-[data-theme="koza"] .cur-toggle button.active{ background:var(--coral); color:#F4E6C8; }
-[data-theme="koza"] .rate-icon-btn{ width:38px; height:38px; border-radius:50%; background:var(--bg-card); border:1px solid var(--gold); }
+[data-theme="koza"] .icon-btn .ic-emoji, [data-theme="koza"] .send-btn .ic-emoji{ display:none; }
+[data-theme="koza"] .icon-btn svg, [data-theme="koza"] .send-btn svg{ display:block; }
 [data-theme="koza"] .tr2-total{
   margin-top:4px; border-radius:14px; padding:11px 18px; text-align:left; display:flex; align-items:center; gap:10px;
   background:
@@ -447,7 +387,6 @@ html[data-theme="koza"]{
 [data-theme="koza"] tr.total-row td{ background:#F1E8D4 !important; color:var(--coral); border-top:1px solid #D9CBAE; font-size:13px; font-weight:600; padding:10px 16px; }
 [data-theme="koza"] tr.total-row td.col-amt{ font-size:19px !important; color:var(--coral); }
 [data-theme="koza"] .bottom-bar{ left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:8px; border:1px solid #D9CDB4; border-radius:34px; background:rgba(248,243,232,.93); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 12px 26px -12px rgba(60,45,20,.45); }
-[data-theme="koza"] .plus-btn{ background:#EDE4D0; border:none; color:var(--blue-deep); }
 [data-theme="koza"] .entry-input-wrap{ background:#EDE4D0; border:none; }
 [data-theme="koza"] .send-btn{ width:50px; height:50px; background:var(--blue-deep); color:#EAD6A2; box-shadow:inset 0 0 0 2px #1F3A2E, inset 0 0 0 3.5px rgba(214,184,120,.6); }
 
@@ -472,21 +411,9 @@ html[data-theme="ponoc"]{
 }
 [data-theme="ponoc"] .num, [data-theme="ponoc"] td.col-amt{ font-variant-numeric:tabular-nums; }
 [data-theme="ponoc"] .topbar{ background:#000; border-bottom:1px solid var(--line); padding:12px 12px 10px; }
-[data-theme="ponoc"] .project-switch{ border:none; background:transparent; padding:2px; }
-[data-theme="ponoc"] .project-switch .name{ font-size:24px; font-weight:600; color:var(--text); letter-spacing:.2px; }
-[data-theme="ponoc"] .proj-date-inline{ font-family:var(--font-num); font-size:14px; font-weight:600; color:var(--text-dim); border-left:1px solid var(--line); }
-[data-theme="ponoc"] .project-switch .chev{ display:none; }
 [data-theme="ponoc"] .icon-btn{ width:40px; height:40px; border-radius:50%; background:var(--bg-elevated); border:1px solid var(--line); color:var(--gold); }
-[data-theme="ponoc"] .icon-btn .ic-emoji, [data-theme="ponoc"] .plus-btn .ic-emoji, [data-theme="ponoc"] .send-btn .ic-emoji{ display:none; }
-[data-theme="ponoc"] .icon-btn svg, [data-theme="ponoc"] .plus-btn svg, [data-theme="ponoc"] .send-btn svg{ display:block; }
-[data-theme="ponoc"] .view-toggle, [data-theme="ponoc"] .cur-toggle{ background:var(--bg-elevated); border:1px solid var(--line); border-radius:999px; padding:3px; height:38px; }
-[data-theme="ponoc"] .view-toggle button, [data-theme="ponoc"] .cur-toggle button{ border-radius:999px; font-weight:500; color:var(--text-dim); }
-[data-theme="ponoc"] .view-toggle button{ font-size:13px; padding:0 2px; }
-[data-theme="ponoc"] .cur-toggle button{ font-size:12px; padding:0 8px; }
-[data-theme="ponoc"] .view-toggle button.active, [data-theme="ponoc"] .cur-toggle button.active{ background:var(--g-grad); color:var(--on-accent); font-weight:600; box-shadow:var(--g-shine); }
-[data-theme="ponoc"] .rate-row .icon-btn, [data-theme="ponoc"] .rate-icon-btn{ width:36px; height:36px; }
-[data-theme="ponoc"] .rate-icon-btn{ border-radius:50%; background:var(--bg-elevated); border:1px solid #2F6B45; }
-[data-theme="ponoc"] .rate-icon-btn .ri-ic, [data-theme="ponoc"] .rate-icon-btn .ri-val{ color:var(--gold-deep); }
+[data-theme="ponoc"] .icon-btn .ic-emoji, [data-theme="ponoc"] .send-btn .ic-emoji{ display:none; }
+[data-theme="ponoc"] .icon-btn svg, [data-theme="ponoc"] .send-btn svg{ display:block; }
 /* ukupno: pločica u jednom redu */
 [data-theme="ponoc"] .tr2-total{ margin-top:4px; display:flex; align-items:center; gap:10px; text-align:left; padding:9px 16px; border-radius:14px;
   background:var(--card-shine), var(--bg-card); border:1px solid var(--line); box-shadow:0 3px 12px rgba(0,0,0,.4); }
@@ -514,25 +441,19 @@ html[data-theme="ponoc"]{
 [data-theme="ponoc"] tr.total-row td.col-amt{ font-size:20px !important; color:var(--gold-deep); }
 /* donja traka */
 [data-theme="ponoc"] .bottom-bar{ background:#000; border-top:1px solid var(--line); }
-[data-theme="ponoc"] .plus-btn{ background:var(--bg-elevated); border:1px solid var(--line); color:var(--gold); }
 [data-theme="ponoc"] .entry-input-wrap{ background:#000; border:1px solid var(--line); border-radius:999px; }
 [data-theme="ponoc"] .send-btn{ width:54px; height:54px; background:var(--g-grad); color:var(--on-accent); box-shadow:0 4px 12px rgba(0,0,0,.35), var(--g-shine); }
 /* sve van liste je crno kao pozadina: samo obrisi, boju imaju jedino pločice sa stavkama */
-[data-theme="ponoc"] .icon-btn, [data-theme="ponoc"] .rate-icon-btn, [data-theme="ponoc"] .view-toggle, [data-theme="ponoc"] .cur-toggle,
-[data-theme="ponoc"] .plus-btn, [data-theme="ponoc"] .plus-btn.chat-btn, [data-theme="ponoc"] .entry-input-wrap{ background:#000; }
+[data-theme="ponoc"] .icon-btn, [data-theme="ponoc"] .entry-input-wrap{ background:#000; }
 [data-theme="ponoc"] .tr2-total{ background:#000; box-shadow:none; }
-[data-theme="ponoc"] .view-toggle button{ font-size:12.5px; }
 /* prozori i dugmad u njima */
-[data-theme="ponoc"] .btn-save, [data-theme="ponoc"] .create-btn, [data-theme="ponoc"] .chat-action-confirm, [data-theme="ponoc"] .chat-bubble.user{ background:var(--g-grad); color:var(--on-accent); box-shadow:var(--g-shine); }
+ [data-theme="ponoc"] .create-btn, [data-theme="ponoc"] .chat-action-confirm, [data-theme="ponoc"] .chat-bubble.user{ background:var(--g-grad); color:var(--on-accent); box-shadow:var(--g-shine); }
 [data-theme="ponoc"] .modal, [data-theme="ponoc"] .set-tile, [data-theme="ponoc"] .theme-opt{ background:var(--card-shine), var(--bg-card); }
 
 /* kartica ukupnog iznosa u novim temama: levo "ukupno" + broj stavki, desno iznos */
 [data-theme="banka"] .tr2-left, [data-theme="crna"] .tr2-left, [data-theme="koza"] .tr2-left{ display:flex; flex-direction:column; min-width:0; position:relative; }
 /* red sa kursom/valutama/prikazom: da "kategorija" stane i kada su prikazana dugmad za valute */
-[data-theme="banka"] .rate-row .icon-btn, [data-theme="crna"] .rate-row .icon-btn, [data-theme="koza"] .rate-row .icon-btn,
-[data-theme="banka"] .rate-icon-btn, [data-theme="crna"] .rate-icon-btn, [data-theme="koza"] .rate-icon-btn{ width:36px; height:36px; }
-[data-theme="banka"] .view-toggle button, [data-theme="crna"] .view-toggle button, [data-theme="koza"] .view-toggle button{ font-size:11.5px; padding:0 2px; }
-[data-theme="banka"] .cur-toggle button, [data-theme="crna"] .cur-toggle button, [data-theme="koza"] .cur-toggle button{ padding:0 8px; }
+
 /* dopunski tokeni tema (površine, dugmad, prozori) */
 html[data-theme="banka"]{ --warm:#FBF8F1; --warm-line:#E6D6B0; --rate-bg:#FFFFFF; --accent:#0E2747; --on-accent:#fff; --on-gold:#fff; --chat-soft:#F4F1EA; --chat-soft-line:#E6E1D6; }
 html[data-theme="crna"]{ color-scheme:dark; --coral:#D0604A; --warm:#2A2721; --warm-line:#5A4E36; --rate-bg:#26262A; --accent:#CDB27A; --on-accent:#1B1B1E; --on-gold:#1B1B1E; --chat-soft:#303035; --chat-soft-line:#3A3A40; }
@@ -870,18 +791,8 @@ const I18N = {
     empty_project: 'nema unetih troškova u ovom projektu.',
     empty_project_hint: 'diktiraj ili ukucaj prvu stavku ispod.',
     total: 'ukupno',
-    exchange_rate_unknown: 'kurs?',
     no_search_results: 'nema stavki koje odgovaraju pretrazi',
     cancel: 'otkaži',
-    save_now: 'sačuvaj sad',
-    recognized_items: 'prepoznato',
-    review_and_save: 'stavki - proveri pa sačuvaj',
-    duplicate_exists: 'već postoji',
-    on_date: 'na',
-    possible_duplicate: 'moguć duplikat',
-    category_placeholder: 'kategorija',
-    cancel_all: 'otkaži sve',
-    save_all: 'sačuvaj sve',
     new_project: 'novi projekat',
     search: 'pretraga',
     settings: 'podešavanja',
@@ -893,7 +804,6 @@ const I18N = {
     project_name: 'naziv projekta',
     app_language: 'jezik aplikacije',
     save: 'sačuvaj',
-    section_data: 'podaci',
     export_project_excel: 'izvezi ovaj projekat u Excel',
     import_excel: 'uvezi iz Excela',
     excel_import_bad_columns: 'fajl ne izgleda kao izvoz iz ove aplikacije (nedostaju kolone opis/iznos).',
@@ -917,7 +827,6 @@ const I18N = {
     backup_reminder_never: 'Nikad nisi napravio rezervnu kopiju podataka.',
     backup_reminder_days: 'Prošlo je {n} dana od poslednje rezervne kopije.',
     backup_reminder_btn: 'izvezi bekap', backup_reminder_share: 'podeli kopiju',
-    section_ai_key: 'AI ključ',
     gemini_key_label: 'Google Gemini API ključ',
     save_key: 'sačuvaj ključ',
     delete: 'obriši',
@@ -939,7 +848,6 @@ const I18N = {
     base_row: 'Obračun u', base_title: 'obračunska valuta', rate_row: 'Kurs', no_rate: 'nema kurs', enter_rate: 'upiši kurs ›', sw_delete: 'Izbriši', rate_last: 'poslednji upisan kurs:', cat_title: 'po kategorijama', cat_none: 'Nema stavki sa kursom.', cat_per_day: 'prosek po danu', chat_q1: 'koliko sam potrošio na hranu?', chat_q2: 'koji je moj najveći trošak?', chat_q3: 'koliko trošim po danu?',
     rate_auto_hint: 'Kurs za drugu valutu se pojavi ovde sam, čim dodaš stavku u toj valuti.',
     sort_by_date: 'Po datumu', sort_by_category: 'Po kategoriji', sort_by_name: 'Po nazivu',
-    section_danger: 'opasna zona',
     delete_project: 'obriši projekat',
     back: 'nazad',
     tile_excel: 'Excel',
@@ -964,10 +872,6 @@ const I18N = {
     no: 'ne',
     rate_title: 'kurs valute',
     rate_how_much: 'koliko',
-    currency_pair_title: 'izaberi valute',
-    first_currency: 'prva valuta',
-    second_currency: 'druga valuta',
-    choose_diff_currencies: 'izaberi dve različite valute.',
     edit_entry_title: 'izmeni stavku',
     label_description: 'opis',
     label_amount: 'iznos',
@@ -982,7 +886,6 @@ const I18N = {
     projects_word: 'projekata',
     confirm_delete_projects: 'obrisati',
     confirm_delete_projects_end: 'izabranih projekata i sve njihove troškove?',
-    projects_deleted: 'projekata obrisano.',
     projects_title: 'projekti',
     search_projects_placeholder: '🔍 pretraži projekte...',
     long_press_hint: 'dug dodir na projekat: izmeni, izvezi ili obriši',
@@ -1017,8 +920,6 @@ const I18N = {
     attach_files: 'dokumenti',
     photo_selected: 'izabrana slika',
     remove_photo: 'ukloni',
-    view_by_name: 'naziv',
-    category_short: 'kat.',
     no_description_group: '(bez naziva)',
     ai_chat_title: 'pitaj AI o troškovima',
     ai_chat_placeholder: 'postavi pitanje o troškovima...',
@@ -1051,18 +952,8 @@ const I18N = {
     empty_project: 'no expenses entered in this project yet.',
     empty_project_hint: 'dictate or type the first item below.',
     total: 'total',
-    exchange_rate_unknown: 'rate?',
     no_search_results: 'no items match the search',
     cancel: 'cancel',
-    save_now: 'save now',
-    recognized_items: 'recognized',
-    review_and_save: 'items - review and save',
-    duplicate_exists: 'already exists',
-    on_date: 'on',
-    possible_duplicate: 'possible duplicate',
-    category_placeholder: 'category',
-    cancel_all: 'cancel all',
-    save_all: 'save all',
     new_project: 'new project',
     search: 'search',
     settings: 'settings',
@@ -1074,7 +965,6 @@ const I18N = {
     project_name: 'project name',
     app_language: 'app language',
     save: 'save',
-    section_data: 'data',
     export_project_excel: 'export this project to Excel',
     import_excel: 'import from Excel',
     excel_import_bad_columns: 'this file doesn\'t look like an export from this app (missing description/amount columns).',
@@ -1098,7 +988,6 @@ const I18N = {
     backup_reminder_never: 'You have never made a backup of your data.',
     backup_reminder_days: '{n} days have passed since the last backup.',
     backup_reminder_btn: 'export backup', backup_reminder_share: 'share backup',
-    section_ai_key: 'AI key',
     gemini_key_label: 'Google Gemini API key',
     save_key: 'save key',
     delete: 'delete',
@@ -1120,7 +1009,6 @@ const I18N = {
     base_row: 'Totals in', base_title: 'totals currency', rate_row: 'Rate', no_rate: 'no rate', enter_rate: 'enter rate ›', sw_delete: 'Delete', rate_last: 'last entered rate:', cat_title: 'by category', cat_none: 'No items with a rate.', cat_per_day: 'average per day', chat_q1: 'how much did I spend on food?', chat_q2: 'what is my biggest expense?', chat_q3: 'how much do I spend per day?',
     rate_auto_hint: 'A rate for another currency appears here by itself as soon as you add an item in it.',
     sort_by_date: 'By date', sort_by_category: 'By category', sort_by_name: 'By name',
-    section_danger: 'danger zone',
     delete_project: 'delete project',
     back: 'back',
     tile_excel: 'Excel',
@@ -1145,10 +1033,6 @@ const I18N = {
     no: 'no',
     rate_title: 'exchange rate',
     rate_how_much: 'how much',
-    currency_pair_title: 'choose currencies',
-    first_currency: 'first currency',
-    second_currency: 'second currency',
-    choose_diff_currencies: 'choose two different currencies.',
     edit_entry_title: 'edit item',
     label_description: 'description',
     label_amount: 'amount',
@@ -1163,7 +1047,6 @@ const I18N = {
     projects_word: 'projects',
     confirm_delete_projects: 'delete',
     confirm_delete_projects_end: 'selected projects and all their expenses?',
-    projects_deleted: 'projects deleted.',
     projects_title: 'projects',
     search_projects_placeholder: '🔍 search projects...',
     long_press_hint: 'long-press a project: edit, export or delete',
@@ -1198,8 +1081,6 @@ const I18N = {
     attach_files: 'files',
     photo_selected: 'photo selected',
     remove_photo: 'remove',
-    view_by_name: 'name',
-    category_short: 'cat.',
     no_description_group: '(no description)',
     ai_chat_title: 'ask AI about expenses',
     ai_chat_placeholder: 'ask a question about your expenses...',
@@ -1238,11 +1119,6 @@ function uid(p){ return p+Date.now()+Math.random().toString(36).slice(2,7); }
 function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function dmFromISO(iso){ const [y,m,d]=iso.split('-'); return d+'.'+m; }
 function dmyFromISO(iso){ const [y,m,d]=iso.split('-'); return d+'.'+m+'.'+y; }
-function dmyFromISO(iso){ const [y,m,d]=iso.split('-'); return d+'.'+m+'.'+y; }
-function dmyFromTimestamp(ts){
-  const d = new Date(ts);
-  return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
-}
 function isoFromParts(d,m,y){ return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'); }
 /* v14: datum mora postojati u kalendaru (32.10, 31.11, 29.02 u neprestupnoj, mesec 13 → ne). Vraća koje polje je pogrešno ili null. */
 function badDatePart(d,m,y){
@@ -1662,7 +1538,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 53; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 54; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -3959,7 +3835,6 @@ function openCurrencyWindow(){
   appendModalBackdrop(backdrop, closeModal);
   backdrop.addEventListener('click',(e)=>{ if(e.target===backdrop) closeModal(); });
 }
-function refreshCurrencyWindow(){ const b=document.getElementById('curWinBody'); if(b) b.innerHTML = currencyWindowBody(); }
 function openBaseCurrencyWindow(){
   const base = baseCurrency();
   const list = [];
