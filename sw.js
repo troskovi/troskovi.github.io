@@ -34,6 +34,10 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+/* v59: postoji li noviji keš ove aplikacije (veći broj verzije) → ovaj sw je zastareo */
+function brojVerzije(k) { const m = /v(\d+)$/.exec(k); return m ? +m[1] : 0; }
+function zastareo() { return caches.keys().then((keys) => keys.some((k) => k.startsWith(PREFIKS) && brojVerzije(k) > brojVerzije(CACHE_NAME))); }
+
 /* v59: čita se SAMO iz svog keša (caches.match bez imena traži po svim keševima, i po zaostalom starom) */
 function mojKes(req, opt) { return caches.has(CACHE_NAME).then((ima) => ima ? caches.open(CACHE_NAME).then((c) => c.match(req, opt)) : undefined); }
 
@@ -42,8 +46,9 @@ function saMreze(req, kljuc) {
   return fetch(req, { cache: 'no-store' }).then((resp) => {
     if (resp && resp.ok) {
       const copy = resp.clone();
-      /* v59: ako je noviji sw već obrisao ovaj keš, ne pravi ga ponovo (zaostali stari keš) */
-      return caches.has(CACHE_NAME).then((ima) => ima ? caches.open(CACHE_NAME).then((cache) => cache.put(kljuc, copy)) : null).catch(() => {}).then(() => resp);
+      /* v59: stari sw ne sme da ostavi svoj keš posle objave nove verzije (pozadinsko osvežavanje kasni) */
+      return caches.has(CACHE_NAME).then((ima) => ima ? caches.open(CACHE_NAME).then((cache) => cache.put(kljuc, copy)) : null)
+        .then(() => zastareo()).then((z) => z ? caches.delete(CACHE_NAME) : null).catch(() => {}).then(() => resp);
     }
     return resp;
   });
