@@ -593,6 +593,10 @@ body:not(.mi-rest) .entry-row-input:focus-within textarea{ white-space:pre-wrap;
 .modal-backdrop.anch{ align-items:flex-start; background:linear-gradient(to bottom, transparent var(--hd-bottom,0px), rgba(20,20,20,.5) var(--hd-bottom,0px)); }
 .modal-backdrop.anch .modal, .modal-backdrop.anch.small-modal .modal{ top:calc(var(--hd-bottom,0px) + 8px); transform:translateX(-50%); max-height:calc(100% - var(--hd-bottom,0px) - 16px); }
 
+/* ===== v52 (Zoran 15.12.): dug pritisak na tekst ne označava i ne otvara Chrome meni (Pretvori/Kopirajte);
+   polja za unos i odgovori u četu ostaju za označavanje/kopiranje ===== */
+body{ -webkit-user-select:none; user-select:none; }
+input, textarea, [contenteditable], .chat-bubble, .chat-bubble *{ -webkit-user-select:text; user-select:text; }
 /* ===== v9: obaveštenje gore, bez „Vrati“; v48: MODUL obavestenja v2 — lebdi preko gornjeg reda, ekran se ne pomera ===== */
 :root{ --note-c:var(--hd-acc, var(--blue-deep)); }
 .note-top{ display:none; position:fixed; top:0; left:0; right:0; z-index:500; padding:calc(8px + env(safe-area-inset-top,0px)) 12px 0; box-sizing:border-box; background:transparent; pointer-events:none; }
@@ -1650,7 +1654,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 51; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 52; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
