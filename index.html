@@ -28,6 +28,7 @@
   });
 }catch(e){} })();
 (function(){ try{ var t = localStorage.getItem('troskovi:theme') || localStorage.getItem('app:theme'); if(t) document.documentElement.setAttribute('data-theme', t); }catch(e){} })();
+(function(){ try{ var z = parseFloat(localStorage.getItem('troskovi:fontScale')); if(z>1 && z<=1.3) document.documentElement.style.setProperty('--fs', String(z)); }catch(e){} })();   /* v58: veličina slova */
 </script>
 <!-- fontovi su ugrađeni u stil ispod (rade bez interneta i ne zavise od Google-a) -->
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -75,61 +76,61 @@ button, input, select, textarea{ font-family:inherit; }
 
   .topbar{ position:sticky; top:0; z-index:10; background:var(--bg); padding:12px 12px 6px; border-bottom:1px solid var(--line); }
   .tb-row{ display:flex; align-items:stretch; gap:7px; min-width:0; }
-  .icon-btn{ width:36px; height:36px; border-radius:10px; background:var(--bg-card); border:1px solid var(--line); color:var(--blue-deep); font-size:14px; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none; }
+  .icon-btn{ width:36px; height:36px; border-radius:10px; background:var(--bg-card); border:1px solid var(--line); color:var(--blue-deep); font-size:calc(14px * var(--fs,1)); display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none; }
 
   /* v3: zaglavlje po uzoru na Arhivu — red naziva između dve linije + kvadratne ikonice sa natpisom */
   .hd-row{ display:flex; align-items:center; gap:8px; height:46px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); min-width:0; }
   .hd-mark{ width:11px; height:11px; border:2px solid var(--hd-acc, var(--blue-deep)); transform:rotate(45deg); flex:none; margin:0 4px 0 3px; }
   .hd-title{ flex:1; min-width:0; display:flex; align-items:center; gap:8px; cursor:pointer; }
-  .hd-name{ font-size:18px; font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
-  .hd-chev{ font-size:12px; color:var(--text-dim); flex:none; }
-  .hd-date{ font-size:13px; font-weight:600; color:var(--text-dim); flex:none; border-left:1px solid var(--line); padding:4px 0 4px 8px; cursor:pointer; }
+  .hd-name{ font-size:calc(18px * var(--fs,1)); font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .hd-chev{ font-size:calc(12px * var(--fs,1)); color:var(--text-dim); flex:none; }
+  .hd-date{ font-size:calc(13px * var(--fs,1)); font-weight:600; color:var(--text-dim); flex:none; border-left:1px solid var(--line); padding:4px 0 4px 8px; cursor:pointer; }
   .hd-icons{ display:flex; align-items:flex-start; margin-top:11px; }
   .hd-ico{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; padding:0; border:none; background:none; cursor:pointer; font-family:inherit; }
-  .topbar .icon-btn.hd-sq{ width:54px; height:54px; border-radius:16px; font-size:21px; }
+  .topbar .icon-btn.hd-sq{ width:54px; height:54px; border-radius:16px; font-size:calc(21px * var(--fs,1)); }
   .topbar .icon-btn.hd-sq svg{ width:24px; height:24px; }
   .hd-rate{ display:flex; flex-direction:column; align-items:center; line-height:1.1; }
-  .hd-rate .hr-c{ font-size:11px; color:var(--text-dim); font-weight:600; }
-  .hd-rate .hr-v{ font-size:16px; font-weight:700; color:inherit; }   /* v25: u boji teme, kao ikonice susednih kvadrata */
-  .hd-tx{ font-size:11.5px; line-height:1.2; color:var(--text-dim); text-align:center; white-space:nowrap; }
+  .hd-rate .hr-c{ font-size:calc(11px * var(--fs,1)); color:var(--text-dim); font-weight:600; }
+  .hd-rate .hr-v{ font-size:calc(16px * var(--fs,1)); font-weight:700; color:inherit; }   /* v25: u boji teme, kao ikonice susednih kvadrata */
+  .hd-tx{ font-size:calc(11.5px * var(--fs,1)); line-height:1.2; color:var(--text-dim); text-align:center; white-space:nowrap; }
   .hd-icons + .search-row, .hd-search{ margin-top:11px; }
-  .pick-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:13px 4px; border-top:1px solid var(--line); font-size:15px; color:var(--text); cursor:pointer; }
+  .pick-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:13px 4px; border-top:1px solid var(--line); font-size:calc(15px * var(--fs,1)); color:var(--text); cursor:pointer; }
   .pick-row:first-of-type{ border-top:none; }
-  .pick-row .pv{ color:var(--text-dim); font-size:14px; white-space:nowrap; }
+  .pick-row .pv{ color:var(--text-dim); font-size:calc(14px * var(--fs,1)); white-space:nowrap; }
   .pick-row .pv.acc{ color:var(--hd-acc, var(--blue-deep)); font-weight:600; }
-  .pick-row .ok{ color:var(--hd-acc, var(--blue-deep)); font-weight:700; font-size:17px; }
+  .pick-row .ok{ color:var(--hd-acc, var(--blue-deep)); font-weight:700; font-size:calc(17px * var(--fs,1)); }
   .tr2-total{ width:100%; text-align:right; background:var(--accent); border-radius:10px; padding:7px 12px; position:relative; overflow:hidden; }
   .tr2-total .tr2-proj{ display:none; }
   .tr2-left{ display:contents; }
   .icon-btn svg, .send-btn svg{ display:none; }
-  .tr2-total .tr2-label{ display:block; font-size:8.5px; color:var(--total-label); text-transform:uppercase; letter-spacing:0.3px; position:relative; }
-  .tr2-total .tr2-val{ display:block; font-size:16px; font-weight:800; color:var(--total-val); font-family:var(--font-num); position:relative; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tr2-total .tr2-label{ display:block; font-size:calc(8.5px * var(--fs,1)); color:var(--total-label); text-transform:uppercase; letter-spacing:0.3px; position:relative; }
+  .tr2-total .tr2-val{ display:block; font-size:calc(16px * var(--fs,1)); font-weight:800; color:var(--total-val); font-family:var(--font-num); position:relative; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
   .list-area{ padding:6px 10px 0; }
   .group-block{ margin-bottom:6px; border:1px solid var(--line); border-radius:11px; overflow:hidden; }
-  .group-head{ background:var(--accent); color:var(--on-accent); font-size:10px; font-weight:700; padding:3px 10px; letter-spacing:0.2px; }
+  .group-head{ background:var(--accent); color:var(--on-accent); font-size:calc(10px * var(--fs,1)); font-weight:700; padding:3px 10px; letter-spacing:0.2px; }
   table.entries-table{ width:100%; border-collapse:collapse; background:var(--surface); }
-  table.entries-table td{ padding:8px 10px; font-size:13px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.entries-table td{ padding:8px 10px; font-size:calc(13px * var(--fs,1)); border-bottom:1px solid var(--line); vertical-align:top; }
   table.entries-table tr:last-child td{ border-bottom:none; }
   table.entries-table tr:nth-child(even){ background:var(--row-alt); }
   td.col-opis{ font-weight:600; }
-  td.col-opis .meta{ display:block; font-size:10.5px; font-weight:400; color:var(--text-dim); margin-top:1px; }
+  td.col-opis .meta{ display:block; font-size:calc(10.5px * var(--fs,1)); font-weight:400; color:var(--text-dim); margin-top:1px; }
   td.col-amt{ text-align:right; white-space:nowrap; font-weight:700; font-family:var(--font-num); }
-  td.col-amt .sub{ display:block; font-size:10px; font-weight:400; color:var(--text-dim); }
+  td.col-amt .sub{ display:block; font-size:calc(10px * var(--fs,1)); font-weight:400; color:var(--text-dim); }
   .no-rate, td.col-amt .sub.no-rate, .pick-row .pv.no-rate{ color:var(--coral); }
-  .tr2-total .tr2-norate{ display:block; position:relative; margin-top:3px; font-size:11.5px; font-weight:600; color:var(--total-val); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+  .tr2-total .tr2-norate{ display:block; position:relative; margin-top:3px; font-size:calc(11.5px * var(--fs,1)); font-weight:600; color:var(--total-val); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
   .tr2-total:has(.tr2-norate){ flex-wrap:wrap; row-gap:2px; }
   .tr2-total .tr2-norate{ flex-basis:100%; text-align:right; }
   [data-theme="ponoc"] .tr2-total .tr2-norate{ color:var(--coral); margin-top:0; }
-  tr.total-row td{ background:var(--warm); font-weight:800; color:var(--gold-deep); font-size:12.5px; padding:7px 10px; }
+  tr.total-row td{ background:var(--warm); font-weight:800; color:var(--gold-deep); font-size:calc(12.5px * var(--fs,1)); padding:7px 10px; }
 
 
-  .empty{ text-align:center; color:var(--text-dim); padding:50px 24px; font-size:14.5px; line-height:1.7; }
-  .backup-reminder-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:#B3432D; color:#fff; font-size:12px; font-weight:600; padding:8px 10px; border-radius:9px; margin-bottom:8px; }
-  .backup-reminder-row button{ flex:none; background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.35); padding:6px 11px; border-radius:7px; font-weight:700; font-size:11.5px; font-family:inherit; cursor:pointer; }
+  .empty{ text-align:center; color:var(--text-dim); padding:50px 24px; font-size:calc(14.5px * var(--fs,1)); line-height:1.7; }
+  .backup-reminder-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:#B3432D; color:#fff; font-size:calc(12px * var(--fs,1)); font-weight:600; padding:8px 10px; border-radius:9px; margin-bottom:8px; }
+  .backup-reminder-row button{ flex:none; background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.35); padding:6px 11px; border-radius:7px; font-weight:700; font-size:calc(11.5px * var(--fs,1)); font-family:inherit; cursor:pointer; }
   .search-row{ padding:0 12px; margin-top:7px; display:flex; gap:7px; align-items:center; }
-  .search-row input{ flex:1; min-width:0; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:13.5px; font-family:inherit; }
-  .search-close-btn{ flex:none; width:36px; height:36px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--coral); font-size:15px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .search-row input{ flex:1; min-width:0; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:calc(13.5px * var(--fs,1)); font-family:inherit; }
+  .search-close-btn{ flex:none; width:36px; height:36px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--coral); font-size:calc(15px * var(--fs,1)); font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; }
 
 
 
@@ -141,11 +142,11 @@ button, input, select, textarea{ font-family:inherit; }
 
   .chat-overlay{ position:fixed; inset:0; background:var(--surface); z-index:40; display:flex; flex-direction:column; }
   .chat-header{ display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line); flex:none; }
-  .chat-header h2{ font-size:15px; font-weight:700; color:var(--blue-deep); flex:1; margin:0; }
-  .chat-close-btn{ width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:var(--bg-card); color:var(--blue-deep); font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none; }
+  .chat-header h2{ font-size:calc(15px * var(--fs,1)); font-weight:700; color:var(--blue-deep); flex:1; margin:0; }
+  .chat-close-btn{ width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:var(--bg-card); color:var(--blue-deep); font-size:calc(15px * var(--fs,1)); cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none; }
   .chat-messages{ flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
-  .chat-empty{ color:var(--text-dim); font-size:13px; text-align:center; margin-top:40px; padding:0 20px; }
-  .chat-bubble{ max-width:82%; padding:9px 12px; border-radius:14px; font-size:13.5px; line-height:1.4; white-space:pre-wrap; }
+  .chat-empty{ color:var(--text-dim); font-size:calc(13px * var(--fs,1)); text-align:center; margin-top:40px; padding:0 20px; }
+  .chat-bubble{ max-width:82%; padding:9px 12px; border-radius:14px; font-size:calc(13.5px * var(--fs,1)); line-height:1.4; white-space:pre-wrap; }
   .chat-bubble.user{ align-self:flex-end; background:var(--accent); color:var(--on-accent); border-bottom-right-radius:4px; }
   .chat-bubble.ai{ align-self:flex-start; background:var(--bg-card); border:1px solid var(--line); color:var(--text); border-bottom-left-radius:4px; }
   .chat-bubble .chat-p{ margin:0 0 6px; }
@@ -155,11 +156,11 @@ button, input, select, textarea{ font-family:inherit; }
   .chat-bubble .chat-ul li{ margin-bottom:3px; }
   .chat-bubble strong{ color:var(--gold-deep); }
   .chat-action-card{ align-self:flex-start; max-width:90%; background:var(--warm); border:1px solid var(--warm-line); border-radius:14px; padding:10px 12px; margin-top:-2px; }
-  .chat-action-title{ font-size:11.5px; font-weight:700; color:var(--gold-deep); text-transform:uppercase; letter-spacing:0.3px; margin-bottom:4px; }
-  .chat-action-card ul{ margin:0; padding-left:18px; font-size:13px; }
+  .chat-action-title{ font-size:calc(11.5px * var(--fs,1)); font-weight:700; color:var(--gold-deep); text-transform:uppercase; letter-spacing:0.3px; margin-bottom:4px; }
+  .chat-action-card ul{ margin:0; padding-left:18px; font-size:calc(13px * var(--fs,1)); }
   .chat-action-card li{ margin-bottom:3px; }
   .chat-action-buttons{ display:flex; gap:8px; margin-top:8px; }
-  .chat-action-buttons button{ flex:1; padding:9px; border-radius:9px; font-weight:700; font-size:12.5px; cursor:pointer; border:none; }
+  .chat-action-buttons button{ flex:1; padding:9px; border-radius:9px; font-weight:700; font-size:calc(12.5px * var(--fs,1)); cursor:pointer; border:none; }
   .chat-action-confirm{ background:var(--accent); color:var(--on-accent); }
   .chat-action-cancel{ background:var(--surface); border:1px solid var(--line); color:var(--text); }
   .chat-bubble.thinking{ color:var(--text-dim); font-style:italic; }
@@ -167,17 +168,17 @@ button, input, select, textarea{ font-family:inherit; }
   .chat-input-row .entry-input-wrap{ flex:1; }
   .attach-options{ display:flex; gap:10px; justify-content:space-around; margin-top:6px; }
   .attach-opt{ display:flex; flex-direction:column; align-items:center; gap:8px; background:none; border:none; cursor:pointer; flex:1; padding:10px 4px; }
-  .attach-opt .attach-icon{ width:56px; height:56px; border-radius:50%; background:var(--bg-card); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:24px; }
-  .attach-opt span{ font-size:12.5px; color:var(--text); font-weight:600; }
+  .attach-opt .attach-icon{ width:56px; height:56px; border-radius:50%; background:var(--bg-card); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:calc(24px * var(--fs,1)); }
+  .attach-opt span{ font-size:calc(12.5px * var(--fs,1)); color:var(--text); font-weight:600; }
   .photo-preview-row{ display:flex; align-items:center; gap:10px; background:var(--bg-card); border:1px solid var(--line); border-radius:14px; padding:8px 10px; margin-bottom:8px; }
   .photo-preview-row img{ width:46px; height:46px; object-fit:cover; border-radius:8px; flex:none; }
-  .photo-preview-row .pp-name{ flex:1; font-size:12.5px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .photo-preview-row .pp-remove{ background:none; border:none; color:var(--coral); font-size:14px; font-weight:700; cursor:pointer; flex:none; padding:4px 6px; }
+  .photo-preview-row .pp-name{ flex:1; font-size:calc(12.5px * var(--fs,1)); color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .photo-preview-row .pp-remove{ background:none; border:none; color:var(--coral); font-size:calc(14px * var(--fs,1)); font-weight:700; cursor:pointer; flex:none; padding:4px 6px; }
   .entry-input-wrap{ flex:1; min-width:0; position:relative; display:flex; align-items:center; background:var(--bg-card); border:1px solid var(--line); border-radius:24px; padding:4px 4px 4px 15px; }
-  .entry-input-wrap input{ flex:1; min-width:0; width:100%; border:none; background:transparent; padding:9px 6px; font-size:14.5px; color:var(--text); font-family:inherit; }
+  .entry-input-wrap input{ flex:1; min-width:0; width:100%; border:none; background:transparent; padding:9px 6px; font-size:calc(14.5px * var(--fs,1)); color:var(--text); font-family:inherit; }
   .entry-input-wrap input::placeholder{ color:var(--text-dim); }
   @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(179,67,45,0.4);} 50%{ box-shadow:0 0 0 8px rgba(179,67,45,0);} }
-  .send-btn{ width:58px; height:58px; border-radius:50%; border:none; background:var(--accent); color:var(--on-accent); font-size:22px; cursor:pointer; flex:none; display:flex; align-items:center; justify-content:center; padding:0; }
+  .send-btn{ width:58px; height:58px; border-radius:50%; border:none; background:var(--accent); color:var(--on-accent); font-size:calc(22px * var(--fs,1)); cursor:pointer; flex:none; display:flex; align-items:center; justify-content:center; padding:0; }
 
 
 
@@ -185,60 +186,60 @@ button, input, select, textarea{ font-family:inherit; }
   .modal-backdrop.small-modal{ align-items:center; padding:0; }
   .modal-backdrop.small-modal .modal{ border-radius:20px; max-height:85vh; }
   .modal{ background:var(--surface); width:calc(100% - 32px); max-width:560px; border-radius:20px; padding:20px 18px calc(20px + env(safe-area-inset-bottom)); max-height:85vh; overflow-y:auto; overflow-x:hidden; box-sizing:border-box; position:fixed; top:42%; left:50%; transform:translate(-50%,-50%); margin:0; }
-  .modal h2{ margin:0 0 14px; font-size:18px; color:var(--blue-deep); padding-right:34px; }
-  .modal-close-x{ position:absolute; top:16px; right:16px; width:30px; height:30px; border-radius:50%; border:none; background:var(--bg-card); color:var(--text-dim); font-size:15px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:5; }
+  .modal h2{ margin:0 0 14px; font-size:calc(18px * var(--fs,1)); color:var(--blue-deep); padding-right:34px; }
+  .modal-close-x{ position:absolute; top:16px; right:16px; width:30px; height:30px; border-radius:50%; border:none; background:var(--bg-card); color:var(--text-dim); font-size:calc(15px * var(--fs,1)); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:5; }
   .proj-item{ display:flex; align-items:center; gap:10px; padding:13px 12px; border-radius:12px; margin-bottom:6px; background:var(--bg-card); cursor:pointer; border:1px solid var(--line); }
   .proj-item.active{ border:1.5px solid var(--gold); background:var(--warm); }
-  .proj-item .pname{ flex:1; font-size:15px; font-weight:600; }
+  .proj-item .pname{ flex:1; font-size:calc(15px * var(--fs,1)); font-weight:600; }
   .settings-card{ background:var(--bg-card); border-radius:13px; border:1px solid var(--line); overflow:hidden; }
   /* MODUL ai-dnevnik v1 (css; --ink → --text, --ink-dim → --text-dim, --danger → --coral) */
-  .ai-set-lbl{ font-size:12px; color:var(--text-dim); margin:18px 4px 8px; text-transform:lowercase; }
-  .ai-use-row{ display:flex; justify-content:space-between; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line); font-size:13px; color:var(--text); }
+  .ai-set-lbl{ font-size:calc(12px * var(--fs,1)); color:var(--text-dim); margin:18px 4px 8px; text-transform:lowercase; }
+  .ai-use-row{ display:flex; justify-content:space-between; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line); font-size:calc(13px * var(--fs,1)); color:var(--text); }
   .ai-use-row:last-child{ border-bottom:none; }
   .ai-use-row span{ color:var(--text-dim); flex:none; }
   .ai-use-row b{ font-weight:600; text-align:right; overflow-wrap:anywhere; }
-  .ai-last{ padding:10px 14px; border-bottom:1px solid var(--line); font-size:12.5px; line-height:1.45; color:var(--text); }
+  .ai-last{ padding:10px 14px; border-bottom:1px solid var(--line); font-size:calc(12.5px * var(--fs,1)); line-height:1.45; color:var(--text); }
   .ai-last.ai-fail, .ai-last .ai-fail-tx{ color:var(--coral); }
   .ai-last:last-child{ border-bottom:none; }
   .ai-last small{ display:block; color:var(--text-dim); }
-  .ai-opt .t-name small{ display:block; font-size:12px; font-weight:500; color:var(--text-dim); margin-top:2px; }
+  .ai-opt .t-name small, .fs-opt .t-name small{ display:block; font-size:calc(12px * var(--fs,1)); font-weight:500; color:var(--text-dim); margin-top:2px; }
   .settings-field{ padding:12px 14px; border-bottom:1px solid var(--line); }
   .settings-field:last-child{ border-bottom:none; }
-  .settings-field label{ font-size:11.5px; color:var(--text-dim); display:block; margin-bottom:5px; }
-  .settings-field input, .settings-field select{ width:100%; border:none; background:transparent; padding:0; font-size:15px; color:var(--text); font-family:inherit; font-weight:600; }
+  .settings-field label{ font-size:calc(11.5px * var(--fs,1)); color:var(--text-dim); display:block; margin-bottom:5px; }
+  .settings-field input, .settings-field select{ width:100%; border:none; background:transparent; padding:0; font-size:calc(15px * var(--fs,1)); color:var(--text); font-family:inherit; font-weight:600; }
   .settings-row{ display:flex; align-items:center; gap:10px; padding:14px; border-bottom:1px solid var(--line); cursor:pointer; background:none; border-left:none; border-right:none; border-top:none; width:100%; text-align:left; font-family:inherit; }
   .settings-row:last-child{ border-bottom:none; }
   .settings-row:active{ background:var(--bg-elevated); }
-  .settings-row .row-icon{ font-size:16px; flex:none; width:20px; text-align:center; }
-  .settings-row .row-label{ flex:1; font-size:14px; font-weight:600; color:var(--text); }
-  .settings-row .row-label small{ display:block; font-size:12px; font-weight:400; color:var(--text-dim); margin-top:2px; }   /* v46 */
-  .settings-row .chevron{ color:var(--text-dim); font-size:13px; flex:none; }
-  .settings-hint{ font-size:11px; color:var(--text-dim); padding:8px 4px 0; line-height:1.5; }
+  .settings-row .row-icon{ font-size:calc(16px * var(--fs,1)); flex:none; width:20px; text-align:center; }
+  .settings-row .row-label{ flex:1; font-size:calc(14px * var(--fs,1)); font-weight:600; color:var(--text); }
+  .settings-row .row-label small{ display:block; font-size:calc(12px * var(--fs,1)); font-weight:400; color:var(--text-dim); margin-top:2px; }   /* v46 */
+  .settings-row .chevron{ color:var(--text-dim); font-size:calc(13px * var(--fs,1)); flex:none; }
+  .settings-hint{ font-size:calc(11px * var(--fs,1)); color:var(--text-dim); padding:8px 4px 0; line-height:1.5; }
   .modal-backdrop.settings-screen{ background:var(--bg); }
   .modal-backdrop.settings-screen .modal{ inset:0; top:0; left:0; transform:none; width:100%; max-width:none; height:100%; max-height:none; border-radius:0; padding:0 0 calc(24px + env(safe-area-inset-bottom)); background:var(--bg); }
   .set-header{ position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:4px; padding:calc(10px + env(safe-area-inset-top)) 12px 10px 6px; background:var(--bg); border-bottom:1px solid var(--line); }
   .set-back{ width:44px; height:44px; border:none; background:none; color:var(--text-dim); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; flex:none; border-radius:12px; }
   .set-back:active{ background:var(--bg-card); }
-  .modal .set-title{ margin:0; padding:0; flex:1; min-width:0; font-size:20px; font-weight:700; color:var(--blue-deep); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .modal .set-title{ margin:0; padding:0; flex:1; min-width:0; font-size:calc(20px * var(--fs,1)); font-weight:700; color:var(--blue-deep); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .set-body{ padding:16px 14px; max-width:560px; margin:0 auto; box-sizing:border-box; }
   .set-tile{ display:flex; align-items:center; gap:14px; width:100%; padding:18px 16px; margin:0 0 12px; background:var(--bg-card); border:1px solid var(--line); border-radius:16px; cursor:pointer; text-align:left; font-family:inherit; color:var(--text); box-sizing:border-box; }
   .set-tile:active{ background:var(--bg-elevated); }
-  .set-tile .tile-icon{ font-size:26px; flex:none; width:36px; text-align:center; line-height:1; }
+  .set-tile .tile-icon{ font-size:calc(26px * var(--fs,1)); flex:none; width:36px; text-align:center; line-height:1; }
   .set-tile .tile-text{ flex:1; min-width:0; }
-  .set-tile .tile-title{ display:block; font-size:16px; font-weight:700; color:var(--text); }
-  .set-tile .tile-sub{ display:block; font-size:12px; color:var(--text-dim); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .set-tile .tile-chev{ color:var(--text-dim); font-size:22px; flex:none; line-height:1; }
+  .set-tile .tile-title{ display:block; font-size:calc(16px * var(--fs,1)); font-weight:700; color:var(--text); }
+  .set-tile .tile-sub{ display:block; font-size:calc(12px * var(--fs,1)); color:var(--text-dim); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .set-tile .tile-chev{ color:var(--text-dim); font-size:calc(22px * var(--fs,1)); flex:none; line-height:1; }
   .set-tile.danger{ margin-top:24px; }
   .set-tile.danger .tile-title{ color:var(--coral); }
   .field{ margin-bottom:14px; }
-  .field label{ font-size:13px; color:var(--text-dim); display:block; margin-bottom:6px; }
-  .field input, .field select{ width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:15px; font-family:inherit; }
+  .field label{ font-size:calc(13px * var(--fs,1)); color:var(--text-dim); display:block; margin-bottom:6px; }
+  .field input, .field select{ width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:calc(15px * var(--fs,1)); font-family:inherit; }
   .date-trio{ display:flex; gap:7px; }
-  .date-trio input{ text-align:center; padding:12px 4px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:15px; font-family:inherit; }
+  .date-trio input{ text-align:center; padding:12px 4px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:calc(15px * var(--fs,1)); font-family:inherit; }
   .date-trio .dd,.date-trio .mm{ width:60px; }
   .date-trio .yy{ width:84px; }
   .modal-actions{ display:flex; gap:10px; margin-top:6px; }
-  .modal-actions button{ flex:1; padding:14px; border-radius:12px; border:none; font-size:15px; font-weight:700; cursor:pointer; }
+  .modal-actions button{ flex:1; padding:14px; border-radius:12px; border:none; font-size:calc(15px * var(--fs,1)); font-weight:700; cursor:pointer; }
   .cancel-btn{ background:var(--bg-card); color:var(--text); border:1px solid var(--line); }
   .create-btn{ background:var(--accent); color:var(--on-accent); }
   .delete-btn{ background:var(--coral); color:#fff; }
@@ -246,11 +247,13 @@ button, input, select, textarea{ font-family:inherit; }
   /* ---------- izbor teme u podešavanjima ---------- */
   .theme-opt{ display:flex; align-items:center; gap:14px; width:100%; padding:12px; margin:0 0 10px; background:var(--bg-card); border:1.5px solid var(--line); border-radius:16px; cursor:pointer; text-align:left; font-family:inherit; color:var(--text); box-sizing:border-box; }
   .theme-opt.on{ border-color:var(--gold); box-shadow:0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent); }
+  .theme-opt .fs-sw{ display:flex; align-items:center; justify-content:center; background:var(--bg-card); color:var(--text); font-weight:700; }
   .theme-opt .sw{ width:74px; height:48px; border-radius:10px; flex:none; position:relative; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
   .theme-opt .sw i{ position:absolute; left:7px; right:7px; bottom:7px; height:15px; border-radius:5px; }
   .theme-opt .sw b{ position:absolute; right:10px; top:8px; font:700 11px Georgia,serif; }
-  .theme-opt .t-name{ flex:1; font-size:15.5px; font-weight:700; }
-  .theme-opt .t-check{ width:24px; height:24px; border-radius:50%; border:1.5px solid var(--line); flex:none; display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--on-gold); }
+  .theme-opt .fs-sw b{ position:static; font-family:inherit; font-weight:700; color:var(--text); }
+  .theme-opt .t-name{ flex:1; font-size:calc(15.5px * var(--fs,1)); font-weight:700; }
+  .theme-opt .t-check{ width:24px; height:24px; border-radius:50%; border:1.5px solid var(--line); flex:none; display:flex; align-items:center; justify-content:center; font-size:calc(13px * var(--fs,1)); color:var(--on-gold); }
   .theme-opt.on .t-check{ background:var(--gold); border-color:var(--gold); }
 
 /* =========================================================
@@ -276,27 +279,27 @@ html[data-theme="banka"]{
     linear-gradient(140deg,#16365F 0%,#0E2747 55%,#0A1C34 100%);
   box-shadow:inset 0 0 0 1px rgba(212,178,110,.38), 0 10px 24px -10px rgba(10,28,52,.55);
 }
-[data-theme="banka"] .tr2-total .tr2-proj{ display:block; font-size:11.5px; color:rgba(230,221,200,.75); font-weight:500; position:relative; }
-[data-theme="banka"] .tr2-total .tr2-label{ font-size:11px; text-transform:none; letter-spacing:0; color:rgba(230,221,200,.75); margin-top:2px; }
+[data-theme="banka"] .tr2-total .tr2-proj{ display:block; font-size:calc(11.5px * var(--fs,1)); color:rgba(230,221,200,.75); font-weight:500; position:relative; }
+[data-theme="banka"] .tr2-total .tr2-label{ font-size:calc(11px * var(--fs,1)); text-transform:none; letter-spacing:0; color:rgba(230,221,200,.75); margin-top:2px; }
 [data-theme="banka"] .tr2-total .tr2-val{
-  font-size:23px; font-weight:600; margin-left:auto; letter-spacing:-.3px; text-align:right;
+  font-size:calc(23px * var(--fs,1)); font-weight:600; margin-left:auto; letter-spacing:-.3px; text-align:right;
   background:linear-gradient(180deg,#F6E2B0 0%,#D9B46A 55%,#B8924A 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
-[data-theme="banka"] .tr2-val .cur{ font-size:13px; font-weight:400; margin-left:4px; }
+[data-theme="banka"] .tr2-val .cur{ font-size:calc(13px * var(--fs,1)); font-weight:400; margin-left:4px; }
 /* grupe */
 [data-theme="banka"] .list-area{ padding:6px 14px 0; }
 [data-theme="banka"] .group-block{ border:none; border-radius:16px; margin-bottom:6px; overflow:visible; }
-[data-theme="banka"] .group-head{ background:none; color:var(--gold-deep); font-family:var(--font-num); font-size:15px; font-weight:600; line-height:1; padding:0 4px 3px; display:flex; align-items:center; gap:10px; }
+[data-theme="banka"] .group-head{ background:none; color:var(--gold-deep); font-family:var(--font-num); font-size:calc(15px * var(--fs,1)); font-weight:600; line-height:1; padding:0 4px 3px; display:flex; align-items:center; gap:10px; }
 [data-theme="banka"] .group-head::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(184,146,74,.55),transparent); }
 [data-theme="banka"] table.entries-table{ border-radius:16px; overflow:hidden; box-shadow:0 1px 0 rgba(14,39,71,.04), 0 6px 18px -8px rgba(14,39,71,.18); }
-[data-theme="banka"] table.entries-table td{ padding:13px 16px; font-size:14.5px; border-bottom:1px solid #F0ECE3; }
+[data-theme="banka"] table.entries-table td{ padding:13px 16px; font-size:calc(14.5px * var(--fs,1)); border-bottom:1px solid #F0ECE3; }
 [data-theme="banka"] td.col-opis{ font-weight:600; }
-[data-theme="banka"] td.col-opis .meta{ font-size:12px; margin-top:3px; }
-[data-theme="banka"] td.col-amt{ font-weight:600; font-size:16px !important; color:var(--blue-deep); }
-[data-theme="banka"] td.col-amt .cur{ font-family:var(--font-ui); font-size:11.5px; color:var(--text-dim); font-weight:500; margin-left:3px; }
-[data-theme="banka"] tr.total-row td{ background:#FBF8F1; color:var(--gold-deep); border-top:1px solid rgba(184,146,74,.35); font-size:13px; font-weight:600; padding:11px 16px; }
-[data-theme="banka"] tr.total-row td.col-amt{ font-size:17px !important; color:var(--gold-deep); }
+[data-theme="banka"] td.col-opis .meta{ font-size:calc(12px * var(--fs,1)); margin-top:3px; }
+[data-theme="banka"] td.col-amt{ font-weight:600; font-size:calc(16px * var(--fs,1)) !important; color:var(--blue-deep); }
+[data-theme="banka"] td.col-amt .cur{ font-family:var(--font-ui); font-size:calc(11.5px * var(--fs,1)); color:var(--text-dim); font-weight:500; margin-left:3px; }
+[data-theme="banka"] tr.total-row td{ background:#FBF8F1; color:var(--gold-deep); border-top:1px solid rgba(184,146,74,.35); font-size:calc(13px * var(--fs,1)); font-weight:600; padding:11px 16px; }
+[data-theme="banka"] tr.total-row td.col-amt{ font-size:calc(17px * var(--fs,1)) !important; color:var(--gold-deep); }
 /* donja traka */
 [data-theme="banka"] .bottom-bar{ left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:8px; border:1px solid rgba(230,225,214,.9); border-radius:34px; background:rgba(255,255,255,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 12px 30px -12px rgba(14,39,71,.35); }
 [data-theme="banka"] .entry-input-wrap{ background:#F4F1EA; border:none; }
@@ -324,25 +327,25 @@ html[data-theme="crna"]{
     linear-gradient(150deg,#34343A 0%,#1F1F23 45%,#111113 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(205,178,122,.28), 0 14px 28px -12px rgba(0,0,0,.8);
 }
-[data-theme="crna"] .tr2-total .tr2-proj{ display:block; font-size:11.5px; color:#8E8A82; position:relative; letter-spacing:.2px; }
-[data-theme="crna"] .tr2-total .tr2-label{ font-size:11px; text-transform:none; letter-spacing:0; color:#8E8A82; margin-top:2px; }
+[data-theme="crna"] .tr2-total .tr2-proj{ display:block; font-size:calc(11.5px * var(--fs,1)); color:#8E8A82; position:relative; letter-spacing:.2px; }
+[data-theme="crna"] .tr2-total .tr2-label{ font-size:calc(11px * var(--fs,1)); text-transform:none; letter-spacing:0; color:#8E8A82; margin-top:2px; }
 [data-theme="crna"] .tr2-total .tr2-val{
-  font-size:23px; font-weight:600; margin-left:auto; text-align:right; letter-spacing:-.3px;
+  font-size:calc(23px * var(--fs,1)); font-weight:600; margin-left:auto; text-align:right; letter-spacing:-.3px;
   background:linear-gradient(180deg,#F3E4BF 0%,#CDB27A 60%,#A88D55 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
-[data-theme="crna"] .tr2-val .cur{ font-size:13px; font-weight:400; margin-left:4px; }
+[data-theme="crna"] .tr2-val .cur{ font-size:calc(13px * var(--fs,1)); font-weight:400; margin-left:4px; }
 [data-theme="crna"] .list-area{ padding:6px 14px 0; }
 [data-theme="crna"] .group-block{ border:none; margin-bottom:6px; overflow:visible; }
-[data-theme="crna"] .group-head{ background:none; color:var(--gold-deep); font-family:var(--font-num); font-size:15px; font-weight:600; line-height:1; padding:0 4px 3px; display:flex; align-items:center; gap:10px; }
+[data-theme="crna"] .group-head{ background:none; color:var(--gold-deep); font-family:var(--font-num); font-size:calc(15px * var(--fs,1)); font-weight:600; line-height:1; padding:0 4px 3px; display:flex; align-items:center; gap:10px; }
 [data-theme="crna"] .group-head::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(205,178,122,.45),transparent); }
 [data-theme="crna"] table.entries-table{ border-radius:16px; overflow:hidden; border:1px solid #2E2E33; }
-[data-theme="crna"] table.entries-table td{ padding:13px 16px; font-size:14.5px; border-bottom:1px solid #2C2C31; }
-[data-theme="crna"] td.col-opis .meta{ font-size:12px; margin-top:3px; }
-[data-theme="crna"] td.col-amt{ font-weight:500; font-size:16px !important; color:#F1ECE1; }
-[data-theme="crna"] td.col-amt .cur{ font-family:var(--font-ui); font-size:11.5px; color:var(--text-dim); margin-left:3px; }
-[data-theme="crna"] tr.total-row td{ background:#1F1F23; color:var(--gold-deep); border-top:1px solid rgba(205,178,122,.3); font-size:13px; font-weight:600; padding:11px 16px; }
-[data-theme="crna"] tr.total-row td.col-amt{ font-size:17px !important; color:var(--gold-deep); }
+[data-theme="crna"] table.entries-table td{ padding:13px 16px; font-size:calc(14.5px * var(--fs,1)); border-bottom:1px solid #2C2C31; }
+[data-theme="crna"] td.col-opis .meta{ font-size:calc(12px * var(--fs,1)); margin-top:3px; }
+[data-theme="crna"] td.col-amt{ font-weight:500; font-size:calc(16px * var(--fs,1)) !important; color:#F1ECE1; }
+[data-theme="crna"] td.col-amt .cur{ font-family:var(--font-ui); font-size:calc(11.5px * var(--fs,1)); color:var(--text-dim); margin-left:3px; }
+[data-theme="crna"] tr.total-row td{ background:#1F1F23; color:var(--gold-deep); border-top:1px solid rgba(205,178,122,.3); font-size:calc(13px * var(--fs,1)); font-weight:600; padding:11px 16px; }
+[data-theme="crna"] tr.total-row td.col-amt{ font-size:calc(17px * var(--fs,1)) !important; color:var(--gold-deep); }
 [data-theme="crna"] .bottom-bar{ left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:8px; border:1px solid #34343A; border-radius:34px; background:rgba(38,38,42,.9); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 14px 30px -10px rgba(0,0,0,.8); }
 [data-theme="crna"] .entry-input-wrap{ background:#303035; border:none; }
 [data-theme="crna"] .send-btn{ width:50px; height:50px; background:linear-gradient(160deg,#E4CD98,#B8995C); color:#1B1B1E; }
@@ -371,23 +374,23 @@ html[data-theme="koza"]{
   box-shadow:0 10px 22px -10px rgba(22,42,33,.6);
 }
 [data-theme="koza"] .tr2-total::before{ content:""; position:absolute; inset:5px; border:1.5px dashed rgba(214,184,120,.55); border-radius:10px; pointer-events:none; }
-[data-theme="koza"] .tr2-total .tr2-proj{ display:block; font-family:"TR Script",cursive; font-size:19px; color:#D8C28F; position:relative; line-height:1; }
-[data-theme="koza"] .tr2-total .tr2-label{ font-size:11px; text-transform:none; letter-spacing:0; color:rgba(216,194,143,.75); margin-top:2px; }
-[data-theme="koza"] .tr2-total .tr2-val{ font-size:25px; font-weight:600; margin-left:auto; text-align:right; color:#EAD6A2; text-shadow:0 1px 0 rgba(0,0,0,.35); }
-[data-theme="koza"] .tr2-val .cur{ font-size:14px; font-weight:400; margin-left:4px; }
+[data-theme="koza"] .tr2-total .tr2-proj{ display:block; font-family:"TR Script",cursive; font-size:calc(19px * var(--fs,1)); color:#D8C28F; position:relative; line-height:1; }
+[data-theme="koza"] .tr2-total .tr2-label{ font-size:calc(11px * var(--fs,1)); text-transform:none; letter-spacing:0; color:rgba(216,194,143,.75); margin-top:2px; }
+[data-theme="koza"] .tr2-total .tr2-val{ font-size:calc(25px * var(--fs,1)); font-weight:600; margin-left:auto; text-align:right; color:#EAD6A2; text-shadow:0 1px 0 rgba(0,0,0,.35); }
+[data-theme="koza"] .tr2-val .cur{ font-size:calc(14px * var(--fs,1)); font-weight:400; margin-left:4px; }
 [data-theme="koza"] .list-area{ padding:6px 14px 0; }
 [data-theme="koza"] .group-block{ border:none; margin-bottom:6px; overflow:visible; }
-[data-theme="koza"] .group-head{ background:none; color:var(--coral); font-family:"TR Script",cursive; font-size:12px; font-weight:700; padding:0 6px 3px; line-height:1; }
+[data-theme="koza"] .group-head{ background:none; color:var(--coral); font-family:"TR Script",cursive; font-size:calc(12px * var(--fs,1)); font-weight:700; padding:0 6px 3px; line-height:1; }
 [data-theme="koza"] table.entries-table{ border-radius:16px; overflow:hidden; background:var(--surface);
   box-shadow:0 1px 0 #D9CDB4, 0 6px 14px -8px rgba(60,45,20,.3); }
 [data-theme="koza"] table.entries-table tr:nth-child(even){ background:transparent; }
-[data-theme="koza"] table.entries-table td{ padding:12px 16px; font-size:14.5px; border-bottom:1px solid #EBE2CF; }
+[data-theme="koza"] table.entries-table td{ padding:12px 16px; font-size:calc(14.5px * var(--fs,1)); border-bottom:1px solid #EBE2CF; }
 [data-theme="koza"] td.col-opis{ font-weight:600; }
-[data-theme="koza"] td.col-opis .meta{ font-size:12px; margin-top:3px; }
-[data-theme="koza"] td.col-amt{ font-weight:600; font-size:18px !important; color:var(--blue-deep); }
-[data-theme="koza"] td.col-amt .cur{ font-size:13px; color:var(--text-dim); font-weight:400; margin-left:3px; font-style:italic; }
-[data-theme="koza"] tr.total-row td{ background:#F1E8D4 !important; color:var(--coral); border-top:1px solid #D9CBAE; font-size:13px; font-weight:600; padding:10px 16px; }
-[data-theme="koza"] tr.total-row td.col-amt{ font-size:19px !important; color:var(--coral); }
+[data-theme="koza"] td.col-opis .meta{ font-size:calc(12px * var(--fs,1)); margin-top:3px; }
+[data-theme="koza"] td.col-amt{ font-weight:600; font-size:calc(18px * var(--fs,1)) !important; color:var(--blue-deep); }
+[data-theme="koza"] td.col-amt .cur{ font-size:calc(13px * var(--fs,1)); color:var(--text-dim); font-weight:400; margin-left:3px; font-style:italic; }
+[data-theme="koza"] tr.total-row td{ background:#F1E8D4 !important; color:var(--coral); border-top:1px solid #D9CBAE; font-size:calc(13px * var(--fs,1)); font-weight:600; padding:10px 16px; }
+[data-theme="koza"] tr.total-row td.col-amt{ font-size:calc(19px * var(--fs,1)) !important; color:var(--coral); }
 [data-theme="koza"] .bottom-bar{ left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:8px; border:1px solid #D9CDB4; border-radius:34px; background:rgba(248,243,232,.93); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 12px 26px -12px rgba(60,45,20,.45); }
 [data-theme="koza"] .entry-input-wrap{ background:#EDE4D0; border:none; }
 [data-theme="koza"] .send-btn{ width:50px; height:50px; background:var(--blue-deep); color:#EAD6A2; box-shadow:inset 0 0 0 2px #1F3A2E, inset 0 0 0 3.5px rgba(214,184,120,.6); }
@@ -420,27 +423,27 @@ html[data-theme="ponoc"]{
 [data-theme="ponoc"] .tr2-total{ margin-top:4px; display:flex; align-items:center; gap:10px; text-align:left; padding:9px 16px; border-radius:14px;
   background:var(--card-shine), var(--bg-card); border:1px solid var(--line); box-shadow:0 3px 12px rgba(0,0,0,.4); }
 [data-theme="ponoc"] .tr2-left{ display:flex; flex-direction:column; min-width:0; }
-[data-theme="ponoc"] .tr2-total .tr2-proj{ display:block; font-family:var(--font-title); font-size:17px; font-weight:600; color:var(--gold); letter-spacing:.4px; line-height:1.1; }
-[data-theme="ponoc"] .tr2-total .tr2-label{ font-size:11.5px; text-transform:none; letter-spacing:0; color:var(--text-dim); }
-[data-theme="ponoc"] .tr2-total .tr2-val{ margin-left:auto; font-size:27px; font-weight:600; color:var(--text); letter-spacing:.2px; }
-[data-theme="ponoc"] .tr2-val .cur{ font-family:var(--font-ui); font-size:13px; font-weight:400; color:var(--text-dim); margin-left:3px; }
+[data-theme="ponoc"] .tr2-total .tr2-proj{ display:block; font-family:var(--font-title); font-size:calc(17px * var(--fs,1)); font-weight:600; color:var(--gold); letter-spacing:.4px; line-height:1.1; }
+[data-theme="ponoc"] .tr2-total .tr2-label{ font-size:calc(11.5px * var(--fs,1)); text-transform:none; letter-spacing:0; color:var(--text-dim); }
+[data-theme="ponoc"] .tr2-total .tr2-val{ margin-left:auto; font-size:calc(27px * var(--fs,1)); font-weight:600; color:var(--text); letter-spacing:.2px; }
+[data-theme="ponoc"] .tr2-val .cur{ font-family:var(--font-ui); font-size:calc(13px * var(--fs,1)); font-weight:400; color:var(--text-dim); margin-left:3px; }
 /* dani: natpis kao u prevodiocu, pločice sa crnim razmakom od 2px */
 [data-theme="ponoc"] .list-area{ padding:6px 10px 0; }
 [data-theme="ponoc"] .group-block{ border:none; border-radius:0; overflow:visible; margin-bottom:6px; }
-[data-theme="ponoc"] .group-head{ background:none; color:var(--gold); font-family:var(--font-title); font-size:15px; font-weight:600; letter-spacing:.4px; line-height:1; padding:0 6px 3px; }
+[data-theme="ponoc"] .group-head{ background:none; color:var(--gold); font-family:var(--font-title); font-size:calc(15px * var(--fs,1)); font-weight:600; letter-spacing:.4px; line-height:1; padding:0 6px 3px; }
 [data-theme="ponoc"] table.entries-table{ background:transparent; border-collapse:separate; border-spacing:0 2px; margin-top:-2px; }
 [data-theme="ponoc"] table.entries-table tr, [data-theme="ponoc"] table.entries-table tr:nth-child(even){ background:transparent; }
-[data-theme="ponoc"] table.entries-table td{ background:var(--card-shine), var(--bg-card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:12px 16px; font-size:15.5px; }
+[data-theme="ponoc"] table.entries-table td{ background:var(--card-shine), var(--bg-card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:12px 16px; font-size:calc(15.5px * var(--fs,1)); }
 [data-theme="ponoc"] table.entries-table tr:first-child td:first-child{ border-top-left-radius:14px; }
 [data-theme="ponoc"] table.entries-table tr:first-child td:last-child{ border-top-right-radius:14px; }
 [data-theme="ponoc"] table.entries-table tr:last-child td:first-child{ border-bottom-left-radius:14px; }
 [data-theme="ponoc"] table.entries-table tr:last-child td:last-child{ border-bottom-right-radius:14px; }
 [data-theme="ponoc"] td.col-opis{ font-weight:500; }
-[data-theme="ponoc"] td.col-opis .meta{ font-size:12.5px; margin-top:2px; }
-[data-theme="ponoc"] td.col-amt{ font-size:19px !important; font-weight:600; color:var(--text); }
-[data-theme="ponoc"] td.col-amt .cur{ font-family:var(--font-ui); font-size:12px; font-weight:400; color:var(--text-dim); margin-left:2px; }
-[data-theme="ponoc"] tr.total-row td{ background:var(--bg-elevated) !important; color:var(--gold-deep); font-family:var(--font-title); font-size:16px; font-weight:600; letter-spacing:.3px; padding:9px 16px; }
-[data-theme="ponoc"] tr.total-row td.col-amt{ font-size:20px !important; color:var(--gold-deep); }
+[data-theme="ponoc"] td.col-opis .meta{ font-size:calc(12.5px * var(--fs,1)); margin-top:2px; }
+[data-theme="ponoc"] td.col-amt{ font-size:calc(19px * var(--fs,1)) !important; font-weight:600; color:var(--text); }
+[data-theme="ponoc"] td.col-amt .cur{ font-family:var(--font-ui); font-size:calc(12px * var(--fs,1)); font-weight:400; color:var(--text-dim); margin-left:2px; }
+[data-theme="ponoc"] tr.total-row td{ background:var(--bg-elevated) !important; color:var(--gold-deep); font-family:var(--font-title); font-size:calc(16px * var(--fs,1)); font-weight:600; letter-spacing:.3px; padding:9px 16px; }
+[data-theme="ponoc"] tr.total-row td.col-amt{ font-size:calc(20px * var(--fs,1)) !important; color:var(--gold-deep); }
 /* donja traka */
 [data-theme="ponoc"] .bottom-bar{ background:#000; border-top:1px solid var(--line); }
 [data-theme="ponoc"] .entry-input-wrap{ background:#000; border:1px solid var(--line); border-radius:999px; }
@@ -484,7 +487,7 @@ input::selection, textarea::selection{ background:color-mix(in srgb, var(--hd-ac
 /* v4: kartica ukupno za vreme pretrage — isprekidan okvir, natpis „pronađeno: …“ */
 .tr2-total.is-search{ border:1.5px dashed var(--hd-search-b, var(--hd-acc, var(--blue-deep))) !important; }
 [data-theme="klasicna"], [data-theme="banka"]{ --hd-search-b:var(--gold); }
-[data-theme="klasicna"] .tr2-total.is-search .tr2-proj{ text-align:right; max-width:none; font-size:12.5px; font-weight:600; color:rgba(255,255,255,.88); }
+[data-theme="klasicna"] .tr2-total.is-search .tr2-proj{ text-align:right; max-width:none; font-size:calc(12.5px * var(--fs,1)); font-weight:600; color:rgba(255,255,255,.88); }
 .tr2-total.is-search .tr2-left{ min-width:0; }
 .tr2-total.is-search .tr2-proj{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:52vw; }
 [data-theme="ponoc"]{ --hd-acc:var(--gold); }
@@ -498,13 +501,13 @@ html[data-theme] .topbar{ padding:6px 12px 6px; }
 .hd-ico{ gap:3px; }
 .hd-icons + .search-row, .hd-search{ margin-top:6px; }
 /* dugme četa: isti kvadrat kao ikonice u zaglavlju */
-.bottom-bar .icon-btn.chat-sq{ width:54px; height:54px; border-radius:16px; font-size:21px; flex:none; }
+.bottom-bar .icon-btn.chat-sq{ width:54px; height:54px; border-radius:16px; font-size:calc(21px * var(--fs,1)); flex:none; }
 .bottom-bar .icon-btn.chat-sq svg{ width:24px; height:24px; }
 /* polje za unos: zatvoreno jedan red; dok se piše raširi se od zaglavlja do dugmadi */
 .entry-row-input{ position:relative; height:46px; z-index:6; }
 .entry-row-input .entry-input-wrap{ position:absolute; left:0; right:0; bottom:0; height:46px; box-sizing:border-box; align-items:stretch; transition:height .22s cubic-bezier(.2,.8,.2,1), border-radius .22s; }
 html.mi-no-anim .entry-row-input .entry-input-wrap{ transition:none; }
-.entry-input-wrap textarea{ flex:1; min-width:0; width:100%; border:none; background:transparent; padding:9px 6px; font-size:14.5px; line-height:20px; color:var(--text); font-family:inherit; resize:none; overflow:hidden; white-space:nowrap; outline:none !important; box-sizing:border-box; margin:0; }
+.entry-input-wrap textarea{ flex:1; min-width:0; width:100%; border:none; background:transparent; padding:9px 6px; font-size:calc(14.5px * var(--fs,1)); line-height:20px; color:var(--text); font-family:inherit; resize:none; overflow:hidden; white-space:nowrap; outline:none !important; box-sizing:border-box; margin:0; }
 .entry-input-wrap textarea::placeholder{ color:var(--text-dim); }
 body:not(.mi-rest) .entry-row-input:focus-within .entry-input-wrap{ height:var(--mi-open-h, 160px); border-radius:14px !important; box-shadow:0 0 0 8px var(--bg); }
 body:not(.mi-rest) .entry-row-input:focus-within textarea{ white-space:pre-wrap; overflow-y:auto; }
@@ -519,7 +522,7 @@ body:not(.mi-rest) .entry-row-input:focus-within textarea{ white-space:pre-wrap;
 /* ===== v53 (Zoran 15.12.): dok se čeka odgovor — kružić + „Obrađujem „tekst“…“ na dugmetu Pošalji (ranije prazno dugme) ===== */
 .send-btn.send-busy, .send-btn.send-busy:disabled{ opacity:1; cursor:default; display:flex; align-items:center; justify-content:center; gap:10px; padding:0 16px; min-width:0; }
 .send-btn .spinner{ flex:none; width:20px; height:20px; box-sizing:border-box; border:3px solid currentColor; border-right-color:transparent; border-radius:50%; animation:sendSpin .8s linear infinite; }
-.send-btn .send-wait{ min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:17px; font-weight:600; }
+.send-btn .send-wait{ min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:calc(17px * var(--fs,1)); font-weight:600; }
 @keyframes sendSpin{ to{ transform:rotate(360deg); } }
 /* ===== v52 (Zoran 15.12.): dug pritisak na tekst ne označava i ne otvara Chrome meni (Pretvori/Kopirajte);
    polja za unos i odgovori u četu ostaju za označavanje/kopiranje ===== */
@@ -530,28 +533,28 @@ input, textarea, [contenteditable], .chat-bubble, .chat-bubble *{ -webkit-user-s
 .note-top{ display:none; position:fixed; top:0; left:0; right:0; z-index:500; padding:calc(8px + env(safe-area-inset-top,0px)) 12px 0; box-sizing:border-box; background:transparent; pointer-events:none; }
 .note-top.on{ display:block; }
 .note-top .note-bar{ pointer-events:auto; cursor:pointer; touch-action:none; background:color-mix(in srgb, var(--note-c) 22%, var(--bg-card)); box-shadow:0 6px 22px rgba(0,0,0,.28); }
-.note-bar{ max-width:560px; margin:0 auto; min-height:92px; box-sizing:border-box; display:flex; align-items:center; gap:14px; padding:10px 16px; border-radius:14px; background:color-mix(in srgb, var(--note-c) 25%, var(--bg)); border:1.5px solid color-mix(in srgb, var(--note-c) 55%, var(--bg)); color:var(--text); font-size:21px; font-weight:600; line-height:1.2; overflow:hidden; }
+.note-bar{ max-width:560px; margin:0 auto; min-height:92px; box-sizing:border-box; display:flex; align-items:center; gap:14px; padding:10px 16px; border-radius:14px; background:color-mix(in srgb, var(--note-c) 25%, var(--bg)); border:1.5px solid color-mix(in srgb, var(--note-c) 55%, var(--bg)); color:var(--text); font-size:calc(21px * var(--fs,1)); font-weight:600; line-height:1.2; overflow:hidden; }
 .note-bar .note-ic{ flex:none; width:40px; height:40px; box-sizing:border-box; border-radius:50%; border:2px solid var(--note-c); color:var(--note-c); display:flex; align-items:center; justify-content:center; }
 .note-bar.warn{ --note-c:var(--coral); }
 .note-bar .note-tx{ min-width:0; flex:1; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere; }
-.note-bar.warn .note-tx{ font-size:17px; -webkit-line-clamp:4; }
+.note-bar.warn .note-tx{ font-size:calc(17px * var(--fs,1)); -webkit-line-clamp:4; }
 
 /* ===== v11: korpa ===== */
 .trash-top{ display:flex; justify-content:space-between; align-items:center; margin:14px 2px 8px; }
-.trash-link{ background:none; border:none; padding:8px 4px; font-family:inherit; font-size:14px; font-weight:700; color:var(--hd-acc, var(--blue-deep)); cursor:pointer; }
+.trash-link{ background:none; border:none; padding:8px 4px; font-family:inherit; font-size:calc(14px * var(--fs,1)); font-weight:700; color:var(--hd-acc, var(--blue-deep)); cursor:pointer; }
 .trash-link.danger{ color:var(--coral); }
 .trash-item{ display:flex; align-items:center; gap:12px; padding:12px; margin-bottom:6px; border-radius:12px; background:var(--bg-card); border:1px solid var(--line); cursor:pointer; }
 .trash-item.sel{ border-color:var(--hd-acc, var(--blue-deep)); }
-.trash-check{ width:22px; height:22px; flex:none; border-radius:6px; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--on-accent); }
+.trash-check{ width:22px; height:22px; flex:none; border-radius:6px; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:calc(13px * var(--fs,1)); font-weight:800; color:var(--on-accent); }
 .trash-item.sel .trash-check{ background:var(--hd-acc, var(--blue-deep)); border-color:var(--hd-acc, var(--blue-deep)); }
 .trash-tx{ min-width:0; flex:1; }
-.trash-name{ font-size:15px; font-weight:600; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.trash-name{ font-size:calc(15px * var(--fs,1)); font-weight:600; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .trash-item.is-proj .trash-name{ font-weight:800; }
-.trash-sub{ font-size:12px; color:var(--text-dim); margin-top:2px; }
+.trash-sub{ font-size:calc(12px * var(--fs,1)); color:var(--text-dim); margin-top:2px; }
 .trash-bar{ display:none; position:fixed; left:0; right:0; bottom:0; z-index:5; gap:10px; padding:12px 14px calc(12px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); max-width:560px; margin:0 auto; box-sizing:border-box; }
 .trash-bar.show{ display:flex; }
 #settingsModal:has(.trash-bar.show) .set-body{ padding-bottom:96px; }
-.trash-bar button{ flex:1; padding:13px 10px; border-radius:12px; font-family:inherit; font-size:14.5px; font-weight:700; cursor:pointer; }
+.trash-bar button{ flex:1; padding:13px 10px; border-radius:12px; font-family:inherit; font-size:calc(14.5px * var(--fs,1)); font-weight:700; cursor:pointer; }
 .trash-bar .trash-purge{ background:transparent; border:1.5px solid var(--coral); color:var(--coral); }
 
 /* ===== v12: uputstvo (kao Arhiva) ===== */
@@ -559,22 +562,22 @@ input, textarea, [contenteditable], .chat-bubble, .chat-bubble *{ -webkit-user-s
 .guide-list{ background:var(--bg-card); border:1px solid var(--line); border-radius:13px; overflow:hidden; }
 .guide-item{ border-bottom:1px solid var(--line); }
 .guide-item:last-child{ border-bottom:none; }
-.guide-item summary{ list-style:none; display:flex; align-items:center; gap:10px; padding:15px 14px; cursor:pointer; font-size:15px; font-weight:700; color:var(--text); }
+.guide-item summary{ list-style:none; display:flex; align-items:center; gap:10px; padding:15px 14px; cursor:pointer; font-size:calc(15px * var(--fs,1)); font-weight:700; color:var(--text); }
 .guide-item summary::-webkit-details-marker{ display:none; }
 .guide-item summary span{ flex:1; min-width:0; }
-.guide-chev{ font-style:normal; color:var(--text-dim); font-size:20px; line-height:1; transition:transform .18s ease; }
+.guide-chev{ font-style:normal; color:var(--text-dim); font-size:calc(20px * var(--fs,1)); line-height:1; transition:transform .18s ease; }
 .guide-item[open] .guide-chev{ transform:rotate(90deg); color:var(--hd-acc, var(--blue-deep)); }
 .guide-item[open] summary{ color:var(--hd-acc, var(--blue-deep)); }
-.guide-item p{ margin:0; padding:0 14px 12px; font-size:14.5px; line-height:1.55; color:var(--text); }
+.guide-item p{ margin:0; padding:0 14px 12px; font-size:calc(14.5px * var(--fs,1)); line-height:1.55; color:var(--text); }
 .guide-item p:last-child{ padding-bottom:16px; }
 
 /* ===== v14 ===== */
 .psel{ background:var(--bg-card); border:1px solid var(--line); border-radius:10px; padding:8px 10px 10px; margin-bottom:10px; }
 .psel-top{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-.psel-n{ flex:1; font-size:13px; font-weight:700; color:var(--hd-acc, var(--blue-deep)); }
-.psel-x{ border:none; background:none; color:var(--text-dim); font-size:18px; padding:2px 6px; cursor:pointer; }
+.psel-n{ flex:1; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--hd-acc, var(--blue-deep)); }
+.psel-x{ border:none; background:none; color:var(--text-dim); font-size:calc(18px * var(--fs,1)); padding:2px 6px; cursor:pointer; }
 .psel-btns{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
-.psel-btns button{ min-width:0; padding:10px 4px; border-radius:9px; border:1px solid var(--hd-acc, var(--blue-deep)); background:var(--surface); color:var(--hd-acc, var(--blue-deep)); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.psel-btns button{ min-width:0; padding:10px 4px; border-radius:9px; border:1px solid var(--hd-acc, var(--blue-deep)); background:var(--surface); color:var(--hd-acc, var(--blue-deep)); font-family:inherit; font-size:calc(13px * var(--fs,1)); font-weight:700; cursor:pointer; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .psel-btns button.danger{ border-color:var(--coral); background:var(--coral); color:#fff; }
 .psel-btns button:disabled{ opacity:.4; cursor:default; }
 .date-trio input.bad, #editIznos.bad{ border-color:var(--coral) !important; box-shadow:0 0 0 2px color-mix(in srgb, var(--coral) 35%, transparent); }
@@ -582,22 +585,22 @@ input, textarea, [contenteditable], .chat-bubble, .chat-bubble *{ -webkit-user-s
 /* ===== v15: pločice Podešavanja zbijenije (cela lista staje na jedan ekran telefona) ===== */
 .set-body{ padding:12px 12px; }
 .set-tile{ gap:12px; padding:11px 14px; margin:0 0 7px; border-radius:13px; min-height:52px; }
-.set-tile .tile-icon{ font-size:21px; width:28px; }
-.set-tile .tile-title{ font-size:15px; line-height:1.25; }
-.set-tile .tile-sub{ font-size:12px; margin-top:2px; line-height:1.25; }
-.set-tile .tile-chev{ font-size:20px; }
+.set-tile .tile-icon{ font-size:calc(21px * var(--fs,1)); width:28px; }
+.set-tile .tile-title{ font-size:calc(15px * var(--fs,1)); line-height:1.25; }
+.set-tile .tile-sub{ font-size:calc(12px * var(--fs,1)); margin-top:2px; line-height:1.25; }
+.set-tile .tile-chev{ font-size:calc(20px * var(--fs,1)); }
 .set-tile.danger{ margin-top:14px; }
 
 /* ===== v16: Podešavanja u dve grupe ===== */
-.set-group{ font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--hd-acc, var(--blue-deep)); margin:6px 4px 7px; }
+.set-group{ font-size:calc(11.5px * var(--fs,1)); font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--hd-acc, var(--blue-deep)); margin:6px 4px 7px; }
 .set-group ~ .set-group{ margin-top:16px; }
 .set-tile.danger{ margin-top:0; }
 
 /* ===== v18: pločice Podešavanja što niže, a pregledne (48 px = najmanja dodirna površina po Androidu) ===== */
 .set-body .set-tile{ min-height:48px; padding:6px 12px; margin:0 0 6px; gap:11px; border-radius:12px; }
-.set-body .set-tile .tile-icon{ font-size:20px; width:26px; }
-.set-body .set-tile .tile-title{ font-size:15px; line-height:1.2; }
-.set-body .set-tile .tile-sub{ font-size:12px; line-height:1.2; margin-top:1px; }
+.set-body .set-tile .tile-icon{ font-size:calc(20px * var(--fs,1)); width:26px; }
+.set-body .set-tile .tile-title{ font-size:calc(15px * var(--fs,1)); line-height:1.2; }
+.set-body .set-tile .tile-sub{ font-size:calc(12px * var(--fs,1)); line-height:1.2; margin-top:1px; }
 .set-body .set-group{ margin:4px 4px 6px; }
 .set-body .set-group ~ .set-group{ margin-top:12px; }
 
@@ -634,26 +637,26 @@ html[data-theme] .entries-table tr.nr-row td, html[data-theme] .entries-table tr
 .to-top:active{ background:var(--bg-elevated); }
 /* v43: broj kursa od 6+ znakova (npr. 0,0025) sitnije, da uvek stane u kvadrat od 54 px bez obzira na font telefona */
 /* v44: dnevnik grešaka (modul dnevnik-gresaka) */
-.err-count{ display:block; margin:6px auto 0; padding:4px 12px; border-radius:12px; border:1px solid var(--line); background:none; color:#E5484D; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.err-count{ display:block; margin:6px auto 0; padding:4px 12px; border-radius:12px; border:1px solid var(--line); background:none; color:#E5484D; font:inherit; font-size:calc(12px * var(--fs,1)); font-weight:700; cursor:pointer; }
 #settingsModal .err-count, #settingsModal .modal-actions button{ font-family:inherit; }
 .err-row{ border-top:1px solid var(--line); padding:9px 2px; }
 /* v47: modul gboard-backspace v3 — osenčeno polje: prazno, stari tekst kao senka u boji teksta */
 input.pre-sel, textarea.pre-sel{ background:color-mix(in srgb, var(--accent) 20%, var(--bg)) !important; }
 input.pre-sel::placeholder, textarea.pre-sel::placeholder{ color:var(--text); opacity:1; }
-.err-meta{ font-size:11px; color:var(--text-dim); }
-.err-msg{ font-size:13px; color:var(--text); margin-top:3px; word-break:break-word; }
-.hd-rate .hr-v.hr-v-md{ font-size:13.5px; letter-spacing:-.2px; }
-.hd-rate .hr-v.hr-v-sm{ font-size:12px; letter-spacing:-.2px; }
+.err-meta{ font-size:calc(11px * var(--fs,1)); color:var(--text-dim); }
+.err-msg{ font-size:calc(13px * var(--fs,1)); color:var(--text); margin-top:3px; word-break:break-word; }
+.hd-rate .hr-v.hr-v-md{ font-size:calc(13.5px * var(--fs,1)); letter-spacing:-.2px; }
+.hd-rate .hr-v.hr-v-sm{ font-size:calc(12px * var(--fs,1)); letter-spacing:-.2px; }
 
 /* v29: poslednji upisan kurs (iz bilo kog projekta) samo kao predlog — pilula u stilu zlatnog boda */
-.modal .rate-last{ display:inline-flex; align-items:center; margin:2px 0 12px; padding:7px 13px; border-radius:20px; border:1.5px dashed var(--nr-b); background:var(--nr-bg); color:var(--nr-c); font-size:14px; font-weight:600; font-family:var(--font-ui); cursor:pointer; }
+.modal .rate-last{ display:inline-flex; align-items:center; margin:2px 0 12px; padding:7px 13px; border-radius:20px; border:1.5px dashed var(--nr-b); background:var(--nr-bg); color:var(--nr-c); font-size:calc(14px * var(--fs,1)); font-weight:600; font-family:var(--font-ui); cursor:pointer; }
 
 /* v30 (Zoran 15.10.): Klasična — kartica ukupno kao u ostalim temama: levo „UKUPNO“ i broj stavki ispod, iznos desno u istom redu */
 [data-theme="klasicna"] .tr2-total{ display:flex; align-items:center; gap:10px; text-align:left; padding:8px 14px; }
 [data-theme="klasicna"] .tr2-total .tr2-left{ display:block; min-width:0; }
-[data-theme="klasicna"] .tr2-total .tr2-proj{ display:block; position:relative; font-size:11px; font-weight:800; color:var(--total-val); text-transform:uppercase; letter-spacing:0.4px; }
-[data-theme="klasicna"] .tr2-total .tr2-label{ font-size:9.5px; margin-top:1px; }
-[data-theme="klasicna"] .tr2-total .tr2-val{ margin-left:auto; text-align:right; font-size:18px; }
+[data-theme="klasicna"] .tr2-total .tr2-proj{ display:block; position:relative; font-size:calc(11px * var(--fs,1)); font-weight:800; color:var(--total-val); text-transform:uppercase; letter-spacing:0.4px; }
+[data-theme="klasicna"] .tr2-total .tr2-label{ font-size:calc(9.5px * var(--fs,1)); margin-top:1px; }
+[data-theme="klasicna"] .tr2-total .tr2-val{ margin-left:auto; text-align:right; font-size:calc(18px * var(--fs,1)); }
 
 /* v31: brisanje prevlačenjem (kao Apoteka v52) */
 .group-block{ position:relative; }
@@ -663,23 +666,23 @@ html[data-theme] .entries-table tr[id^="entry-"] > td:not(:first-child), html[da
 html[data-theme] .entries-table tr.sw-dim > td:not(:first-child), html[data-theme] .entries-table tr.sw-dim > td:not(:first-child) *{ color:transparent !important; text-decoration-color:transparent !important; -webkit-text-fill-color:transparent; }
 .sw-del{ position:absolute; width:84px; box-sizing:border-box; border:none; z-index:3;
   background:#FF0000; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-  padding:0; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  padding:0; font-family:inherit; font-size:calc(13px * var(--fs,1)); font-weight:600; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .sw-del svg{ width:24px; height:24px; display:block !important; }
 
 /* v33: zbir po kategorijama (dodir na karticu ukupno) */
 .tr2-total{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
-.ct-sub{ font-size:13px; color:var(--text-dim); margin:-4px 0 8px; }
+.ct-sub{ font-size:calc(13px * var(--fs,1)); color:var(--text-dim); margin:-4px 0 8px; }
 .ct-wrap{ max-height:calc(100vh - var(--hd-bottom,0px) - 170px); overflow-y:auto; margin:0 -4px; }
 .cat-table{ width:100%; border-collapse:collapse; }
-.cat-table td{ padding:9px 4px; border-bottom:1px solid var(--line); vertical-align:middle; color:var(--text); font-size:15px; }
+.cat-table td{ padding:9px 4px; border-bottom:1px solid var(--line); vertical-align:middle; color:var(--text); font-size:calc(15px * var(--fs,1)); }
 .cat-table .ct-name{ font-weight:600; overflow-wrap:anywhere; }
-.cat-table .ct-n{ display:block; font-size:12px; font-weight:400; color:var(--text-dim); margin-top:1px; }
+.cat-table .ct-n{ display:block; font-size:calc(12px * var(--fs,1)); font-weight:400; color:var(--text-dim); margin-top:1px; }
 .cat-table .ct-amt{ text-align:right; white-space:nowrap; font-weight:700; font-family:var(--font-num); padding-left:8px; }
-.cat-table .ct-cur{ font-size:12px; font-weight:400; color:var(--text-dim); }
-.cat-table .ct-pct{ text-align:right; white-space:nowrap; width:1%; padding-left:10px; color:var(--hd-acc, var(--blue-deep)); font-weight:700; font-size:14px; }
+.cat-table .ct-cur{ font-size:calc(12px * var(--fs,1)); font-weight:400; color:var(--text-dim); }
+.cat-table .ct-pct{ text-align:right; white-space:nowrap; width:1%; padding-left:10px; color:var(--hd-acc, var(--blue-deep)); font-weight:700; font-size:calc(14px * var(--fs,1)); }
 .cat-table tr.ct-sum td{ border-bottom:none; border-top:2px solid var(--line); font-weight:800; }
-.ct-empty{ color:var(--text-dim); font-size:14px; }
-.ct-miss{ margin-top:10px; font-size:13.5px; font-weight:600; color:var(--nr-c); text-decoration:underline; text-underline-offset:2px; cursor:pointer; text-align:right; }
+.ct-empty{ color:var(--text-dim); font-size:calc(14px * var(--fs,1)); }
+.ct-miss{ margin-top:10px; font-size:calc(13.5px * var(--fs,1)); font-weight:600; color:var(--nr-c); text-decoration:underline; text-underline-offset:2px; cursor:pointer; text-align:right; }
 
 /* v34 */
 .settings-hint .ok-tx{ color:var(--hd-acc, var(--blue-deep)); font-weight:600; }
@@ -699,23 +702,23 @@ html:not([data-theme]) .tile-icon svg, html[data-theme="klasicna"] .tile-icon sv
 @keyframes trNewGlow{ 0%{ box-shadow:inset 0 0 0 999px color-mix(in srgb, var(--gold) 38%, transparent); } 100%{ box-shadow:inset 0 0 0 999px transparent; } }
 .entries-table tr.tr-new > td{ animation:trNewGlow 1.8s ease-out; }
 .cat-chips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
-.cat-chip{ border:1px solid var(--line); background:var(--bg-card); color:var(--text); border-radius:16px; padding:6px 12px; font-size:13.5px; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.cat-chip{ border:1px solid var(--line); background:var(--bg-card); color:var(--text); border-radius:16px; padding:6px 12px; font-size:calc(13.5px * var(--fs,1)); font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .cat-chip.on{ border-color:var(--hd-acc, var(--blue-deep)); color:var(--hd-acc, var(--blue-deep)); font-weight:700; box-shadow:inset 0 0 0 1px var(--hd-acc, var(--blue-deep)); }
-.cat-table tr.ct-avg td{ border-bottom:none; color:var(--text-dim); font-weight:600; font-size:14px; padding-top:4px; }
+.cat-table tr.ct-avg td{ border-bottom:none; color:var(--text-dim); font-weight:600; font-size:calc(14px * var(--fs,1)); padding-top:4px; }
 .cat-table tr.ct-avg .ct-amt{ color:var(--text); }
 .chat-sugg{ display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:16px; padding:0 20px; }
-.chat-sugg-btn{ border:1px solid var(--line); background:var(--bg-card); color:var(--text); border-radius:18px; padding:9px 16px; font-size:14px; font-family:inherit; cursor:pointer; max-width:100%; -webkit-tap-highlight-color:transparent; }
+.chat-sugg-btn{ border:1px solid var(--line); background:var(--bg-card); color:var(--text); border-radius:18px; padding:9px 16px; font-size:calc(14px * var(--fs,1)); font-family:inherit; cursor:pointer; max-width:100%; -webkit-tap-highlight-color:transparent; }
 </style>
 </head>
 <body>
 <div class="modal-backdrop small-modal" id="exitBackdrop" style="display:none;">
   <div class="modal" style="text-align:center;">
-    <div style="font-size:128px; line-height:1; margin-bottom:10px;">🚪</div>
+    <div style="font-size:calc(128px * var(--fs,1)); line-height:1; margin-bottom:10px;">🚪</div>
     <h2>Izlazak iz aplikacije</h2>
-    <p style="font-size:14.5px; color:var(--text); line-height:1.5; margin:0 0 20px;">Da li sigurno želite da izađete?</p>
+    <p style="font-size:calc(14.5px * var(--fs,1)); color:var(--text); line-height:1.5; margin:0 0 20px;">Da li sigurno želite da izađete?</p>
     <div class="modal-actions">
-      <button class="cancel-btn" id="exitStayBtn"><span style="font-size:44px; vertical-align:-14px; margin-right:6px;">↩️</span>Ostani</button>
-      <button class="delete-btn" id="exitLeaveBtn"><span style="font-size:44px; vertical-align:-14px; margin-right:6px;">🚪</span>Izađi</button>
+      <button class="cancel-btn" id="exitStayBtn"><span style="font-size:calc(44px * var(--fs,1)); vertical-align:-14px; margin-right:6px;">↩️</span>Ostani</button>
+      <button class="delete-btn" id="exitLeaveBtn"><span style="font-size:calc(44px * var(--fs,1)); vertical-align:-14px; margin-right:6px;">🚪</span>Izađi</button>
     </div>
   </div>
 </div>
@@ -857,6 +860,7 @@ const I18N = {
     tile_excel_sub: 'izvoz i uvoz tabele',
     tile_backup: 'rezervna kopija',
     tile_theme: 'tema',
+    tile_font: 'veličina slova', font_hint: 'uvećavaju se slova u celoj aplikaciji; promena se vidi odmah. izbor se pamti i čuva u rezervnoj kopiji.',
     theme_hint: 'promena se vidi odmah. izbor se pamti i čuva u rezervnoj kopiji.',
     key_status_set: 'ključ je unet',
     key_status_missing: 'ključ nije unet',
@@ -1021,6 +1025,7 @@ const I18N = {
     tile_excel_sub: 'export and import a spreadsheet',
     tile_backup: 'backup',
     tile_theme: 'theme',
+    tile_font: 'text size', font_hint: 'text is enlarged throughout the app; the change applies immediately. your choice is remembered and saved in the backup.',
     theme_hint: 'the change applies immediately. your choice is remembered and saved in the backup.',
     key_status_set: 'key is saved',
     key_status_missing: 'key is not set',
@@ -1246,6 +1251,20 @@ function setTheme(id){
   lsSet('troskovi:theme', id);
   applyTheme(id);
 }
+/* v58 (Zoran 15.12.): veličina slova — svaki font-size je calc(Npx * var(--fs,1)); uvećavaju se SAMO slova (CSS zoom je kvario
+   prevlačenje i merenja položaja). Čuva se i u rezervnoj kopiji. */
+const FONT_SIZES = [ {v:1, sr:'obična', en:'normal'}, {v:1.1, sr:'veća', en:'larger'}, {v:1.2, sr:'najveća', en:'largest'} ];
+function getFontScale(){ const v = lsGet('troskovi:fontScale'); const n = v ? parseFloat(v.value) : 1; return FONT_SIZES.some(x=>x.v===n) ? n : 1; }
+function applyFontScale(z){ if(z>1) document.documentElement.style.setProperty('--fs', String(z)); else document.documentElement.style.removeProperty('--fs'); }
+function fontScaleName(z){ const o = FONT_SIZES.find(x=>x.v===z) || FONT_SIZES[0]; return resolveAppLanguage().startsWith('sr') ? o.sr : o.en; }
+function setFontScale(z){ if(!FONT_SIZES.some(x=>x.v===z)) return; lsSet('troskovi:fontScale', String(z)); applyFontScale(z); }
+function fontOptionsHtml(){
+  const cur = getFontScale();
+  return FONT_SIZES.map(x=>'<button class="theme-opt fs-opt'+(x.v===cur?' on':'')+'" onclick="pickFontScale('+x.v+')">'+
+    '<span class="sw fs-sw"><b style="font-size:'+Math.round(15*x.v)+'px">Aa</b></span>'+
+    '<span class="t-name">'+escapeHtml(fontScaleName(x.v))+'<small>'+Math.round(x.v*100)+'%</small></span><span class="t-check">'+(x.v===cur?'✓':'')+'</span></button>').join('');
+}
+function pickFontScale(z){ setFontScale(z); const l = document.getElementById('fontOptList'); if(l) l.innerHTML = fontOptionsHtml(); }
 function pickTheme(id){
   setTheme(id);
   const list = document.getElementById('themeOptList');
@@ -1263,6 +1282,7 @@ const ICONS = {
   sEdit:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',
   sTable:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M9.5 4.5v15"/></svg>',
   sGlobe:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></svg>',
+  sType:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h10v2"></path><path d="M9 5v14"></path><path d="M7 19h4"></path><path d="M14 12v-1.5h6V12"></path><path d="M17 10.5V19"></path><path d="M15.5 19h3"></path></svg>',
   sPalette:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 100 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.8 0-1 .8-1.7 1.8-1.7h2.2a3.7 3.7 0 003.7-3.7C20.5 6.8 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1.1"/><circle cx="10.5" cy="7.6" r="1.1"/><circle cx="15" cy="7.8" r="1.1"/></svg>',
   sArchive:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1"/><path d="M5 9v9.5a1 1 0 001 1h12a1 1 0 001-1V9"/><path d="M10 13h4"/></svg>',
   sKey:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/></svg>',
@@ -1556,7 +1576,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 57; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 58; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -2937,14 +2957,14 @@ function renderProjectList(){
   const list = document.getElementById('projListArea');
   if(!list) return;
   if(filtered.length===0){
-    list.innerHTML = '<div style="text-align:center; color:var(--text-dim); font-size:13.5px; padding:20px 0;">'+t('no_projects_found')+'</div>';
+    list.innerHTML = '<div style="text-align:center; color:var(--text-dim); font-size:calc(13.5px * var(--fs,1)); padding:20px 0;">'+t('no_projects_found')+'</div>';
     return;
   }
   list.innerHTML = filtered.map(p=>{
     const sel = selectedProjectIds.has(p.id);
-    const checkbox = selectMode ? ('<span style="width:21px;height:21px;border-radius:6px;border:2px solid '+(sel?'var(--accent)':'var(--line)')+';background:'+(sel?'var(--accent)':'transparent')+';display:flex;align-items:center;justify-content:center;color:var(--on-accent);font-size:13px;font-weight:800;flex:none;">'+(sel?'✓':'')+'</span>') : '';
+    const checkbox = selectMode ? ('<span style="width:21px;height:21px;border-radius:6px;border:2px solid '+(sel?'var(--accent)':'var(--line)')+';background:'+(sel?'var(--accent)':'transparent')+';display:flex;align-items:center;justify-content:center;color:var(--on-accent);font-size:calc(13px * var(--fs,1));font-weight:800;flex:none;">'+(sel?'✓':'')+'</span>') : '';
     const createdStr = projDateISO(p) ? dmyFromISO(projDateISO(p)) : '';
-    return '<div class="proj-item '+(p.id===currentProjectId && !selectMode?'active':'')+'" onclick="handleProjectRowClick(\''+p.id+'\')" ontouchstart="startLongPress(\''+p.id+'\')" ontouchend="cancelLongPress()" ontouchmove="cancelLongPress()">'+checkbox+'<div style="display:flex; flex-direction:column; min-width:0;"><span class="pname">'+escapeHtml(p.name)+'</span>'+(createdStr?('<span style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">'+t('hd_since')+' '+createdStr+'</span>'):'')+'</div></div>';
+    return '<div class="proj-item '+(p.id===currentProjectId && !selectMode?'active':'')+'" onclick="handleProjectRowClick(\''+p.id+'\')" ontouchstart="startLongPress(\''+p.id+'\')" ontouchend="cancelLongPress()" ontouchmove="cancelLongPress()">'+checkbox+'<div style="display:flex; flex-direction:column; min-width:0;"><span class="pname">'+escapeHtml(p.name)+'</span>'+(createdStr?('<span style="font-size:calc(10.5px * var(--fs,1)); color:var(--text-dim); margin-top:2px;">'+t('hd_since')+' '+createdStr+'</span>'):'')+'</div></div>';
   }).join('');
 }
 function startLongPress(pid){
@@ -3066,8 +3086,8 @@ function openProjectSwitcher(){
   backdrop.innerHTML = '<div class="modal" style="padding-top:0;">'+
     '<div style="position:sticky; top:0; background:var(--surface); z-index:2; padding-top:20px; margin:0 -18px; padding-left:18px; padding-right:18px;">'+
     '<button class="modal-close-x" onclick="closeModal()">✕</button><h2 style="margin-bottom:10px;">'+t('projects_title')+'</h2>'+
-    '<div class="field" style="margin-bottom:6px;"><input type="text" id="projSearchInput" placeholder="'+t('search_projects_placeholder')+'" oninput="filterProjectList(this.value)" style="width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:14px;"></div>'+
-    '<div style="font-size:10.5px; color:var(--text-dim); margin-bottom:10px;">'+t('long_press_hint')+'</div>'+
+    '<div class="field" style="margin-bottom:6px;"><input type="text" id="projSearchInput" placeholder="'+t('search_projects_placeholder')+'" oninput="filterProjectList(this.value)" style="width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:calc(14px * var(--fs,1));"></div>'+
+    '<div style="font-size:calc(10.5px * var(--fs,1)); color:var(--text-dim); margin-bottom:10px;">'+t('long_press_hint')+'</div>'+
     '<div id="projSelectBar"></div>'+
     '</div>'+
     '<div id="projListArea" style="padding-top:4px;"></div>'+
@@ -3122,7 +3142,7 @@ function clearSelectedPhoto(){
   render();
 }
 function buildBackup(){
-  const backup = { version:1, exportedAt: new Date().toISOString(), projects: projects, data: {}, settings: { theme: getTheme(), language: getAppLanguageSetting() } };
+  const backup = { version:1, exportedAt: new Date().toISOString(), projects: projects, data: {}, settings: { theme: getTheme(), language: getAppLanguageSetting(), fontScale: getFontScale() } };
   projects.forEach(p=>{
     const e = lsGet('troskovi:entries:'+p.id);
     const r = lsGet('troskovi:rates:'+p.id);
@@ -3241,11 +3261,29 @@ async function ensureDirPermission(dir){
     return perm === 'granted';
   }catch(e){ console.error(e); return false; }
 }
+/* v58: upis u fasciklu po koracima; greška nosi korak i ime fajla (za dnevnik). Ako upis ne uspe, istoimeni fajl
+   (npr. današnja kopija izvezena drugi put) se obriše i upis se pokuša još jednom. */
+async function writeFileInDir(dir, fileName, blob){
+  let korak = 'otvaranje fajla';
+  try{
+    const fh = await dir.getFileHandle(fileName, { create:true });
+    korak = 'otvaranje za upis'; const w = await fh.createWritable();
+    korak = 'upis'; await w.write(blob);
+    korak = 'zatvaranje'; await w.close();
+  }catch(e){
+    const err = new Error(fileName+' · '+korak+' · '+(e && e.name ? e.name+': ' : '')+(e && e.message ? e.message : e)); err.cause = e; throw err;
+  }
+}
+async function writeFileInDirRetry(dir, fileName, blob){
+  try{ await writeFileInDir(dir, fileName, blob); }
+  catch(e1){
+    try{ await dir.removeEntry(fileName); }catch(x){}
+    try{ await writeFileInDir(dir, fileName, blob); logError(t('errlog_where_backup'), e1.message+' → drugi pokušaj uspeo'); }
+    catch(e2){ throw new Error(e1.message+' | drugi pokušaj: '+e2.message); }
+  }
+}
 async function writeBackupToDir(dir, blob, fileName){
-  const fh = await dir.getFileHandle(fileName, { create:true });
-  const w = await fh.createWritable();
-  await w.write(blob);
-  await w.close();
+  await writeFileInDirRetry(dir, fileName, blob);
   try{
     const names = [];
     for await (const [name, h] of dir.entries()){ if(h.kind === 'file' && BACKUP_NAME_RE.test(name)) names.push(name); }
@@ -3326,8 +3364,7 @@ async function saveSafetyCopy(){
   const blob = new Blob([JSON.stringify(buildBackup(), null, 2)], {type:'application/json'});
   if(backupDirHandle && await ensureDirPermission(backupDirHandle)){
     try{
-      const fh = await backupDirHandle.getFileHandle(fileName, { create:true });
-      const w = await fh.createWritable(); await w.write(blob); await w.close();
+      await writeFileInDirRetry(backupDirHandle, fileName, blob);
       try{
         const old = [];
         for await (const [name, h] of backupDirHandle.entries()){ if(h.kind==='file' && PRE_UVOZA_RE.test(name) && name!==fileName) old.push(name); }
@@ -3348,6 +3385,7 @@ async function importWithSafetyCopy(backup){
 function applyBackup(backup, safetyMsg){
   if(backup.settings && backup.settings.theme) setTheme(backup.settings.theme);
   if(backup.settings && backup.settings.language) lsSet('troskovi:language', backup.settings.language);
+  if(backup.settings && backup.settings.fontScale) setFontScale(+backup.settings.fontScale);
   projects = backup.projects;
   let allOk = persistProjects();
   Object.keys(backup.data||{}).forEach(pid=>{
@@ -3553,7 +3591,7 @@ function showConfirmModal(message, onYes, yesLabel, noLabel, yesClass){
   yesClass = yesClass || 'delete-btn';
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='confirmBackdrop';
   backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeConfirmModal()">✕</button><h2>'+t('confirm_title')+'</h2>'+
-    '<p style="font-size:14.5px; color:var(--text); line-height:1.5; margin:0 0 20px;">'+escapeHtml(message)+'</p>'+
+    '<p style="font-size:calc(14.5px * var(--fs,1)); color:var(--text); line-height:1.5; margin:0 0 20px;">'+escapeHtml(message)+'</p>'+
     '<div class="modal-actions">'+
     '<button class="cancel-btn" onclick="closeConfirmModal()">'+escapeHtml(noLabel)+'</button>'+
     '<button class="'+yesClass+'" onclick="runConfirmYes()">'+escapeHtml(yesLabel)+'</button>'+
@@ -3639,6 +3677,7 @@ function renderSettingsTiles(){
     '<div class="set-group">'+t('grp_app')+'</div>'+
     settingsTile(ic('🌐','sGlobe'), t('app_language'), langObj?langObj.label:'', "openSettingsSub('lang')")+
     settingsTile(ic('🎨','sPalette'), t('tile_theme'), themeName(getTheme()), "openSettingsSub('theme')")+
+    settingsTile(ic('🔠','sType'), t('tile_font'), fontScaleName(getFontScale()), "openSettingsSub('font')")+
     settingsTile(ic('💾','sArchive'), t('tile_backup'), t('last_backup_label')+': '+lastBackupDisplay(), "openSettingsSub('backup')")+
     settingsTile(ic('✨','sSpark'), t('tile_ai'), (getApiKey() ? t('key_status_set') : t('key_status_missing'))+' · '+aidnModel(aiModelId()).name, "openSettingsSub('ai')")+
     settingsTile(ic('♻️','sRestore'), t('tr_tile'), trashTileSub(), "openSettingsSub('trash')")+
@@ -3648,7 +3687,7 @@ function renderSettingsTiles(){
   m.scrollTop = 0;
 }
 /* v12: korisničko uputstvo (Podešavanja → uputstvo), kao u Arhivi: naslovi koji se otvaraju dodirom */
-const GUIDE = { 'sr-RS': [["Unos troška", "Dodirni polje dole i upiši trošak, ili ga izgovori preko mikrofona na tastaturi, npr. „kafa 300 dinara“ ili „gorivo 6200 i parking 900“. Dok pišeš, polje se raširi do zaglavlja; dodir van polja ili korak nazad ga zatvara. Prazno polje se skupi u jedan red drugim dodirom, strelicom ili tasterom obriši, a tastatura ostaje otvorena. Dok se trošak obrađuje, na dugmetu Pošalji se okreće kružić i piše šta je poslato, npr. „Obrađujem „kafa 300“…“.", "Strelica ili taster Enter šalje tekst. AI izdvaja opis, iznos, valutu i kategoriju; više troškova u jednoj rečenici postaju posebne stavke. Datum je današnji, osim kad ga kažeš (npr. „juče“ ili „10. oktobra“).", "Trošak se čuva odmah, a gore piše šta je sačuvano; nova stavka u spisku kratko zasija. Tastatura ostaje otvorena za sledeći unos. Ako isti trošak već postoji u projektu, aplikacija prvo pita da li da ga doda ponovo."], ["Slika računa", "Kvadrat „Račun“ u zaglavlju nudi kameru, galeriju ili fajl (slika ili PDF). Izabrana slika se vidi iznad polja za unos; možeš dopisati napomenu i dodirnuti strelicu.", "AI čita stavke i datum sa računa. Kad pojedinačne stavke nisu čitljive, uzima ukupan iznos kao jednu stavku."], ["Ispravka i brisanje", "Dodir na stavku otvara „izmeni stavku“ preko celog ekrana: datum, opis, iznos, valuta, kategorija i napomena. Datum koji ne postoji (npr. 32.10.) se ne čuva: polje pocrveni i gore piše upozorenje. Strelice ↶ ↷ gore vraćaju kucanje reč po reč. Ispod polja „kategorija“ su postojeće kategorije projekta za dodir. „sačuvaj“ čuva izmenu, „otkaži“ ili korak nazad izlazi bez izmene.", "Kad dodirneš polje sa tekstom, polje se isprazni, a stari tekst se vidi osenčen: kucanje ili mikrofon na tastaturi upisuju novo, izlaz iz polja bez unosa vraća stari tekst, a drugi dodir na polje vraća stari tekst da izmeniš deo. „obriši“ u praznom polju vraća na prethodno polje.", "Crvena kanta briše stavku: prvo pita, pa stavka ide u korpu, odakle može da se vrati. Isto radi i prevlačenje stavke ulevo u spisku: zdesna uklizi crveno „Izbriši“ (telefon kratko zazuji kad ostane otvoreno); dodir na stavku ga samo skloni. Iznos se piše kao na računu: zarez za decimale, tačka za hiljade („1.338“ je hiljadu trista trideset osam, „12,50“ je dvanaest i po). Pogrešan iznos se ne čuva: polje pocrveni."], ["Zaglavlje", "Gore je naziv projekta (dodir otvara sve projekte), datum projekta („od 13.09.2026“; dodir otvara „podaci o projektu“, gde se menja) i ⚙ za Podešavanja.", "Ispod su kvadrati: Projekat (nov projekat), Pretraži, Valuta, Sortiraj i Račun. Kartica „ukupno“ pokazuje zbir projekta i broj stavki; dodir na nju otvara zbir po kategorijama (iznos i procenat, za vreme pretrage samo pronađeno) i prosek po danu."], ["Projekti", "Dodir na naziv projekta otvara sve projekte preko celog ekrana; gore je pretraga po nazivu, a dodir na projekat ga otvara. Nov projekat praviš kvadratom „Projekat“.", "Dug pritisak na projekat ga označava i otvara traku izbora sa tri dugmeta: „izmeni“ (naziv i datum projekta, kad je izabran tačno jedan), „izvezi“ (JSON fajl izabranih) i „obriši“ (ide u korpu). ✕ prekida izbor."], ["Valute i kurs", "Svaki projekat ima obračunsku valutu: sve stavke i zbirovi su krupno u njoj, a originalni iznos sitno ispod, kad je u drugoj valuti.", "Prozor „Valuta“ menja obračunsku valutu i za svaku stranu valutu iz stavki ima jedan kurs, za ceo projekat. Kurs se upisuje kao „1 strana valuta = koliko obračunske“ (npr. 1 HUF = 0,30 RSD).", "Kad nekoj valuti nedostaje kurs, kvadrat „Valuta“, njen red u prozoru Valuta i svaka njena stavka dobijaju zlatni okvir, a „upiši kurs ›“ vodi pravo na upis; kad se kurs upiše, vraćaju se u boju teme. Ispod zbira piše „+ N stavki bez kursa ›“. Polje za kurs nove valute je prazno; ispod je predlog „poslednji upisan kurs“ (iz bilo kog projekta, sa datumom) — dodir ga upisuje u polje, a važi tek kad pritisneš „sačuvaj“. Kvadrat „Valuta“ pokazuje valutu kojoj nedostaje kurs, a inače poslednju menjanu."], ["Pretraga i sortiranje", "Kvadrat „Pretraži“ otvara polje za pretragu. Možeš upisati više reči i delove reči, sa ili bez kvačica, npr. „kaf 200“: nalaze se stavke koje sadrže sve upisano, u opisu, kategoriji, napomeni, iznosu ili valuti. Ista pretraga važi i za spisak projekata. Dok pretraga traje, kartica „ukupno“ pokazuje zbir samo pronađenih stavki. ✕ ili brisanje reči vraća ukupno projekta.", "Kvadrat „Sortiraj“ ređa stavke po datumu (uz datum piše i dan, npr. „pon 12.10.“), po kategoriji ili po nazivu.", "Kad otvoriš aplikaciju, promeniš projekat ili uneseš trošak, spisak stoji na poslednjoj unetoj stavci, zajedno sa zbirom njenog dana (ili kategorije), iznad polja za unos. Kad se spisak pomeri naniže, iznad polja se pojavi okrugla strelica: dodir vraća na vrh spiska."], ["AI čet", "Dugme sa oblačićem dole levo otvara razgovor sa AI. Pitaj bilo šta o troškovima svih projekata, npr. „koliko sam potrošio na hranu?“, ili dodirni jedno od gotovih pitanja.", "AI može da predloži izmenu (dodaj, izmeni ili obriši stavku), ali je ne radi sam: predlog primenjuješ tek kad ga potvrdiš. Obrisano iz četa takođe ide u korpu. Kad potvrdiš izmene, aplikacija ih proverava kao običan unos; ako neka nije ispravna, preskače se i poruka kaže koliko je primenjeno."], ["Obaveštenja", "Posle svake radnje gore se pojavi obaveštenje. Kvačica znači da je urađeno, a crveni znak „!“ da nešto treba proveriti (npr. nema interneta ili ključa). Obaveštenje lebdi preko vrha ekrana i ništa ne pomera; dodir na njega ili guranje nagore ga odmah zatvara.", "Obaveštenje posle par sekundi samo nestane; dodir ga ne zatvara, pa za to vreme možeš normalno da radiš. Dok stoji, ekran je spušten, ne zaklonjen."], ["Korpa", "Obrisani troškovi i projekti idu u korpu (Podešavanja → korpa) i tamo čekaju zadati broj dana (podrazumevano 30), a zatim se trajno brišu pri otvaranju aplikacije.", "Dodir na stavku u korpi je označava; dole se pojave „Vrati“ i „Obriši trajno“. Projekat se vraća sa svim stavkama i kursevima. Trošak se vraća u svoj projekat, a ako taj projekat više ne postoji, u otvoren projekat.", "„isprazni korpu“ trajno briše sve. Trajno brisanje uvek još jednom pita."], ["Rezervna kopija", "Podaci se čuvaju samo u Chrome-u na ovom telefonu: kad se u Chrome-u obrišu podaci sajta troskovi.github.io, podaci nestaju. Zato redovno čuvaj rezervnu kopiju.", "Podešavanja → rezervna kopija: „podeli kopiju“ otvara meni za deljenje, pa kopiju jednim dodirom pošalješ u Google Drive ili mejlom, da ne ostane samo na ovom telefonu. „izvezi“ preuzima isti fajl u Preuzimanja, a „uvezi“ ga vraća. Pre uvoza se trenutno stanje samo sačuva kao kopija „troskovi-pre-uvoza-datum.json“ (u fasciklu za kopiju, inače u Preuzimanja; čuva se samo poslednja), pa se pogrešan uvoz može poništiti uvozom te kopije. „fascikla za kopiju“: kad izabereš fasciklu na telefonu, izvoz ide pravo u nju i tamo ostaju poslednje 3 kopije. Kad prođe zadati broj dana bez kopije (podrazumevano 7), na vrhu se pojavi crvena traka-podsetnik.", "Korpa i Gemini ključ ne idu u rezervnu kopiju.", "Aplikacija traži od Chrome-a trajno čuvanje podataka; da li je odobreno, piše na dnu ekrana rezervne kopije. Ako upis u memoriju telefona ikad ne uspe (npr. pun prostor), odmah se pojavi crveno upozorenje „NIJE SAČUVANO!“."], ["Excel", "Podešavanja → Excel: izvoz otvorenog projekta u Excel tabelu, ili uvoz tabele u ovaj ili u nov projekat. Red sa datumom koji ne postoji ili nije prepoznat dobija današnji datum, a obaveštenje posle uvoza kaže koliko je takvih."], ["Ostala podešavanja", "Podešavanja imaju dve grupe: „ovaj projekat“ (podaci o projektu, Excel, obriši projekat) i „aplikacija · svi projekti“ (sve ostalo). Podaci o projektu: naziv i datum projekta (datum koji ne postoji se ne čuva). Jezik aplikacije: automatski po telefonu, srpski ili engleski; važi za celu aplikaciju i sve projekte, a na tom jeziku su i opisi troškova koje piše AI. Tema: pet izgleda, promena se vidi odmah.", "AI obrada: Gemini API ključ (pravi se besplatno na aistudio.google.com, Get API key, i čuva samo na ovom telefonu; bez ključa unos glasom, tekstom i slikom ne radi), izbor modela, trošak i poslednje obrade. Izabrani model radi sve AI poslove. Uz Flash-Lite, ako za 3 sekunde ne počne da odgovara, uskače i 3.8 Flash; 3.8 Flash prvo razmišlja, pa se čeka, a Flash-Lite uskače samo ako on javi grešku ili ne odgovori.", "Sa ikone se aplikacija otvara odmah, iz sačuvane kopije; nova verzija se preuzme u pozadini i vidi se od sledećeg otvaranja (link sa ?v= otvara najnoviju odmah). Na dnu Podešavanja piše broj verzije aplikacije. Ako se na telefonu desi greška, ispod verzije se pojavi crveno „N greške“: dodir otvara dnevnik grešaka, a „Kopiraj“ ga kopira da ga pošalješ."]], 'en-US': [["Adding an expense", "Tap the field at the bottom and type an expense, or dictate it with the keyboard microphone, e.g. “coffee 3 euros” or “fuel 60 and parking 9”. While you type, the field grows up to the header; tapping outside it or going back closes it. An empty field shrinks back to one line with a second tap, the arrow or the delete key, and the keyboard stays open.", "The arrow or the Enter key sends the text. AI picks out the description, amount, currency and category; several expenses in one sentence become separate items. The date is today, unless you say one (e.g. “yesterday” or “October 10”).", "The expense is saved right away and a notice at the top says what was saved; the new item briefly glows in the list. The keyboard stays open for the next entry. If the same expense already exists in the project, the app first asks whether to add it again. While the expense is being processed, the Send button shows a spinning circle and what was sent, e.g. “Processing „coffee 3“…”."], ["Receipt photo", "The “Receipt” square in the header offers the camera, the gallery or a file (image or PDF). The chosen image is shown above the input field; you can add a note and tap the arrow.", "AI reads the items and the date from the receipt. When single items are not readable, it takes the total as one item."], ["Editing and deleting", "Tapping an item opens “edit item” on the full screen: date, description, amount, currency, category and note. A date that does not exist (e.g. Oct 32) is not saved: the field turns red and a warning appears at the top. The ↶ ↷ arrows at the top undo typing word by word. Below the “category” field are the project’s existing categories to tap. “save” saves the change, “cancel” or going back leaves without changes.", "When you tap a field with text, the field empties and the old text is shown shaded: typing or the keyboard microphone enters new text, leaving the field without typing brings the old text back, and a second tap on the field brings the old text back so you can edit part of it. Delete in an empty field goes back to the previous field.", "The red bin deletes the item: it asks first, then the item goes to the trash, where it can be restored. Swiping an item left in the list does the same: a red “Delete” slides in from the right (the phone buzzes briefly when it stays open); tapping the item just hides it. Write the amount as on a Serbian receipt: comma for decimals, dot for thousands (“1.338” is one thousand three hundred thirty-eight, “12,50” is twelve and a half). An invalid amount is not saved: the field turns red."], ["Header", "At the top are the project name (tap to open all projects), the project date (“since 13.09.2026”; tap to open “project details”, where it is changed) and ⚙ for Settings.", "Below are the squares: Project (new project), Search, Currency, Sort and Receipt. The “total” card shows the project total and the number of items; tapping it opens totals by category (amount and percentage, only the found items while searching) and the average per day."], ["Projects", "Tapping the project name opens all projects on the full screen; search by name is at the top, and tapping a project opens it. Make a new project with the “Project” square.", "Long-press a project to select it and open the selection bar: “edit” (project name and date, when exactly one is selected), “export” (a JSON file of the selected) and “delete” (goes to the trash). ✕ ends the selection."], ["Currencies and rates", "Every project has an accounting currency: all items and totals are shown large in it, with the original amount small below when it is in another currency.", "The “Currency” window changes the accounting currency and has one rate for each foreign currency in the items, for the whole project. Enter the rate as “1 foreign currency = how much of the accounting currency” (e.g. 1 HUF = 0.30 RSD).", "When a currency has no rate, the “Currency” square, its row in the Currency window and each of its items get a gold frame, and “enter rate ›” goes straight to entering it; once the rate is entered they return to the theme colour. Below the total it says “+ N items without rate ›”. The rate field for a new currency is empty; below it is a “last entered rate” suggestion (from any project, with its date) — tapping it fills the field, and it applies only after “save”. The “Currency” square shows the currency missing a rate, otherwise the one changed last."], ["Search and sorting", "The “Search” square opens the search field. You can type several words or parts of words, e.g. “coff 3”: items that contain all of them are found, in the description, category, note, amount or currency. The project list is searched the same way. While searching, the “total” card shows the sum of the found items only. ✕ or clearing the word brings back the project total.", "The “Sort” square orders items by date (with the weekday, e.g. “Mon 12.10.”), by category or by name.", "When you open the app, switch projects or add an expense, the list shows the last item you entered together with the total of its day (or category), above the input field. When the list is scrolled down, a round arrow appears above the input field: tap it to go back to the top."], ["AI chat", "The speech-bubble button at the bottom left opens a chat with AI. Ask anything about the expenses of all projects, e.g. “how much did I spend on food?”, or tap one of the ready questions.", "AI can suggest a change (add, edit or delete an item), but never makes it on its own: a suggestion is applied only when you confirm it. Items deleted from the chat also go to the trash. When you confirm changes, the app checks them like a normal entry; an invalid one is skipped and the message says how many were applied."], ["Notices", "After every action a notice appears at the top. A check mark means it is done, a red “!” that something needs checking (e.g. no internet or no key). The notice floats over the top of the screen and moves nothing; tapping it or pushing it up closes it at once.", "The notice disappears on its own after a few seconds; tapping does not close it, so you can keep working. While it is shown, the screen moves down instead of being covered."], ["Trash", "Deleted expenses and projects go to the trash (Settings → trash) and wait there for the set number of days (30 by default), after which they are deleted for good when the app opens.", "Tapping an item in the trash selects it; “Restore” and “Delete forever” appear at the bottom. A project is restored with all its items and rates. An expense goes back to its project, or to the open project if its project no longer exists.", "“empty trash” deletes everything for good. Deleting for good always asks once more."], ["Backup", "Data is stored only in Chrome on this phone: clearing the site data of troskovi.github.io in Chrome removes it. That is why you should save a backup regularly.", "Settings → backup: “share backup” opens the share menu, so one tap sends the backup to Google Drive or by email and it does not stay only on this phone. “export” downloads the same file to Downloads, and “import” restores it. Before an import the current state is saved automatically as “troskovi-pre-uvoza-date.json” (in the backup folder, otherwise in Downloads; only the latest is kept), so a wrong import can be undone by importing that copy. “backup folder”: once you choose a folder on the phone, export goes straight into it and the last 3 backups are kept there. When the set number of days passes without a backup (7 by default), a red reminder bar appears at the top.", "The trash and the Gemini key are not in the backup.", "The app asks Chrome to keep its data permanently; whether that was granted is shown at the bottom of the backup screen. If saving to phone storage ever fails (e.g. storage full), a red “NOT SAVED!” warning appears right away."], ["Excel", "Settings → Excel: export the open project to an Excel sheet, or import a sheet into this project or a new one. A row with a date that does not exist or is not recognized gets today’s date, and the notice after the import says how many there were."], ["Other settings", "Settings have two groups: “this project” (project details, Excel, delete project) and “app · all projects” (everything else). Project details: project name and date (a date that does not exist is not saved). App language: automatic by phone, Serbian or English; it applies to the whole app and all projects, and AI writes the expense descriptions in it. Theme: five looks, the change shows right away.", "AI processing: the Gemini API key (made for free at aistudio.google.com, Get API key, and stored only on this phone; without a key, voice, text and photo entry do not work), model choice, cost and recent jobs. The chosen model does all AI work. With Flash-Lite, if it does not start answering in 3 seconds, 3.8 Flash steps in too; 3.8 Flash thinks first, so the app waits for it, and Flash-Lite steps in only if it reports an error or does not answer.", "From the icon the app opens at once, from the saved copy; a new version downloads in the background and shows from the next opening (a link with ?v= opens the newest at once). The app version number is at the bottom of Settings. If an error happens on the phone, a red “N errors” appears below it: tap it to open the error log, and “Copy” copies it so you can send it."]] };
+const GUIDE = { 'sr-RS': [["Unos troška", "Dodirni polje dole i upiši trošak, ili ga izgovori preko mikrofona na tastaturi, npr. „kafa 300 dinara“ ili „gorivo 6200 i parking 900“. Dok pišeš, polje se raširi do zaglavlja; dodir van polja ili korak nazad ga zatvara. Prazno polje se skupi u jedan red drugim dodirom, strelicom ili tasterom obriši, a tastatura ostaje otvorena. Dok se trošak obrađuje, na dugmetu Pošalji se okreće kružić i piše šta je poslato, npr. „Obrađujem „kafa 300“…“.", "Strelica ili taster Enter šalje tekst. AI izdvaja opis, iznos, valutu i kategoriju; više troškova u jednoj rečenici postaju posebne stavke. Datum je današnji, osim kad ga kažeš (npr. „juče“ ili „10. oktobra“).", "Trošak se čuva odmah, a gore piše šta je sačuvano; nova stavka u spisku kratko zasija. Tastatura ostaje otvorena za sledeći unos. Ako isti trošak već postoji u projektu, aplikacija prvo pita da li da ga doda ponovo."], ["Slika računa", "Kvadrat „Račun“ u zaglavlju nudi kameru, galeriju ili fajl (slika ili PDF). Izabrana slika se vidi iznad polja za unos; možeš dopisati napomenu i dodirnuti strelicu.", "AI čita stavke i datum sa računa. Kad pojedinačne stavke nisu čitljive, uzima ukupan iznos kao jednu stavku."], ["Ispravka i brisanje", "Dodir na stavku otvara „izmeni stavku“ preko celog ekrana: datum, opis, iznos, valuta, kategorija i napomena. Datum koji ne postoji (npr. 32.10.) se ne čuva: polje pocrveni i gore piše upozorenje. Strelice ↶ ↷ gore vraćaju kucanje reč po reč. Ispod polja „kategorija“ su postojeće kategorije projekta za dodir. „sačuvaj“ čuva izmenu, „otkaži“ ili korak nazad izlazi bez izmene.", "Kad dodirneš polje sa tekstom, polje se isprazni, a stari tekst se vidi osenčen: kucanje ili mikrofon na tastaturi upisuju novo, izlaz iz polja bez unosa vraća stari tekst, a drugi dodir na polje vraća stari tekst da izmeniš deo. „obriši“ u praznom polju vraća na prethodno polje.", "Crvena kanta briše stavku: prvo pita, pa stavka ide u korpu, odakle može da se vrati. Isto radi i prevlačenje stavke ulevo u spisku: zdesna uklizi crveno „Izbriši“ (telefon kratko zazuji kad ostane otvoreno); dodir na stavku ga samo skloni. Iznos se piše kao na računu: zarez za decimale, tačka za hiljade („1.338“ je hiljadu trista trideset osam, „12,50“ je dvanaest i po). Pogrešan iznos se ne čuva: polje pocrveni."], ["Zaglavlje", "Gore je naziv projekta (dodir otvara sve projekte), datum projekta („od 13.09.2026“; dodir otvara „podaci o projektu“, gde se menja) i ⚙ za Podešavanja.", "Ispod su kvadrati: Projekat (nov projekat), Pretraži, Valuta, Sortiraj i Račun. Kartica „ukupno“ pokazuje zbir projekta i broj stavki; dodir na nju otvara zbir po kategorijama (iznos i procenat, za vreme pretrage samo pronađeno) i prosek po danu."], ["Projekti", "Dodir na naziv projekta otvara sve projekte preko celog ekrana; gore je pretraga po nazivu, a dodir na projekat ga otvara. Nov projekat praviš kvadratom „Projekat“.", "Dug pritisak na projekat ga označava i otvara traku izbora sa tri dugmeta: „izmeni“ (naziv i datum projekta, kad je izabran tačno jedan), „izvezi“ (JSON fajl izabranih) i „obriši“ (ide u korpu). ✕ prekida izbor."], ["Valute i kurs", "Svaki projekat ima obračunsku valutu: sve stavke i zbirovi su krupno u njoj, a originalni iznos sitno ispod, kad je u drugoj valuti.", "Prozor „Valuta“ menja obračunsku valutu i za svaku stranu valutu iz stavki ima jedan kurs, za ceo projekat. Kurs se upisuje kao „1 strana valuta = koliko obračunske“ (npr. 1 HUF = 0,30 RSD).", "Kad nekoj valuti nedostaje kurs, kvadrat „Valuta“, njen red u prozoru Valuta i svaka njena stavka dobijaju zlatni okvir, a „upiši kurs ›“ vodi pravo na upis; kad se kurs upiše, vraćaju se u boju teme. Ispod zbira piše „+ N stavki bez kursa ›“. Polje za kurs nove valute je prazno; ispod je predlog „poslednji upisan kurs“ (iz bilo kog projekta, sa datumom) — dodir ga upisuje u polje, a važi tek kad pritisneš „sačuvaj“. Kvadrat „Valuta“ pokazuje valutu kojoj nedostaje kurs, a inače poslednju menjanu."], ["Pretraga i sortiranje", "Kvadrat „Pretraži“ otvara polje za pretragu. Možeš upisati više reči i delove reči, sa ili bez kvačica, npr. „kaf 200“: nalaze se stavke koje sadrže sve upisano, u opisu, kategoriji, napomeni, iznosu ili valuti. Ista pretraga važi i za spisak projekata. Dok pretraga traje, kartica „ukupno“ pokazuje zbir samo pronađenih stavki. ✕ ili brisanje reči vraća ukupno projekta.", "Kvadrat „Sortiraj“ ređa stavke po datumu (uz datum piše i dan, npr. „pon 12.10.“), po kategoriji ili po nazivu.", "Kad otvoriš aplikaciju, promeniš projekat ili uneseš trošak, spisak stoji na poslednjoj unetoj stavci, zajedno sa zbirom njenog dana (ili kategorije), iznad polja za unos. Kad se spisak pomeri naniže, iznad polja se pojavi okrugla strelica: dodir vraća na vrh spiska."], ["AI čet", "Dugme sa oblačićem dole levo otvara razgovor sa AI. Pitaj bilo šta o troškovima svih projekata, npr. „koliko sam potrošio na hranu?“, ili dodirni jedno od gotovih pitanja.", "AI može da predloži izmenu (dodaj, izmeni ili obriši stavku), ali je ne radi sam: predlog primenjuješ tek kad ga potvrdiš. Obrisano iz četa takođe ide u korpu. Kad potvrdiš izmene, aplikacija ih proverava kao običan unos; ako neka nije ispravna, preskače se i poruka kaže koliko je primenjeno."], ["Obaveštenja", "Posle svake radnje gore se pojavi obaveštenje. Kvačica znači da je urađeno, a crveni znak „!“ da nešto treba proveriti (npr. nema interneta ili ključa). Obaveštenje lebdi preko vrha ekrana i ništa ne pomera; dodir na njega ili guranje nagore ga odmah zatvara.", "Obaveštenje posle par sekundi samo nestane; dodir ga ne zatvara, pa za to vreme možeš normalno da radiš. Dok stoji, ekran je spušten, ne zaklonjen."], ["Korpa", "Obrisani troškovi i projekti idu u korpu (Podešavanja → korpa) i tamo čekaju zadati broj dana (podrazumevano 30), a zatim se trajno brišu pri otvaranju aplikacije.", "Dodir na stavku u korpi je označava; dole se pojave „Vrati“ i „Obriši trajno“. Projekat se vraća sa svim stavkama i kursevima. Trošak se vraća u svoj projekat, a ako taj projekat više ne postoji, u otvoren projekat.", "„isprazni korpu“ trajno briše sve. Trajno brisanje uvek još jednom pita."], ["Rezervna kopija", "Podaci se čuvaju samo u Chrome-u na ovom telefonu: kad se u Chrome-u obrišu podaci sajta troskovi.github.io, podaci nestaju. Zato redovno čuvaj rezervnu kopiju.", "Podešavanja → rezervna kopija: „podeli kopiju“ otvara meni za deljenje, pa kopiju jednim dodirom pošalješ u Google Drive ili mejlom, da ne ostane samo na ovom telefonu. „izvezi“ preuzima isti fajl u Preuzimanja, a „uvezi“ ga vraća. Pre uvoza se trenutno stanje samo sačuva kao kopija „troskovi-pre-uvoza-datum.json“ (u fasciklu za kopiju, inače u Preuzimanja; čuva se samo poslednja), pa se pogrešan uvoz može poništiti uvozom te kopije. „fascikla za kopiju“: kad izabereš fasciklu na telefonu, izvoz ide pravo u nju i tamo ostaju poslednje 3 kopije. Kad prođe zadati broj dana bez kopije (podrazumevano 7), na vrhu se pojavi crvena traka-podsetnik.", "Korpa i Gemini ključ ne idu u rezervnu kopiju.", "Aplikacija traži od Chrome-a trajno čuvanje podataka; da li je odobreno, piše na dnu ekrana rezervne kopije. Ako upis u memoriju telefona ikad ne uspe (npr. pun prostor), odmah se pojavi crveno upozorenje „NIJE SAČUVANO!“. Ako upis u fasciklu ne uspe, aplikacija obriše istoimeni fajl i pokuša još jednom; ako ni tad ne uspe, kopija ide u Preuzimanja, a dnevnik grešaka beleži ime fajla i korak na kom je upis pao."], ["Excel", "Podešavanja → Excel: izvoz otvorenog projekta u Excel tabelu, ili uvoz tabele u ovaj ili u nov projekat. Red sa datumom koji ne postoji ili nije prepoznat dobija današnji datum, a obaveštenje posle uvoza kaže koliko je takvih."], ["Ostala podešavanja", "Podešavanja imaju dve grupe: „ovaj projekat“ (podaci o projektu, Excel, obriši projekat) i „aplikacija · svi projekti“ (sve ostalo). Podaci o projektu: naziv i datum projekta (datum koji ne postoji se ne čuva). Jezik aplikacije: automatski po telefonu, srpski ili engleski; važi za celu aplikaciju i sve projekte, a na tom jeziku su i opisi troškova koje piše AI. Tema: pet izgleda, promena se vidi odmah.", "AI obrada: Gemini API ključ (pravi se besplatno na aistudio.google.com, Get API key, i čuva samo na ovom telefonu; bez ključa unos glasom, tekstom i slikom ne radi), izbor modela, trošak i poslednje obrade. Izabrani model radi sve AI poslove. Uz Flash-Lite, ako za 3 sekunde ne počne da odgovara, uskače i 3.8 Flash; 3.8 Flash prvo razmišlja, pa se čeka, a Flash-Lite uskače samo ako on javi grešku ili ne odgovori.", "Sa ikone se aplikacija otvara odmah, iz sačuvane kopije; nova verzija se preuzme u pozadini i vidi se od sledećeg otvaranja (link sa ?v= otvara najnoviju odmah). Na dnu Podešavanja piše broj verzije aplikacije. Ako se na telefonu desi greška, ispod verzije se pojavi crveno „N greške“: dodir otvara dnevnik grešaka, a „Kopiraj“ ga kopira da ga pošalješ. „Veličina slova“: obična, veća (110 %) ili najveća (120 %) slova u celoj aplikaciji; čuva se i u rezervnoj kopiji."]], 'en-US': [["Adding an expense", "Tap the field at the bottom and type an expense, or dictate it with the keyboard microphone, e.g. “coffee 3 euros” or “fuel 60 and parking 9”. While you type, the field grows up to the header; tapping outside it or going back closes it. An empty field shrinks back to one line with a second tap, the arrow or the delete key, and the keyboard stays open.", "The arrow or the Enter key sends the text. AI picks out the description, amount, currency and category; several expenses in one sentence become separate items. The date is today, unless you say one (e.g. “yesterday” or “October 10”).", "The expense is saved right away and a notice at the top says what was saved; the new item briefly glows in the list. The keyboard stays open for the next entry. If the same expense already exists in the project, the app first asks whether to add it again. While the expense is being processed, the Send button shows a spinning circle and what was sent, e.g. “Processing „coffee 3“…”."], ["Receipt photo", "The “Receipt” square in the header offers the camera, the gallery or a file (image or PDF). The chosen image is shown above the input field; you can add a note and tap the arrow.", "AI reads the items and the date from the receipt. When single items are not readable, it takes the total as one item."], ["Editing and deleting", "Tapping an item opens “edit item” on the full screen: date, description, amount, currency, category and note. A date that does not exist (e.g. Oct 32) is not saved: the field turns red and a warning appears at the top. The ↶ ↷ arrows at the top undo typing word by word. Below the “category” field are the project’s existing categories to tap. “save” saves the change, “cancel” or going back leaves without changes.", "When you tap a field with text, the field empties and the old text is shown shaded: typing or the keyboard microphone enters new text, leaving the field without typing brings the old text back, and a second tap on the field brings the old text back so you can edit part of it. Delete in an empty field goes back to the previous field.", "The red bin deletes the item: it asks first, then the item goes to the trash, where it can be restored. Swiping an item left in the list does the same: a red “Delete” slides in from the right (the phone buzzes briefly when it stays open); tapping the item just hides it. Write the amount as on a Serbian receipt: comma for decimals, dot for thousands (“1.338” is one thousand three hundred thirty-eight, “12,50” is twelve and a half). An invalid amount is not saved: the field turns red."], ["Header", "At the top are the project name (tap to open all projects), the project date (“since 13.09.2026”; tap to open “project details”, where it is changed) and ⚙ for Settings.", "Below are the squares: Project (new project), Search, Currency, Sort and Receipt. The “total” card shows the project total and the number of items; tapping it opens totals by category (amount and percentage, only the found items while searching) and the average per day."], ["Projects", "Tapping the project name opens all projects on the full screen; search by name is at the top, and tapping a project opens it. Make a new project with the “Project” square.", "Long-press a project to select it and open the selection bar: “edit” (project name and date, when exactly one is selected), “export” (a JSON file of the selected) and “delete” (goes to the trash). ✕ ends the selection."], ["Currencies and rates", "Every project has an accounting currency: all items and totals are shown large in it, with the original amount small below when it is in another currency.", "The “Currency” window changes the accounting currency and has one rate for each foreign currency in the items, for the whole project. Enter the rate as “1 foreign currency = how much of the accounting currency” (e.g. 1 HUF = 0.30 RSD).", "When a currency has no rate, the “Currency” square, its row in the Currency window and each of its items get a gold frame, and “enter rate ›” goes straight to entering it; once the rate is entered they return to the theme colour. Below the total it says “+ N items without rate ›”. The rate field for a new currency is empty; below it is a “last entered rate” suggestion (from any project, with its date) — tapping it fills the field, and it applies only after “save”. The “Currency” square shows the currency missing a rate, otherwise the one changed last."], ["Search and sorting", "The “Search” square opens the search field. You can type several words or parts of words, e.g. “coff 3”: items that contain all of them are found, in the description, category, note, amount or currency. The project list is searched the same way. While searching, the “total” card shows the sum of the found items only. ✕ or clearing the word brings back the project total.", "The “Sort” square orders items by date (with the weekday, e.g. “Mon 12.10.”), by category or by name.", "When you open the app, switch projects or add an expense, the list shows the last item you entered together with the total of its day (or category), above the input field. When the list is scrolled down, a round arrow appears above the input field: tap it to go back to the top."], ["AI chat", "The speech-bubble button at the bottom left opens a chat with AI. Ask anything about the expenses of all projects, e.g. “how much did I spend on food?”, or tap one of the ready questions.", "AI can suggest a change (add, edit or delete an item), but never makes it on its own: a suggestion is applied only when you confirm it. Items deleted from the chat also go to the trash. When you confirm changes, the app checks them like a normal entry; an invalid one is skipped and the message says how many were applied."], ["Notices", "After every action a notice appears at the top. A check mark means it is done, a red “!” that something needs checking (e.g. no internet or no key). The notice floats over the top of the screen and moves nothing; tapping it or pushing it up closes it at once.", "The notice disappears on its own after a few seconds; tapping does not close it, so you can keep working. While it is shown, the screen moves down instead of being covered."], ["Trash", "Deleted expenses and projects go to the trash (Settings → trash) and wait there for the set number of days (30 by default), after which they are deleted for good when the app opens.", "Tapping an item in the trash selects it; “Restore” and “Delete forever” appear at the bottom. A project is restored with all its items and rates. An expense goes back to its project, or to the open project if its project no longer exists.", "“empty trash” deletes everything for good. Deleting for good always asks once more."], ["Backup", "Data is stored only in Chrome on this phone: clearing the site data of troskovi.github.io in Chrome removes it. That is why you should save a backup regularly.", "Settings → backup: “share backup” opens the share menu, so one tap sends the backup to Google Drive or by email and it does not stay only on this phone. “export” downloads the same file to Downloads, and “import” restores it. Before an import the current state is saved automatically as “troskovi-pre-uvoza-date.json” (in the backup folder, otherwise in Downloads; only the latest is kept), so a wrong import can be undone by importing that copy. “backup folder”: once you choose a folder on the phone, export goes straight into it and the last 3 backups are kept there. When the set number of days passes without a backup (7 by default), a red reminder bar appears at the top.", "The trash and the Gemini key are not in the backup.", "The app asks Chrome to keep its data permanently; whether that was granted is shown at the bottom of the backup screen. If saving to phone storage ever fails (e.g. storage full), a red “NOT SAVED!” warning appears right away."], ["Excel", "Settings → Excel: export the open project to an Excel sheet, or import a sheet into this project or a new one. A row with a date that does not exist or is not recognized gets today’s date, and the notice after the import says how many there were."], ["Other settings", "Settings have two groups: “this project” (project details, Excel, delete project) and “app · all projects” (everything else). Project details: project name and date (a date that does not exist is not saved). App language: automatic by phone, Serbian or English; it applies to the whole app and all projects, and AI writes the expense descriptions in it. Theme: five looks, the change shows right away.", "AI processing: the Gemini API key (made for free at aistudio.google.com, Get API key, and stored only on this phone; without a key, voice, text and photo entry do not work), model choice, cost and recent jobs. The chosen model does all AI work. With Flash-Lite, if it does not start answering in 3 seconds, 3.8 Flash steps in too; 3.8 Flash thinks first, so the app waits for it, and Flash-Lite steps in only if it reports an error or does not answer.", "From the icon the app opens at once, from the saved copy; a new version downloads in the background and shows from the next opening (a link with ?v= opens the newest at once). The app version number is at the bottom of Settings. If an error happens on the phone, a red “N errors” appears below it: tap it to open the error log, and “Copy” copies it so you can send it. “Text size”: normal, larger (110 %) or largest (120 %) text throughout the app; it is saved in the backup too."]] };
 function guideHtml(){
   const secs = GUIDE[resolveAppLanguage()] || GUIDE['sr-RS'];
   return '<div class="settings-hint guide-intro">'+t('guide_intro')+'</div>'+
@@ -3706,6 +3745,10 @@ function openSettingsSub(which){
       '</div>'+
       '<div class="settings-hint">'+t('backup_interval_hint')+'</div>'+
       '<div class="settings-hint" id="lastBackupHint">'+t('last_backup_label')+': '+lastBackupDisplay()+'</div>';
+  } else if(which==='font'){
+    title = t('tile_font');
+    body = '<div id="fontOptList">'+fontOptionsHtml()+'</div>'+
+      '<div class="settings-hint">'+t('font_hint')+'</div>';
   } else if(which==='theme'){
     title = t('tile_theme');
     body = '<div id="themeOptList">'+themeOptionsHtml()+'</div>'+
