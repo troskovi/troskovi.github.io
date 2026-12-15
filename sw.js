@@ -5,7 +5,7 @@
    - Nema sačuvane kopije → mreža; nema mreže → sačuvana kopija.
    Nova verzija sw.js (novi CACHE_NAME) pri instalaciji uzima sveže fajlove mimo HTTP keša (cache:'reload'). */
 const PREFIKS = 'troskovi-cache-';
-const CACHE_NAME = PREFIKS + 'v58';
+const CACHE_NAME = PREFIKS + 'v59';
 const FILES_TO_CACHE = [
   './',
   './index.html',
@@ -34,12 +34,16 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+/* v59: čita se SAMO iz svog keša (caches.match bez imena traži po svim keševima, i po zaostalom starom) */
+function mojKes(req, opt) { return caches.has(CACHE_NAME).then((ima) => ima ? caches.open(CACHE_NAME).then((c) => c.match(req, opt)) : undefined); }
+
 /* sa mreže (mimo HTTP keša); dobar odgovor se čuva pod ključem `kljuc` */
 function saMreze(req, kljuc) {
   return fetch(req, { cache: 'no-store' }).then((resp) => {
     if (resp && resp.ok) {
       const copy = resp.clone();
-      return caches.open(CACHE_NAME).then((cache) => cache.put(kljuc, copy)).catch(() => {}).then(() => resp);
+      /* v59: ako je noviji sw već obrisao ovaj keš, ne pravi ga ponovo (zaostali stari keš) */
+      return caches.has(CACHE_NAME).then((ima) => ima ? caches.open(CACHE_NAME).then((cache) => cache.put(kljuc, copy)) : null).catch(() => {}).then(() => resp);
     }
     return resp;
   });
@@ -55,12 +59,12 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     if (url.searchParams.has('v')) {
       // link posle objave: mreža prvo
-      event.respondWith(saMreze(req, STRANA).catch(() => caches.match(STRANA).then((c) => c || Response.error())));
+      event.respondWith(saMreze(req, STRANA).catch(() => mojKes(STRANA).then((c) => c || Response.error())));
       return;
     }
     // ikona: sačuvana kopija odmah, osvežavanje u pozadini
     event.respondWith(
-      caches.match(STRANA).then((cached) => {
+      mojKes(STRANA).then((cached) => {
         if (cached) {
           event.waitUntil(saMreze(new Request(STRANA), STRANA).catch(() => {}));
           return cached;
@@ -73,6 +77,6 @@ self.addEventListener('fetch', (event) => {
 
   // ostali fajlovi aplikacije (ikonice, manifest): sačuvana kopija, inače mreža
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => cached || saMreze(req, req))
+    mojKes(req, { ignoreSearch: true }).then((cached) => cached || saMreze(req, req))
   );
 });
