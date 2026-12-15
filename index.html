@@ -905,6 +905,7 @@ const I18N = {
     backup_unknown_date: 'nepoznatog datuma',
     backup_current_lost: 'trenutni podaci se prvo čuvaju kao kopija „troskovi-pre-uvoza“. nastaviti?',
     backup_imported_ok: 'rezervna kopija uspešno uvezena.',
+    import_yes: 'da, uvezi',
     safety_in_dir: 'Prethodno stanje sačuvano u „{f}“ (troskovi-pre-uvoza).', safety_downloaded: 'Prethodno stanje sačuvano u Preuzimanja (troskovi-pre-uvoza).', safety_failed: 'Kopija trenutnog stanja nije napravljena — uvoz nije izvršen.',
     api_key_saved: 'API ključ sačuvan.',
     confirm_delete_api_key: 'obrisati sačuvani API ključ? glasovni/AI unos neće raditi dok ne uneseš novi.',
@@ -1068,6 +1069,7 @@ const I18N = {
     backup_unknown_date: 'unknown date',
     backup_current_lost: 'the current data is first saved as a “troskovi-pre-uvoza” copy. continue?',
     backup_imported_ok: 'backup imported successfully.',
+    import_yes: 'yes, import',
     safety_in_dir: 'Previous state saved in “{f}” (troskovi-pre-uvoza).', safety_downloaded: 'Previous state saved in Downloads (troskovi-pre-uvoza).', safety_failed: 'A copy of the current state could not be made — import not done.',
     api_key_saved: 'API key saved.',
     confirm_delete_api_key: 'delete the saved API key? voice/AI entry won\'t work until you enter a new one.',
@@ -3302,9 +3304,9 @@ function handleImportFile(fileInput){
     catch(err){ showBanner(t('file_not_valid_json')); return; }
     if(!backup || !Array.isArray(backup.projects)){ showBanner(t('file_not_valid_backup')); return; }
     const count = backup.projects.length;
-    showConfirmModal(t('backup_will_replace')+' ('+count+' '+t('backup_will_replace_mid')+' '+(backup.exportedAt?backup.exportedAt.slice(0,10):t('backup_unknown_date'))+'). '+t('backup_current_lost'), ()=>{
+    showConfirmModal(t('backup_will_replace')+' ('+count+' '+t('backup_will_replace_mid')+' '+(backup.exportedAt && validIsoOrNull(backup.exportedAt.slice(0,10)) ? dmyFromISO(backup.exportedAt.slice(0,10)) : t('backup_unknown_date'))+'). '+t('backup_current_lost'), ()=>{
       importWithSafetyCopy(backup);
-    });
+    }, t('import_yes'));   /* v57: „da, uvezi“ umesto „da, obriši“ (ništa se ne gubi — prvo kopija) */
   };
   reader.readAsText(file);
   fileInput.value = '';
