@@ -593,6 +593,11 @@ body:not(.mi-rest) .entry-row-input:focus-within textarea{ white-space:pre-wrap;
 .modal-backdrop.anch{ align-items:flex-start; background:linear-gradient(to bottom, transparent var(--hd-bottom,0px), rgba(20,20,20,.5) var(--hd-bottom,0px)); }
 .modal-backdrop.anch .modal, .modal-backdrop.anch.small-modal .modal{ top:calc(var(--hd-bottom,0px) + 8px); transform:translateX(-50%); max-height:calc(100% - var(--hd-bottom,0px) - 16px); }
 
+/* ===== v53 (Zoran 15.12.): dok se čeka odgovor — kružić + „Obrađujem „tekst“…“ na dugmetu Pošalji (ranije prazno dugme) ===== */
+.send-btn.send-busy, .send-btn.send-busy:disabled{ opacity:1; cursor:default; display:flex; align-items:center; justify-content:center; gap:10px; padding:0 16px; min-width:0; }
+.send-btn .spinner{ flex:none; width:20px; height:20px; box-sizing:border-box; border:3px solid currentColor; border-right-color:transparent; border-radius:50%; animation:sendSpin .8s linear infinite; }
+.send-btn .send-wait{ min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:17px; font-weight:600; }
+@keyframes sendSpin{ to{ transform:rotate(360deg); } }
 /* ===== v52 (Zoran 15.12.): dug pritisak na tekst ne označava i ne otvara Chrome meni (Pretvori/Kopirajte);
    polja za unos i odgovori u četu ostaju za označavanje/kopiranje ===== */
 body{ -webkit-user-select:none; user-select:none; }
@@ -838,6 +843,7 @@ function setSearchQuery(v){
   if(el){ el.focus(); try{ el.setSelectionRange(cursorPos, cursorPos); }catch(e){} }
 }
 let isProcessing = false;
+let pendingText = '';   /* v53: šta se upravo obrađuje — vidi se na dugmetu dok se čeka odgovor */
 let selectedPhoto = null; // { name, dataUrl } - izabrana fotografija racuna, ceka slanje ka AI
 const LANGS = [
   {code:'auto', label:'automatski (jezik telefona)'},
@@ -894,6 +900,7 @@ const I18N = {
     excel_import_no_items: 'nije pronađena nijedna validna stavka u fajlu.',
     excel_import_generic_error: 'greška pri čitanju Excel fajla.',
     excel_lib_error: 'Excel trenutno ne može da se otvori. Pokušaj ponovo.',
+    processing_wait: 'Obrađujem', pending_receipt: 'račun',
     excel_import_found_title: 'pronađeno',
     excel_import_found_items: 'stavki u fajlu',
     excel_import_into_current: 'u ovaj projekat',
@@ -1074,6 +1081,7 @@ const I18N = {
     excel_import_no_items: 'no valid items found in the file.',
     excel_import_generic_error: 'error reading the Excel file.',
     excel_lib_error: 'Excel can’t be opened right now. Please try again.',
+    processing_wait: 'Processing', pending_receipt: 'receipt',
     excel_import_found_title: 'found',
     excel_import_found_items: 'items in the file',
     excel_import_into_current: 'into this project',
@@ -1654,7 +1662,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 52; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 53; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -2566,7 +2574,9 @@ function scrollToEntry(id, instant){
 async function submitManualText(){
   if(selectedPhoto){
     document.body.classList.add('mi-rest');
+    pendingText = t('pending_receipt');
     await handleIncomingImage();
+    pendingText = '';
     const inp2 = document.getElementById('manualInput');
     if(inp2) inp2.focus();
     return;
@@ -2577,7 +2587,9 @@ async function submitManualText(){
   inp.value='';
   document.body.classList.add('mi-rest');
   inp.focus();
+  pendingText = text;
   await handleIncomingText(text);
+  pendingText = '';
   const inp2 = document.getElementById('manualInput');
   if(inp2) inp2.focus();
 }
@@ -2742,7 +2754,7 @@ function render(){
     '</div></div>'+
     '<div class="entry-row entry-row-actions">'+
     '<button class="icon-btn hd-sq chat-sq" onclick="openChatMode()" title="'+t('ai_chat_title')+'">'+ic('&#128172;','chat')+'</button>'+
-    '<button class="send-btn" '+(isProcessing?'disabled':'')+' onmousedown="event.preventDefault()" onclick="submitManualText()">'+(isProcessing?'<span class="spinner"></span>':ic('➤','send'))+'</button>'+
+    '<button class="send-btn'+(isProcessing?' send-busy':'')+'" '+(isProcessing?'disabled':'')+' onmousedown="event.preventDefault()" onclick="submitManualText()">'+(isProcessing?'<span class="spinner"></span><span class="send-wait">'+escapeHtml(t('processing_wait')+(pendingText?' „'+pendingText+'“':'')+'…')+'</span>':ic('➤','send'))+'</button>'+
     '</div></div>';
   setHdBottom();
   wireSwipeRows();
