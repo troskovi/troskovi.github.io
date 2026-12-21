@@ -674,6 +674,7 @@ html[data-theme] .entries-table tr.sw-dim > td:not(:first-child), html[data-them
 /* v33: zbir po kategorijama (dodir na karticu ukupno) */
 .tr2-total{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .ct-sub{ font-size:calc(13px * var(--fs,1)); color:var(--text-dim); margin:-4px 0 8px; }
+.zb-modal .ct-wrap{ max-height:calc(100vh - var(--hd-bottom,0px) - 260px) !important; }
 .ct-wrap{ max-height:calc(100vh - var(--hd-bottom,0px) - 170px); overflow-y:auto; margin:0 -4px; }
 .cat-table{ width:100%; border-collapse:collapse; }
 .cat-table td{ padding:9px 4px; border-bottom:1px solid var(--line); vertical-align:middle; color:var(--text); font-size:calc(15px * var(--fs,1)); }
@@ -710,6 +711,38 @@ html:not([data-theme]) .tile-icon svg, html[data-theme="klasicna"] .tile-icon sv
 .cat-table tr.ct-avg .ct-amt{ color:var(--text); }
 .chat-sugg{ display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:16px; padding:0 20px; }
 .chat-sugg-btn{ border:1px solid var(--line); background:var(--bg-card); color:var(--text); border-radius:18px; padding:9px 16px; font-size:calc(14px * var(--fs,1)); font-family:inherit; cursor:pointer; max-width:100%; -webkit-tap-highlight-color:transparent; }
+
+/* v60 (Zoran 21.12.): način plaćanja — traka za izbor uz unos, polje ispred iznosa (nikad šire od iznosa), zbir po plaćanju */
+.np-bar{ position:relative; z-index:7; display:flex; align-items:center; gap:7px; }
+.np-scroll{ display:flex; gap:7px; flex:1; min-width:0; overflow-x:auto; scrollbar-width:none; border-radius:999px; }
+.np-scroll::-webkit-scrollbar{ display:none; }
+.np-chip{ display:inline-flex; align-items:center; gap:7px; flex:none; white-space:nowrap; height:40px; padding:0 12px; border:1px solid var(--line); border-radius:999px; background:var(--bg); color:var(--text-dim); font-family:inherit; font-size:calc(14px * var(--fs,1)); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.np-chip.on{ background:color-mix(in srgb, var(--c) 20%, var(--bg)); border-color:var(--c); color:var(--text); font-weight:600; }
+.np-chip.np-add{ width:40px; padding:0; justify-content:center; color:var(--hd-acc, var(--blue-deep)); font-size:calc(22px * var(--fs,1)); }
+.np-dot{ width:9px; height:9px; border-radius:50%; background:var(--c); flex:none; }
+.np-wrap{ display:flex; flex-wrap:wrap; gap:8px; }
+.np-amt{ display:inline-flex; align-items:center; gap:7px; vertical-align:top; }
+/* širinu ograničava payFit() posle crtanja: najviše koliko je širok iznos */
+.np-pill{ box-sizing:border-box; flex:none; padding:2px 6px; border-radius:7px; border:1px solid color-mix(in srgb, var(--c) 55%, transparent); background:color-mix(in srgb, var(--c) 16%, transparent); color:color-mix(in srgb, var(--c) 40%, var(--text)); font-family:var(--font-ui); font-size:calc(12px * var(--fs,1) * var(--k,1)); font-weight:500; font-style:normal; line-height:1.12; letter-spacing:0; text-align:center; }
+.np-pill > span{ display:block; overflow:hidden; text-overflow:ellipsis; }
+.np-pill.two > span{ white-space:normal; }
+.np-tabs{ display:flex; border:1px solid var(--line); border-radius:12px; padding:3px; margin:0 0 10px; background:var(--bg); }
+.np-tabs button{ flex:1; padding:9px 0; border:none; border-radius:9px; background:none; color:var(--text-dim); font-family:inherit; font-weight:600; font-size:calc(15px * var(--fs,1)); cursor:pointer; }
+.np-tabs button.on{ background:var(--bg-elevated); color:var(--hd-acc, var(--blue-deep)); box-shadow:inset 0 0 0 1px var(--line); }
+.np-per{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:12px; padding:9px 13px; margin-bottom:6px; background:none; color:var(--text); font-family:inherit; font-weight:600; font-size:calc(16px * var(--fs,1)); text-align:left; cursor:pointer; }
+.np-per small{ display:block; font-weight:400; color:var(--text-dim); font-size:calc(12px * var(--fs,1)); }
+.np-per b{ font-family:var(--font-num); font-weight:600; font-size:calc(20px * var(--fs,1)); white-space:nowrap; }
+.np-t tr{ cursor:pointer; }
+.cat-table.np-t .ct-amt{ font-size:calc(17px * var(--fs,1)); font-weight:600; }
+.np-n{ display:flex; align-items:center; gap:9px; }
+.np-t.dots .ct-n{ margin-left:18px; }
+.np-t .np-go{ color:var(--hd-acc, var(--blue-deep)); width:1%; padding-left:10px; }
+.np-t tr.in > td:first-child{ padding-left:20px; }
+.np-t .ct-eur{ display:block; font-family:var(--font-ui); font-weight:400; font-size:calc(12px * var(--fs,1)); color:var(--text-dim); }
+.np-back{ border:none; background:none; color:var(--hd-acc, var(--blue-deep)); font-family:inherit; font-size:calc(18px * var(--fs,1)); font-weight:600; padding:4px 10px 4px 0; margin:0; cursor:pointer; text-align:left; }
+.np-cols{ display:flex; flex-wrap:wrap; gap:14px; padding:4px; }
+.np-col{ width:40px; height:40px; border-radius:50%; border:none; background:var(--c); cursor:pointer; padding:0; }
+.np-col.on{ box-shadow:0 0 0 3px var(--bg-card), 0 0 0 5px var(--text); }
 </style>
 </head>
 <body>
@@ -853,7 +886,7 @@ const I18N = {
     bdir_written: 'Rezervna kopija upisana u „{f}“.', bdir_unavailable: 'Fascikla nije dostupna — kopija sačuvana preuzimanjem.', bdir_write_failed: 'Upis u „{f}“ nije uspeo — kopija je u Preuzimanjima. Izaberi fasciklu ponovo: Podešavanja → rezervna kopija → fascikla za kopiju.', bdir_reselect: 'Upis u fasciklu nije uspeo — izaberi je ponovo (Podešavanja → rezervna kopija).', backup_failed: 'Rezervna kopija nije uspela.',
     found_label: 'pronađeno', undo: 'korak nazad', redo: 'korak napred',
     hd_project: 'Projekat', hd_search: 'Pretraži', hd_currency: 'Valuta', hd_sort: 'Sortiraj', hd_receipt: 'Račun',
-    base_row: 'Obračun u', base_title: 'obračunska valuta', rate_row: 'Kurs', no_rate: 'nema kurs', enter_rate: 'upiši kurs ›', sw_delete: 'Izbriši', rate_last: 'poslednji upisan kurs:', cat_title: 'po kategorijama', cat_none: 'Nema stavki sa kursom.', cat_per_day: 'prosek po danu', chat_q1: 'koliko sam potrošio na hranu?', chat_q2: 'koji je moj najveći trošak?', chat_q3: 'koliko trošim po danu?',
+    base_row: 'Obračun u', base_title: 'obračunska valuta', rate_row: 'Kurs', no_rate: 'nema kurs', enter_rate: 'upiši kurs ›', sw_delete: 'Izbriši', rate_last: 'poslednji upisan kurs:', cat_title: 'po kategorijama', cat_none: 'Nema stavki sa kursom.', cat_per_day: 'prosek po danu', np_label:'način plaćanja', np_new:'novi način plaćanja', np_edit:'izmeni način plaćanja', np_name:'naziv (najviše 14 znakova)', np_color:'boja', np_exist:'postojeći — dodir za izmenu', np_none:'Neoznačeno', np_dup:'Taj naziv već postoji.', np_noname:'Upiši naziv.', np_last:'Mora da ostane bar jedan način plaćanja.', np_del:'Obrisati način plaćanja', np_del2:'Stavke koje ga već imaju ga zadržavaju.', np_saved:'Sačuvano:', np_deleted:'Obrisano:', zb_title:'zbir', zb_cat:'Kategorije', zb_pay:'Plaćanje', zb_all:'Sve', zb_year:'Godina', zb_period:'period', np_d:['Keš','Dinarska','Euro kartica','Druga banka'], zb_months:['Januar','Februar','Mart','April','Maj','Jun','Jul','Avgust','Septembar','Oktobar','Novembar','Decembar'], chat_q1: 'koliko sam potrošio na hranu?', chat_q2: 'koji je moj najveći trošak?', chat_q3: 'koliko trošim po danu?',
     rate_auto_hint: 'Kurs za drugu valutu se pojavi ovde sam, čim dodaš stavku u toj valuti.',
     sort_by_date: 'Po datumu', sort_by_category: 'Po kategoriji', sort_by_name: 'Po nazivu',
     delete_project: 'obriši projekat',
@@ -1018,7 +1051,7 @@ const I18N = {
     bdir_written: 'Backup written to “{f}”.', bdir_unavailable: 'The folder is not available — backup saved as a download.', bdir_write_failed: 'Writing to “{f}” failed — the backup is in Downloads. Choose the folder again: Settings → backup → backup folder.', bdir_reselect: 'Writing to the folder failed — choose it again (Settings → backup).', backup_failed: 'The backup failed.',
     found_label: 'found', undo: 'undo', redo: 'redo',
     hd_project: 'Project', hd_search: 'Search', hd_currency: 'Currency', hd_sort: 'Sort', hd_receipt: 'Receipt',
-    base_row: 'Totals in', base_title: 'totals currency', rate_row: 'Rate', no_rate: 'no rate', enter_rate: 'enter rate ›', sw_delete: 'Delete', rate_last: 'last entered rate:', cat_title: 'by category', cat_none: 'No items with a rate.', cat_per_day: 'average per day', chat_q1: 'how much did I spend on food?', chat_q2: 'what is my biggest expense?', chat_q3: 'how much do I spend per day?',
+    base_row: 'Totals in', base_title: 'totals currency', rate_row: 'Rate', no_rate: 'no rate', enter_rate: 'enter rate ›', sw_delete: 'Delete', rate_last: 'last entered rate:', cat_title: 'by category', cat_none: 'No items with a rate.', cat_per_day: 'average per day', np_label:'payment method', np_new:'new payment method', np_edit:'edit payment method', np_name:'name (up to 14 characters)', np_color:'colour', np_exist:'existing — tap to edit', np_none:'Unmarked', np_dup:'That name already exists.', np_noname:'Enter a name.', np_last:'At least one payment method must remain.', np_del:'Delete payment method', np_del2:'Items that already have it keep it.', np_saved:'Saved:', np_deleted:'Deleted:', zb_title:'totals', zb_cat:'Categories', zb_pay:'Payment', zb_all:'All', zb_year:'Year', zb_period:'period', np_d:['Cash','Local card','Euro card','Other bank'], zb_months:['January','February','March','April','May','June','July','August','September','October','November','December'], chat_q1: 'how much did I spend on food?', chat_q2: 'what is my biggest expense?', chat_q3: 'how much do I spend per day?',
     rate_auto_hint: 'A rate for another currency appears here by itself as soon as you add an item in it.',
     sort_by_date: 'By date', sort_by_category: 'By category', sort_by_name: 'By name',
     delete_project: 'delete project',
@@ -1425,7 +1458,7 @@ document.addEventListener('beforeinput', (e)=>{
 /* prvi upis (slovo ili diktat) u osenčeno polje: senka se skida, ostaje samo novo — kod tekst ne dira */
 document.addEventListener('input', (e)=>{ const el = e.target; if(pristineArmed.has(el) && el.value !== '') disarmField(el, false); }, true);
 /* ---------- v5: ↶ ↷ u prozoru „izmeni stavku“ — kucanje reč po reč (razmak ili pauza 0,7 s = korak) ---------- */
-const EDIT_FIELDS = ['eD','eM','eY','editOpis','editIznos','editValuta','editKategorija','editNapomena'];
+const EDIT_FIELDS = ['eD','eM','eY','editOpis','editIznos','editValuta','editKategorija','editNapomena','editPlacanje'];
 let _edUr = null;
 function edSnap(){ return EDIT_FIELDS.map(id=>fieldVal(document.getElementById(id))); }
 function edBtns(){
@@ -1455,7 +1488,8 @@ function edStep(d){
   _edUr.i = j;
   let changed = null;
   EDIT_FIELDS.forEach((id,k)=>{ const el=document.getElementById(id); if(!el) return; disarmField(el, false); el.value = nv[k]; if(old[k]!==nv[k] && changed===null) changed = k; });
-  if(changed!==null){
+  payEditSync();
+  if(changed!==null && EDIT_FIELDS[changed]!=='editPlacanje'){
     const el = document.getElementById(EDIT_FIELDS[changed]), o = old[changed], n = nv[changed];
     /* kursor na kraj dela koji se promenio; polje ostaje u fokusu (tastatura ostaje) */
     let b = 0; while(b<o.length && b<n.length && o[o.length-1-b]===n[n.length-1-b]) b++;
@@ -1588,7 +1622,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 59; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 60; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -2008,11 +2042,13 @@ function commitEntries(items){
   const newIds = [];
   items.forEach(it=>{
     const id = uid('e');
-    entries.push({
+    const ne = {
       id: id, datum: validIsoOrNull(it.datum) || todayISO(),
       opis: it.opis, iznos: it.iznos, valuta: normCur(it.valuta) || baseCurrency(),
       kategorija: it.kategorija || 'ostalo', napomena: it.napomena || ''
-    });
+    };
+    if(it.placanje) ne.placanje = it.placanje;
+    entries.push(ne);
     newIds.push(id);
   });
   justAdded = newIds.slice();
@@ -2416,12 +2452,14 @@ function findDuplicateEntry(item){
   );
 }
 async function handleIncomingItems(parseFn){
+  const payId = payActiveId();   /* izbor u trenutku slanja, ne kad AI odgovori */
   isProcessing = true; render();
   refocusInput();
   let items;
   try{ items = await parseFn(); }
   catch(e){ isProcessing=false; render(); refocusInput(); showBanner(e && e.message ? e.message : t('ai_processing_error')); return; }
   isProcessing = false;
+  items.forEach(it=>{ it.placanje = payId; });
   if(items.length===0){ render(); refocusInput(); showBanner(t('ai_no_items_recognized')); return; }
   if(items.length===1){
     const dup = findDuplicateEntry(items[0]);
@@ -2592,6 +2630,121 @@ function missingPill(list){
   if(!list || !list.length) return '';
   return '<span class="tr2-norate" onclick="event.stopPropagation(); openRateModal(\''+list[0]+'\')">'+missingText(list.length)+'</span>';
 }
+/* ---------- NAČIN PLAĆANJA (v60, Zoran 21.12.) ----------
+   troskovi:payMethods = [{id,name,color,del?}] (jedan spisak za sve projekte), troskovi:payActive = id izabranog.
+   Stavka: placanje = id; bez njega = „Neoznačeno“ (stare stavke, uvoz) — ne pretpostavlja se keš.
+   Obrisan način ostaje sa del:true, da stavke koje ga imaju zadrže naziv. Izbor ostaje dok se ne promeni. */
+const PAY_COLORS = ['#4FA86E','#4A8AD8','#D79A2B','#9B6FD0','#D8604F','#3AAFA9','#D86FA6','#8A8F98'];
+const PAY_IDS = ['kes','dinarska','euro','banka2'];
+function payAll(){
+  const v = lsGet('troskovi:payMethods');
+  if(v && v.value){ try{ const a = JSON.parse(v.value); if(Array.isArray(a) && a.length) return a; }catch(e){} }
+  return t('np_d').map((n,i)=>({ id:PAY_IDS[i], name:n, color:PAY_COLORS[i] }));
+}
+function payList(){ return payAll().filter(m=>!m.del); }
+function payById(id){ return id ? (payAll().find(m=>m.id===id) || null) : null; }
+function payActiveId(){
+  const l = payList(), v = lsGet('troskovi:payActive');
+  return (v && l.some(m=>m.id===v.value)) ? v.value : (l[0] ? l[0].id : '');
+}
+function payClean(a){   /* spisak iz kopije: samo ispravni redovi (boja ide u style) */
+  return (Array.isArray(a)?a:[]).filter(m=>m && typeof m.id==='string' && /^[\w-]+$/.test(m.id) && typeof m.name==='string' && m.name.trim() && /^#[0-9a-f]{6}$/i.test(m.color))
+    .map(m=>Object.assign({ id:m.id, name:m.name.trim().slice(0,14), color:m.color }, m.del ? {del:true} : {}));
+}
+function payChip(m, on, fn){
+  return '<button type="button" class="np-chip'+(on?' on':'')+'" data-pay="'+m.id+'" style="--c:'+m.color+'" onmousedown="event.preventDefault()" onclick="'+fn+'(\''+m.id+'\')"><i class="np-dot"></i>'+escapeHtml(m.name)+'</button>';
+}
+function payBarHtml(){
+  const a = payActiveId();
+  return '<div class="np-bar"><div class="np-scroll">'+payList().map(m=>payChip(m, m.id===a, 'payPick')).join('')+'</div>'+
+    '<button type="button" class="np-chip np-add" onclick="openPayWindow()" title="'+t('np_new')+'" aria-label="'+t('np_new')+'">+</button></div>';
+}
+function payShowActive(){
+  const box = document.querySelector('.np-scroll'), on = box && box.querySelector('.on');
+  if(on) box.scrollLeft = Math.max(0, on.offsetLeft - box.offsetLeft - 40);
+}
+function payPick(id){   /* bez render(): započet tekst i tastatura ostaju */
+  if(!persistChecked('troskovi:payActive', id)) return;
+  document.querySelectorAll('.np-bar .np-chip[data-pay]').forEach(c=>c.classList.toggle('on', c.dataset.pay===id));
+}
+function payPillHtml(m){ return '<span class="np-pill" style="--c:'+m.color+'"><span>'+escapeHtml(m.name)+'</span></span>'; }
+/* polje nikad šire od iznosa (broj + valuta; red ispod se ne računa): duže ime → dva reda (ako ima razmak), pa sitnija
+   slova do 75 %, tek onda „…“. Prvo sva merenja, pa svi upisi (jedan raspored po prolazu). */
+function payFit(){
+  const all = Array.from(document.querySelectorAll('.np-amt')).map(a=>{
+    const p = a.firstElementChild, v = a.lastElementChild, sub = v.querySelector('.sub'), g = document.createRange();
+    g.setStart(v, 0); if(sub) g.setEndBefore(sub); else g.setEnd(v, v.childNodes.length);
+    return { p, tx:p.firstElementChild, max:Math.floor(g.getBoundingClientRect().width), w:p.getBoundingClientRect().width };
+  }).filter(x=>x.max>0 && x.w>x.max);
+  all.forEach(x=>{ x.p.style.width = x.max+'px'; if(/\s/.test(x.tx.textContent)) x.p.classList.add('two'); });
+  const wide = all.map(x=>({ x, k:x.tx.clientWidth/x.tx.scrollWidth })).filter(o=>o.k<1);
+  wide.forEach(o=>o.x.p.style.setProperty('--k', Math.max(.75, Math.floor(o.k*96)/100)));
+}
+if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', ()=>{   /* slova teme stigla posle crtanja */
+  document.querySelectorAll('.np-pill').forEach(p=>{ p.style.width = ''; p.style.removeProperty('--k'); p.classList.remove('two'); }); payFit();
+});
+function renderKeepText(){
+  const v = (document.getElementById('manualInput')||{}).value || '';
+  render();
+  const n = document.getElementById('manualInput'); if(n) n.value = v;
+}
+let _payColor = '';
+function openPayWindow(id){
+  const all = payList(), m = id ? all.find(x=>x.id===id) : null;
+  _payColor = m ? m.color : (PAY_COLORS.find(c=>!all.some(x=>x.color===c)) || PAY_COLORS[0]);
+  const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
+  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t(m?'np_edit':'np_new')+'</h2>'+
+    '<div class="field"><label>'+t('np_name')+'</label><input type="text" id="payName" maxlength="14" enterkeyhint="done" value="'+(m?escapeHtml(m.name):'')+'" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); savePay(\''+(m?m.id:'')+'\'); }"></div>'+
+    '<div class="field"><label>'+t('np_color')+'</label><div class="np-cols">'+PAY_COLORS.map(c=>'<button type="button" class="np-col'+(c===_payColor?' on':'')+'" style="--c:'+c+'" data-c="'+c+'" onmousedown="event.preventDefault()" onclick="pickPayColor(this)" aria-label="'+t('np_color')+'"></button>').join('')+'</div></div>'+
+    '<div class="modal-actions">'+(m?'<button class="delete-btn" onclick="deletePay(\''+m.id+'\')">'+t('delete')+'</button>':'<button class="cancel-btn" onclick="closeModal()">'+t('cancel')+'</button>')+
+    '<button class="create-btn" onclick="savePay(\''+(m?m.id:'')+'\')">'+t('save')+'</button></div>'+
+    (m ? '' : '<div class="field" style="margin:18px 0 0;"><label>'+t('np_exist')+'</label><div class="np-wrap">'+all.map(x=>payChip(x, false, 'openPayWindow')).join('')+'</div></div>')+
+    '</div>';
+  appendModalBackdrop(backdrop, closeModal);
+  backdrop.addEventListener('click',(e)=>{ if(e.target===backdrop) closeModal(); });
+}
+function pickPayColor(b){ _payColor = b.dataset.c; document.querySelectorAll('.np-col').forEach(x=>x.classList.toggle('on', x===b)); }
+function savePay(id){
+  const name = fieldVal(document.getElementById('payName')).trim().slice(0,14);
+  if(!name){ showNote(t('np_noname'), {warn:true}); return; }
+  const all = payAll(), f = foldDiacritics(name);
+  const same = all.find(m=>m.id!==id && foldDiacritics(m.name)===f);
+  if(same && (!same.del || id)){ showNote(t('np_dup'), {warn:true}); return; }
+  let m = id ? all.find(x=>x.id===id) : same;   /* isti naziv kao obrisan → vraća se taj, sa svojim stavkama */
+  if(!m){ m = { id: uid('n') }; all.push(m); }
+  m.name = name; m.color = _payColor; delete m.del;
+  if(!persistChecked('troskovi:payMethods', JSON.stringify(all))) return;
+  if(!id) lsSet('troskovi:payActive', m.id);
+  closeModal(); renderKeepText();
+  showNote(t('np_saved')+' '+name);
+}
+function deletePay(id){
+  if(payList().length<2){ showNote(t('np_last'), {warn:true}); return; }
+  const m = payById(id); if(!m) return;
+  showConfirmModal(t('np_del')+' „'+m.name+'“? '+t('np_del2'), ()=>{
+    const all = payAll(); all.find(x=>x.id===id).del = true;
+    if(!persistChecked('troskovi:payMethods', JSON.stringify(all))) return;
+    closeModal(); renderKeepText();
+    showNote(t('np_deleted')+' '+m.name);
+  });
+}
+/* izmena stavke: dodir na izabrani način ga skida (→ neoznačeno) */
+function payFieldHtml(cur){
+  const l = payList(), c = payById(cur);
+  if(c && c.del) l.push(c);
+  return '<div class="field"><label>'+t('np_label')+'</label><input type="hidden" id="editPlacanje" value="'+(c?c.id:'')+'"><div class="np-wrap" id="editPay">'+l.map(m=>payChip(m, !!c && m.id===c.id, 'payEditPick')).join('')+'</div></div>';
+}
+function payEditSync(){
+  const el = document.getElementById('editPlacanje'); if(!el) return;
+  document.querySelectorAll('#editPay .np-chip').forEach(c=>c.classList.toggle('on', c.dataset.pay===el.value));
+}
+function payEditPick(id){
+  const el = document.getElementById('editPlacanje'); if(!el) return;
+  el.value = el.value===id ? '' : id;
+  payEditSync();
+  if(_edUr){ clearTimeout(_edUr.tm); edCommit(); }
+}
+
 function render(){
   const app = document.getElementById('app');
   const proj = currentProject() || {name:'—', activeDate: todayISO()};
@@ -2607,6 +2760,7 @@ function render(){
   const searchActive = searchOpen && searchQuery.trim().length>0;
   const searchQ = searchQuery.trim();
 
+  const payMap = {}; payAll().forEach(m=>{ payMap[m.id] = m; });
   let listHtml = '';
   /* privremeni zbir pretrage: samo pronađene stavke, ništa se ne čuva */
   let foundCount = 0, foundTotal = 0; const foundMissing = [];
@@ -2639,10 +2793,11 @@ function render(){
         if(viewMode==='datum') metaLine = e.kategorija||'';
         else if(viewMode==='kategorija') metaLine = dmFromISO(e.datum);
         else metaLine = [dmFromISO(e.datum), e.kategorija].filter(Boolean).join(' · ');
+        const pay = payMap[e.placanje];
         const extra = [metaLine, e.napomena].filter(Boolean).join(' · ');
         return '<tr id="entry-'+e.id+'"'+(conv===null?' class="nr-row"':'')+' onclick="openEditEntry(\''+e.id+'\')">'+
           '<td class="col-opis">'+escapeHtml(e.opis)+(extra?('<span class="meta">'+escapeHtml(extra)+'</span>'):'')+'</td>'+
-          '<td class="col-amt num">'+mainText+(subText?('<span class="sub num">'+subText+'</span>'):'')+'</td></tr>';
+          '<td class="col-amt num">'+(pay?'<span class="np-amt">'+payPillHtml(pay)+'<span class="np-v">':'')+mainText+(subText?('<span class="sub num">'+subText+'</span>'):'')+(pay?'</span></span>':'')+'</td></tr>';
       }).join('');
       if(searchActive){ foundTotal += groupTotal; foundMissing.push.apply(foundMissing, groupMissing); }
       const label = viewMode==='datum' ? dayLabel(key) : key;
@@ -2687,14 +2842,17 @@ function render(){
     '<div class="entry-input-wrap">'+
     '<textarea id="manualInput" rows="1" enterkeyhint="send" placeholder="'+t('manual_input_placeholder')+'" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitManualText(); }"></textarea>'+
     '</div></div>'+
+    payBarHtml()+   /* između polja i Pošalji: vidi se i dok je polje rašireno */
     '<div class="entry-row entry-row-actions">'+
     '<button class="icon-btn hd-sq chat-sq" onclick="openChatMode()" title="'+t('ai_chat_title')+'">'+ic('&#128172;','chat')+'</button>'+
     '<button class="send-btn'+(isProcessing?' send-busy':'')+'" '+(isProcessing?'disabled':'')+' onmousedown="event.preventDefault()" onclick="submitManualText()">'+(isProcessing?'<span class="spinner"></span><span class="send-wait">'+escapeHtml(t('processing_wait')+(pendingText?' „'+pendingText+'“':'')+'…')+'</span>':ic('➤','send'))+'</button>'+
     '</div></div>';
   setHdBottom();
+  payFit();
   wireSwipeRows();
   flashNewRows();
   toTopSync();   /* v43 */
+  payShowActive();
 }
 function buildAllProjectsSummary(){
   return projects.map(p=>{
@@ -3154,7 +3312,7 @@ function clearSelectedPhoto(){
   render();
 }
 function buildBackup(){
-  const backup = { version:1, exportedAt: new Date().toISOString(), projects: projects, data: {}, settings: { theme: getTheme(), language: getAppLanguageSetting(), fontScale: fontScaleMap() } };
+  const backup = { version:1, exportedAt: new Date().toISOString(), projects: projects, data: {}, settings: { theme: getTheme(), language: getAppLanguageSetting(), fontScale: fontScaleMap(), payMethods: payAll(), payActive: payActiveId() } };
   projects.forEach(p=>{
     const e = lsGet('troskovi:entries:'+p.id);
     const r = lsGet('troskovi:rates:'+p.id);
@@ -3394,6 +3552,12 @@ function applyBackup(backup, safetyMsg){
     if(typeof fsv==='object'){ const o = {}; Object.keys(fsv).forEach(k=>{ const n = +fsv[k]; if(THEMES.some(x=>x.id===k) && FONT_SIZES.some(x=>x.v===n)) o[k] = n; }); lsSet('troskovi:fontScale', JSON.stringify(o)); applyFontScale(getFontScale()); }
     else setFontScale(+fsv);
   }
+  const bpm = backup.settings ? payClean(backup.settings.payMethods) : [];
+  if(bpm.some(m=>!m.del)){   /* v60: stara kopija bez načina plaćanja → postojeći spisak ostaje */
+    const extra = payAll().filter(m=>!bpm.some(x=>x.id===m.id)).map(m=>Object.assign({}, m, {del:true}));   /* korpa može da ih koristi */
+    persistChecked('troskovi:payMethods', JSON.stringify(bpm.concat(extra)));
+    if(typeof backup.settings.payActive==='string') lsSet('troskovi:payActive', backup.settings.payActive);
+  }
   projects = backup.projects;
   let allOk = persistProjects();
   Object.keys(backup.data||{}).forEach(pid=>{
@@ -3454,6 +3618,12 @@ function popOverlayEntry(closeFn, extraSteps){
   programmaticHistoryGo(steps);
 }
 /* skida korak "pod-ekran podešavanja" iz liste (bez diranja istorije); vraća true ako ga je bilo */
+/* v60: isto za pod-ekran zbira (period, stavke); vraća broj skinutih koraka */
+function dropSubEntries(){
+  let n = dropSettingsSubEntry() ? 1 : 0;
+  if(zbSub){ zbSub = null; const i = overlayStack.lastIndexOf(zbBackDom); if(i!==-1){ overlayStack.splice(i,1); n++; } }
+  return n;
+}
 function dropSettingsSubEntry(){
   if(!settingsSubOpen) return false;
   settingsSubOpen = false;
@@ -3520,7 +3690,7 @@ document.addEventListener('pointerdown', (e)=>{
     return;
   }
   if(document.activeElement!==inp) return;
-  if(e.target.closest && e.target.closest('.bottom-bar .send-btn, #noteTop')) return;   /* v48: dodir na obaveštenje ne zatvara polje */
+  if(e.target.closest && e.target.closest('.bottom-bar .send-btn, .np-scroll, #noteTop')) return;   /* v48: dodir na obaveštenje ne zatvara polje */
   inp.blur();
 }, true);
 window.addEventListener('resize', ()=>{
@@ -3553,9 +3723,8 @@ function appendModalBackdrop(backdrop, closeFn){
     anchorUnderHeader(backdrop);
     document.body.appendChild(backdrop);
     document.body.style.overflow = 'hidden';
-    if(dropSettingsSubEntry()){
-      programmaticHistoryGo(1);
-    }
+    const dropped = dropSubEntries();
+    if(dropped) programmaticHistoryGo(dropped);
     return;
   }
   anchorUnderHeader(backdrop);
@@ -3573,9 +3742,9 @@ function closeModalDomOnly(){
   releaseScrollLockIfNoModals();
 }
 function closeModal(){
-  const hadSub = dropSettingsSubEntry();
+  const dropped = dropSubEntries();
   closeModalDomOnly();
-  popOverlayEntry(closeModalDomOnly, hadSub ? 1 : 0);
+  popOverlayEntry(closeModalDomOnly, dropped);
 }
 window.addEventListener('popstate', function(){
   if(programmaticNav > 0){
@@ -3695,7 +3864,7 @@ function renderSettingsTiles(){
   m.scrollTop = 0;
 }
 /* v12: korisničko uputstvo (Podešavanja → uputstvo), kao u Arhivi: naslovi koji se otvaraju dodirom */
-const GUIDE = { 'sr-RS': [["Unos troška", "Dodirni polje dole i upiši trošak, ili ga izgovori preko mikrofona na tastaturi, npr. „kafa 300 dinara“ ili „gorivo 6200 i parking 900“. Dok pišeš, polje se raširi do zaglavlja; dodir van polja ili korak nazad ga zatvara. Prazno polje se skupi u jedan red drugim dodirom, strelicom ili tasterom obriši, a tastatura ostaje otvorena. Dok se trošak obrađuje, na dugmetu Pošalji se okreće kružić i piše šta je poslato, npr. „Obrađujem „kafa 300“…“.", "Strelica ili taster Enter šalje tekst. AI izdvaja opis, iznos, valutu i kategoriju; više troškova u jednoj rečenici postaju posebne stavke. Datum je današnji, osim kad ga kažeš (npr. „juče“ ili „10. oktobra“).", "Trošak se čuva odmah, a gore piše šta je sačuvano; nova stavka u spisku kratko zasija. Tastatura ostaje otvorena za sledeći unos. Ako isti trošak već postoji u projektu, aplikacija prvo pita da li da ga doda ponovo."], ["Slika računa", "Kvadrat „Račun“ u zaglavlju nudi kameru, galeriju ili fajl (slika ili PDF). Izabrana slika se vidi iznad polja za unos; možeš dopisati napomenu i dodirnuti strelicu.", "AI čita stavke i datum sa računa. Kad pojedinačne stavke nisu čitljive, uzima ukupan iznos kao jednu stavku."], ["Ispravka i brisanje", "Dodir na stavku otvara „izmeni stavku“ preko celog ekrana: datum, opis, iznos, valuta, kategorija i napomena. Datum koji ne postoji (npr. 32.10.) se ne čuva: polje pocrveni i gore piše upozorenje. Strelice ↶ ↷ gore vraćaju kucanje reč po reč. Ispod polja „kategorija“ su postojeće kategorije projekta za dodir. „sačuvaj“ čuva izmenu, „otkaži“ ili korak nazad izlazi bez izmene.", "Kad dodirneš polje sa tekstom, polje se isprazni, a stari tekst se vidi osenčen: kucanje ili mikrofon na tastaturi upisuju novo, izlaz iz polja bez unosa vraća stari tekst, a drugi dodir na polje vraća stari tekst da izmeniš deo. „obriši“ u praznom polju vraća na prethodno polje.", "Crvena kanta briše stavku: prvo pita, pa stavka ide u korpu, odakle može da se vrati. Isto radi i prevlačenje stavke ulevo u spisku: zdesna uklizi crveno „Izbriši“ (telefon kratko zazuji kad ostane otvoreno); dodir na stavku ga samo skloni. Iznos se piše kao na računu: zarez za decimale, tačka za hiljade („1.338“ je hiljadu trista trideset osam, „12,50“ je dvanaest i po). Pogrešan iznos se ne čuva: polje pocrveni."], ["Zaglavlje", "Gore je naziv projekta (dodir otvara sve projekte), datum projekta („od 13.09.2026“; dodir otvara „podaci o projektu“, gde se menja) i ⚙ za Podešavanja.", "Ispod su kvadrati: Projekat (nov projekat), Pretraži, Valuta, Sortiraj i Račun. Kartica „ukupno“ pokazuje zbir projekta i broj stavki; dodir na nju otvara zbir po kategorijama (iznos i procenat, za vreme pretrage samo pronađeno) i prosek po danu."], ["Projekti", "Dodir na naziv projekta otvara sve projekte preko celog ekrana; gore je pretraga po nazivu, a dodir na projekat ga otvara. Nov projekat praviš kvadratom „Projekat“.", "Dug pritisak na projekat ga označava i otvara traku izbora sa tri dugmeta: „izmeni“ (naziv i datum projekta, kad je izabran tačno jedan), „izvezi“ (JSON fajl izabranih) i „obriši“ (ide u korpu). ✕ prekida izbor."], ["Valute i kurs", "Svaki projekat ima obračunsku valutu: sve stavke i zbirovi su krupno u njoj, a originalni iznos sitno ispod, kad je u drugoj valuti.", "Prozor „Valuta“ menja obračunsku valutu i za svaku stranu valutu iz stavki ima jedan kurs, za ceo projekat. Kurs se upisuje kao „1 strana valuta = koliko obračunske“ (npr. 1 HUF = 0,30 RSD).", "Kad nekoj valuti nedostaje kurs, kvadrat „Valuta“, njen red u prozoru Valuta i svaka njena stavka dobijaju zlatni okvir, a „upiši kurs ›“ vodi pravo na upis; kad se kurs upiše, vraćaju se u boju teme. Ispod zbira piše „+ N stavki bez kursa ›“. Polje za kurs nove valute je prazno; ispod je predlog „poslednji upisan kurs“ (iz bilo kog projekta, sa datumom) — dodir ga upisuje u polje, a važi tek kad pritisneš „sačuvaj“. Kvadrat „Valuta“ pokazuje valutu kojoj nedostaje kurs, a inače poslednju menjanu."], ["Pretraga i sortiranje", "Kvadrat „Pretraži“ otvara polje za pretragu. Možeš upisati više reči i delove reči, sa ili bez kvačica, npr. „kaf 200“: nalaze se stavke koje sadrže sve upisano, u opisu, kategoriji, napomeni, iznosu ili valuti. Ista pretraga važi i za spisak projekata. Dok pretraga traje, kartica „ukupno“ pokazuje zbir samo pronađenih stavki. ✕ ili brisanje reči vraća ukupno projekta.", "Kvadrat „Sortiraj“ ređa stavke po datumu (uz datum piše i dan, npr. „pon 12.10.“), po kategoriji ili po nazivu.", "Kad otvoriš aplikaciju, promeniš projekat ili uneseš trošak, spisak stoji na poslednjoj unetoj stavci, zajedno sa zbirom njenog dana (ili kategorije), iznad polja za unos. Kad se spisak pomeri naniže, iznad polja se pojavi okrugla strelica: dodir vraća na vrh spiska."], ["AI čet", "Dugme sa oblačićem dole levo otvara razgovor sa AI. Pitaj bilo šta o troškovima svih projekata, npr. „koliko sam potrošio na hranu?“, ili dodirni jedno od gotovih pitanja.", "AI može da predloži izmenu (dodaj, izmeni ili obriši stavku), ali je ne radi sam: predlog primenjuješ tek kad ga potvrdiš. Obrisano iz četa takođe ide u korpu. Kad potvrdiš izmene, aplikacija ih proverava kao običan unos; ako neka nije ispravna, preskače se i poruka kaže koliko je primenjeno."], ["Obaveštenja", "Posle svake radnje gore se pojavi obaveštenje. Kvačica znači da je urađeno, a crveni znak „!“ da nešto treba proveriti (npr. nema interneta ili ključa). Obaveštenje lebdi preko vrha ekrana i ništa ne pomera; dodir na njega ili guranje nagore ga odmah zatvara.", "Obaveštenje posle par sekundi samo nestane; dodir ga ne zatvara, pa za to vreme možeš normalno da radiš. Dok stoji, ekran je spušten, ne zaklonjen."], ["Korpa", "Obrisani troškovi i projekti idu u korpu (Podešavanja → korpa) i tamo čekaju zadati broj dana (podrazumevano 30), a zatim se trajno brišu pri otvaranju aplikacije.", "Dodir na stavku u korpi je označava; dole se pojave „Vrati“ i „Obriši trajno“. Projekat se vraća sa svim stavkama i kursevima. Trošak se vraća u svoj projekat, a ako taj projekat više ne postoji, u otvoren projekat.", "„isprazni korpu“ trajno briše sve. Trajno brisanje uvek još jednom pita."], ["Rezervna kopija", "Podaci se čuvaju samo u Chrome-u na ovom telefonu: kad se u Chrome-u obrišu podaci sajta troskovi.github.io, podaci nestaju. Zato redovno čuvaj rezervnu kopiju.", "Podešavanja → rezervna kopija: „podeli kopiju“ otvara meni za deljenje, pa kopiju jednim dodirom pošalješ u Google Drive ili mejlom, da ne ostane samo na ovom telefonu. „izvezi“ preuzima isti fajl u Preuzimanja, a „uvezi“ ga vraća. Pre uvoza se trenutno stanje samo sačuva kao kopija „troskovi-pre-uvoza-datum.json“ (u fasciklu za kopiju, inače u Preuzimanja; čuva se samo poslednja), pa se pogrešan uvoz može poništiti uvozom te kopije. „fascikla za kopiju“: kad izabereš fasciklu na telefonu, izvoz ide pravo u nju i tamo ostaju poslednje 3 kopije. Kad prođe zadati broj dana bez kopije (podrazumevano 7), na vrhu se pojavi crvena traka-podsetnik.", "Korpa i Gemini ključ ne idu u rezervnu kopiju.", "Aplikacija traži od Chrome-a trajno čuvanje podataka; da li je odobreno, piše na dnu ekrana rezervne kopije. Ako upis u memoriju telefona ikad ne uspe (npr. pun prostor), odmah se pojavi crveno upozorenje „NIJE SAČUVANO!“. Ako upis u fasciklu ne uspe (npr. Android više ne prepoznaje izabranu fasciklu), kopija ide u Preuzimanja, poruka kaže da fasciklu izabereš ponovo, a dnevnik grešaka beleži ime fajla i korak na kom je upis pao."], ["Excel", "Podešavanja → Excel: izvoz otvorenog projekta u Excel tabelu, ili uvoz tabele u ovaj ili u nov projekat. Red sa datumom koji ne postoji ili nije prepoznat dobija današnji datum, a obaveštenje posle uvoza kaže koliko je takvih."], ["Ostala podešavanja", "Podešavanja imaju dve grupe: „ovaj projekat“ (podaci o projektu, Excel, obriši projekat) i „aplikacija · svi projekti“ (sve ostalo). Podaci o projektu: naziv i datum projekta (datum koji ne postoji se ne čuva). Jezik aplikacije: automatski po telefonu, srpski ili engleski; važi za celu aplikaciju i sve projekte, a na tom jeziku su i opisi troškova koje piše AI. Tema: pet izgleda, promena se vidi odmah.", "AI obrada: Gemini API ključ (pravi se besplatno na aistudio.google.com, Get API key, i čuva samo na ovom telefonu; bez ključa unos glasom, tekstom i slikom ne radi), izbor modela, trošak i poslednje obrade. Izabrani model radi sve AI poslove. Uz Flash-Lite, ako za 3 sekunde ne počne da odgovara, uskače i 3.8 Flash; 3.8 Flash prvo razmišlja, pa se čeka, a Flash-Lite uskače samo ako on javi grešku ili ne odgovori.", "Sa ikone se aplikacija otvara odmah, iz sačuvane kopije; nova verzija se preuzme u pozadini i vidi se od sledećeg otvaranja (link sa ?v= otvara najnoviju odmah). Na dnu Podešavanja piše broj verzije aplikacije. Ako se na telefonu desi greška, ispod verzije se pojavi crveno „N greške“: dodir otvara dnevnik grešaka, a „Kopiraj“ ga kopira da ga pošalješ. „Veličina fonta“: obična, veća (110 %) ili najveća (120 %) slova u celoj aplikaciji; pamti se posebno za svaku temu i čuva u rezervnoj kopiji."]], 'en-US': [["Adding an expense", "Tap the field at the bottom and type an expense, or dictate it with the keyboard microphone, e.g. “coffee 3 euros” or “fuel 60 and parking 9”. While you type, the field grows up to the header; tapping outside it or going back closes it. An empty field shrinks back to one line with a second tap, the arrow or the delete key, and the keyboard stays open.", "The arrow or the Enter key sends the text. AI picks out the description, amount, currency and category; several expenses in one sentence become separate items. The date is today, unless you say one (e.g. “yesterday” or “October 10”).", "The expense is saved right away and a notice at the top says what was saved; the new item briefly glows in the list. The keyboard stays open for the next entry. If the same expense already exists in the project, the app first asks whether to add it again. While the expense is being processed, the Send button shows a spinning circle and what was sent, e.g. “Processing „coffee 3“…”."], ["Receipt photo", "The “Receipt” square in the header offers the camera, the gallery or a file (image or PDF). The chosen image is shown above the input field; you can add a note and tap the arrow.", "AI reads the items and the date from the receipt. When single items are not readable, it takes the total as one item."], ["Editing and deleting", "Tapping an item opens “edit item” on the full screen: date, description, amount, currency, category and note. A date that does not exist (e.g. Oct 32) is not saved: the field turns red and a warning appears at the top. The ↶ ↷ arrows at the top undo typing word by word. Below the “category” field are the project’s existing categories to tap. “save” saves the change, “cancel” or going back leaves without changes.", "When you tap a field with text, the field empties and the old text is shown shaded: typing or the keyboard microphone enters new text, leaving the field without typing brings the old text back, and a second tap on the field brings the old text back so you can edit part of it. Delete in an empty field goes back to the previous field.", "The red bin deletes the item: it asks first, then the item goes to the trash, where it can be restored. Swiping an item left in the list does the same: a red “Delete” slides in from the right (the phone buzzes briefly when it stays open); tapping the item just hides it. Write the amount as on a Serbian receipt: comma for decimals, dot for thousands (“1.338” is one thousand three hundred thirty-eight, “12,50” is twelve and a half). An invalid amount is not saved: the field turns red."], ["Header", "At the top are the project name (tap to open all projects), the project date (“since 13.09.2026”; tap to open “project details”, where it is changed) and ⚙ for Settings.", "Below are the squares: Project (new project), Search, Currency, Sort and Receipt. The “total” card shows the project total and the number of items; tapping it opens totals by category (amount and percentage, only the found items while searching) and the average per day."], ["Projects", "Tapping the project name opens all projects on the full screen; search by name is at the top, and tapping a project opens it. Make a new project with the “Project” square.", "Long-press a project to select it and open the selection bar: “edit” (project name and date, when exactly one is selected), “export” (a JSON file of the selected) and “delete” (goes to the trash). ✕ ends the selection."], ["Currencies and rates", "Every project has an accounting currency: all items and totals are shown large in it, with the original amount small below when it is in another currency.", "The “Currency” window changes the accounting currency and has one rate for each foreign currency in the items, for the whole project. Enter the rate as “1 foreign currency = how much of the accounting currency” (e.g. 1 HUF = 0.30 RSD).", "When a currency has no rate, the “Currency” square, its row in the Currency window and each of its items get a gold frame, and “enter rate ›” goes straight to entering it; once the rate is entered they return to the theme colour. Below the total it says “+ N items without rate ›”. The rate field for a new currency is empty; below it is a “last entered rate” suggestion (from any project, with its date) — tapping it fills the field, and it applies only after “save”. The “Currency” square shows the currency missing a rate, otherwise the one changed last."], ["Search and sorting", "The “Search” square opens the search field. You can type several words or parts of words, e.g. “coff 3”: items that contain all of them are found, in the description, category, note, amount or currency. The project list is searched the same way. While searching, the “total” card shows the sum of the found items only. ✕ or clearing the word brings back the project total.", "The “Sort” square orders items by date (with the weekday, e.g. “Mon 12.10.”), by category or by name.", "When you open the app, switch projects or add an expense, the list shows the last item you entered together with the total of its day (or category), above the input field. When the list is scrolled down, a round arrow appears above the input field: tap it to go back to the top."], ["AI chat", "The speech-bubble button at the bottom left opens a chat with AI. Ask anything about the expenses of all projects, e.g. “how much did I spend on food?”, or tap one of the ready questions.", "AI can suggest a change (add, edit or delete an item), but never makes it on its own: a suggestion is applied only when you confirm it. Items deleted from the chat also go to the trash. When you confirm changes, the app checks them like a normal entry; an invalid one is skipped and the message says how many were applied."], ["Notices", "After every action a notice appears at the top. A check mark means it is done, a red “!” that something needs checking (e.g. no internet or no key). The notice floats over the top of the screen and moves nothing; tapping it or pushing it up closes it at once.", "The notice disappears on its own after a few seconds; tapping does not close it, so you can keep working. While it is shown, the screen moves down instead of being covered."], ["Trash", "Deleted expenses and projects go to the trash (Settings → trash) and wait there for the set number of days (30 by default), after which they are deleted for good when the app opens.", "Tapping an item in the trash selects it; “Restore” and “Delete forever” appear at the bottom. A project is restored with all its items and rates. An expense goes back to its project, or to the open project if its project no longer exists.", "“empty trash” deletes everything for good. Deleting for good always asks once more."], ["Backup", "Data is stored only in Chrome on this phone: clearing the site data of troskovi.github.io in Chrome removes it. That is why you should save a backup regularly.", "Settings → backup: “share backup” opens the share menu, so one tap sends the backup to Google Drive or by email and it does not stay only on this phone. “export” downloads the same file to Downloads, and “import” restores it. Before an import the current state is saved automatically as “troskovi-pre-uvoza-date.json” (in the backup folder, otherwise in Downloads; only the latest is kept), so a wrong import can be undone by importing that copy. “backup folder”: once you choose a folder on the phone, export goes straight into it and the last 3 backups are kept there. When the set number of days passes without a backup (7 by default), a red reminder bar appears at the top.", "The trash and the Gemini key are not in the backup.", "The app asks Chrome to keep its data permanently; whether that was granted is shown at the bottom of the backup screen. If saving to phone storage ever fails (e.g. storage full), a red “NOT SAVED!” warning appears right away."], ["Excel", "Settings → Excel: export the open project to an Excel sheet, or import a sheet into this project or a new one. A row with a date that does not exist or is not recognized gets today’s date, and the notice after the import says how many there were."], ["Other settings", "Settings have two groups: “this project” (project details, Excel, delete project) and “app · all projects” (everything else). Project details: project name and date (a date that does not exist is not saved). App language: automatic by phone, Serbian or English; it applies to the whole app and all projects, and AI writes the expense descriptions in it. Theme: five looks, the change shows right away.", "AI processing: the Gemini API key (made for free at aistudio.google.com, Get API key, and stored only on this phone; without a key, voice, text and photo entry do not work), model choice, cost and recent jobs. The chosen model does all AI work. With Flash-Lite, if it does not start answering in 3 seconds, 3.8 Flash steps in too; 3.8 Flash thinks first, so the app waits for it, and Flash-Lite steps in only if it reports an error or does not answer.", "From the icon the app opens at once, from the saved copy; a new version downloads in the background and shows from the next opening (a link with ?v= opens the newest at once). The app version number is at the bottom of Settings. If an error happens on the phone, a red “N errors” appears below it: tap it to open the error log, and “Copy” copies it so you can send it. “Text size”: normal, larger (110 %) or largest (120 %) text throughout the app; it is remembered separately for each theme and saved in the backup too."]] };
+const GUIDE = { 'sr-RS': [["Unos troška", "Dodirni polje dole i upiši trošak, ili ga izgovori preko mikrofona na tastaturi, npr. „kafa 300 dinara“ ili „gorivo 6200 i parking 900“. Dok pišeš, polje se raširi do zaglavlja; dodir van polja ili korak nazad ga zatvara. Prazno polje se skupi u jedan red drugim dodirom, strelicom ili tasterom obriši, a tastatura ostaje otvorena. Dok se trošak obrađuje, na dugmetu Pošalji se okreće kružić i piše šta je poslato, npr. „Obrađujem „kafa 300“…“.", "Strelica ili taster Enter šalje tekst. AI izdvaja opis, iznos, valutu i kategoriju; više troškova u jednoj rečenici postaju posebne stavke. Datum je današnji, osim kad ga kažeš (npr. „juče“ ili „10. oktobra“).", "Trošak se čuva odmah, a gore piše šta je sačuvano; nova stavka u spisku kratko zasija. Tastatura ostaje otvorena za sledeći unos. Ako isti trošak već postoji u projektu, aplikacija prvo pita da li da ga doda ponovo.", "Između polja i dugmeta Pošalji su načini plaćanja (npr. Keš, Dinarska, Euro kartica). Dodirni čime plaćaš: izbor važi za svaki sledeći unos dok ga ne promeniš, a u spisku se vidi ispred iznosa. „+“ dodaje nov način; tu se dodirom na postojeći menja naziv i boja ili se briše."], ["Slika računa", "Kvadrat „Račun“ u zaglavlju nudi kameru, galeriju ili fajl (slika ili PDF). Izabrana slika se vidi iznad polja za unos; možeš dopisati napomenu i dodirnuti strelicu.", "AI čita stavke i datum sa računa. Kad pojedinačne stavke nisu čitljive, uzima ukupan iznos kao jednu stavku."], ["Ispravka i brisanje", "Dodir na stavku otvara „izmeni stavku“ preko celog ekrana: datum, opis, iznos, valuta, kategorija i napomena. Datum koji ne postoji (npr. 32.10.) se ne čuva: polje pocrveni i gore piše upozorenje. Strelice ↶ ↷ gore vraćaju kucanje reč po reč. Ispod polja „kategorija“ su postojeće kategorije projekta za dodir. „sačuvaj“ čuva izmenu, „otkaži“ ili korak nazad izlazi bez izmene.", "Kad dodirneš polje sa tekstom, polje se isprazni, a stari tekst se vidi osenčen: kucanje ili mikrofon na tastaturi upisuju novo, izlaz iz polja bez unosa vraća stari tekst, a drugi dodir na polje vraća stari tekst da izmeniš deo. „obriši“ u praznom polju vraća na prethodno polje.", "Crvena kanta briše stavku: prvo pita, pa stavka ide u korpu, odakle može da se vrati. Isto radi i prevlačenje stavke ulevo u spisku: zdesna uklizi crveno „Izbriši“ (telefon kratko zazuji kad ostane otvoreno); dodir na stavku ga samo skloni. Iznos se piše kao na računu: zarez za decimale, tačka za hiljade („1.338“ je hiljadu trista trideset osam, „12,50“ je dvanaest i po). Pogrešan iznos se ne čuva: polje pocrveni."], ["Zaglavlje", "Gore je naziv projekta (dodir otvara sve projekte), datum projekta („od 13.09.2026“; dodir otvara „podaci o projektu“, gde se menja) i ⚙ za Podešavanja.", "Ispod su kvadrati: Projekat (nov projekat), Pretraži, Valuta, Sortiraj i Račun. Kartica „ukupno“ pokazuje zbir projekta i broj stavki; dodir na nju otvara zbir (za vreme pretrage samo pronađeno). „Kategorije“: iznos, procenat i prosek po danu. „Plaćanje“: koliko je plaćeno kojim načinom; dodir na red otvara njegove stavke. Dodir na „Sve ▾“ bira godinu ili mesec. „Neoznačeno“ su stavke bez načina plaćanja; dodaješ ga u „izmeni stavku“."], ["Projekti", "Dodir na naziv projekta otvara sve projekte preko celog ekrana; gore je pretraga po nazivu, a dodir na projekat ga otvara. Nov projekat praviš kvadratom „Projekat“.", "Dug pritisak na projekat ga označava i otvara traku izbora sa tri dugmeta: „izmeni“ (naziv i datum projekta, kad je izabran tačno jedan), „izvezi“ (JSON fajl izabranih) i „obriši“ (ide u korpu). ✕ prekida izbor."], ["Valute i kurs", "Svaki projekat ima obračunsku valutu: sve stavke i zbirovi su krupno u njoj, a originalni iznos sitno ispod, kad je u drugoj valuti.", "Prozor „Valuta“ menja obračunsku valutu i za svaku stranu valutu iz stavki ima jedan kurs, za ceo projekat. Kurs se upisuje kao „1 strana valuta = koliko obračunske“ (npr. 1 HUF = 0,30 RSD).", "Kad nekoj valuti nedostaje kurs, kvadrat „Valuta“, njen red u prozoru Valuta i svaka njena stavka dobijaju zlatni okvir, a „upiši kurs ›“ vodi pravo na upis; kad se kurs upiše, vraćaju se u boju teme. Ispod zbira piše „+ N stavki bez kursa ›“. Polje za kurs nove valute je prazno; ispod je predlog „poslednji upisan kurs“ (iz bilo kog projekta, sa datumom) — dodir ga upisuje u polje, a važi tek kad pritisneš „sačuvaj“. Kvadrat „Valuta“ pokazuje valutu kojoj nedostaje kurs, a inače poslednju menjanu."], ["Pretraga i sortiranje", "Kvadrat „Pretraži“ otvara polje za pretragu. Možeš upisati više reči i delove reči, sa ili bez kvačica, npr. „kaf 200“: nalaze se stavke koje sadrže sve upisano, u opisu, kategoriji, napomeni, iznosu ili valuti. Ista pretraga važi i za spisak projekata. Dok pretraga traje, kartica „ukupno“ pokazuje zbir samo pronađenih stavki. ✕ ili brisanje reči vraća ukupno projekta.", "Kvadrat „Sortiraj“ ređa stavke po datumu (uz datum piše i dan, npr. „pon 12.10.“), po kategoriji ili po nazivu.", "Kad otvoriš aplikaciju, promeniš projekat ili uneseš trošak, spisak stoji na poslednjoj unetoj stavci, zajedno sa zbirom njenog dana (ili kategorije), iznad polja za unos. Kad se spisak pomeri naniže, iznad polja se pojavi okrugla strelica: dodir vraća na vrh spiska."], ["AI čet", "Dugme sa oblačićem dole levo otvara razgovor sa AI. Pitaj bilo šta o troškovima svih projekata, npr. „koliko sam potrošio na hranu?“, ili dodirni jedno od gotovih pitanja.", "AI može da predloži izmenu (dodaj, izmeni ili obriši stavku), ali je ne radi sam: predlog primenjuješ tek kad ga potvrdiš. Obrisano iz četa takođe ide u korpu. Kad potvrdiš izmene, aplikacija ih proverava kao običan unos; ako neka nije ispravna, preskače se i poruka kaže koliko je primenjeno."], ["Obaveštenja", "Posle svake radnje gore se pojavi obaveštenje. Kvačica znači da je urađeno, a crveni znak „!“ da nešto treba proveriti (npr. nema interneta ili ključa). Obaveštenje lebdi preko vrha ekrana i ništa ne pomera; dodir na njega ili guranje nagore ga odmah zatvara.", "Obaveštenje posle par sekundi samo nestane; dodir ga ne zatvara, pa za to vreme možeš normalno da radiš. Dok stoji, ekran je spušten, ne zaklonjen."], ["Korpa", "Obrisani troškovi i projekti idu u korpu (Podešavanja → korpa) i tamo čekaju zadati broj dana (podrazumevano 30), a zatim se trajno brišu pri otvaranju aplikacije.", "Dodir na stavku u korpi je označava; dole se pojave „Vrati“ i „Obriši trajno“. Projekat se vraća sa svim stavkama i kursevima. Trošak se vraća u svoj projekat, a ako taj projekat više ne postoji, u otvoren projekat.", "„isprazni korpu“ trajno briše sve. Trajno brisanje uvek još jednom pita."], ["Rezervna kopija", "Podaci se čuvaju samo u Chrome-u na ovom telefonu: kad se u Chrome-u obrišu podaci sajta troskovi.github.io, podaci nestaju. Zato redovno čuvaj rezervnu kopiju.", "Podešavanja → rezervna kopija: „podeli kopiju“ otvara meni za deljenje, pa kopiju jednim dodirom pošalješ u Google Drive ili mejlom, da ne ostane samo na ovom telefonu. „izvezi“ preuzima isti fajl u Preuzimanja, a „uvezi“ ga vraća. Pre uvoza se trenutno stanje samo sačuva kao kopija „troskovi-pre-uvoza-datum.json“ (u fasciklu za kopiju, inače u Preuzimanja; čuva se samo poslednja), pa se pogrešan uvoz može poništiti uvozom te kopije. „fascikla za kopiju“: kad izabereš fasciklu na telefonu, izvoz ide pravo u nju i tamo ostaju poslednje 3 kopije. Kad prođe zadati broj dana bez kopije (podrazumevano 7), na vrhu se pojavi crvena traka-podsetnik.", "Korpa i Gemini ključ ne idu u rezervnu kopiju.", "Aplikacija traži od Chrome-a trajno čuvanje podataka; da li je odobreno, piše na dnu ekrana rezervne kopije. Ako upis u memoriju telefona ikad ne uspe (npr. pun prostor), odmah se pojavi crveno upozorenje „NIJE SAČUVANO!“. Ako upis u fasciklu ne uspe (npr. Android više ne prepoznaje izabranu fasciklu), kopija ide u Preuzimanja, poruka kaže da fasciklu izabereš ponovo, a dnevnik grešaka beleži ime fajla i korak na kom je upis pao."], ["Excel", "Podešavanja → Excel: izvoz otvorenog projekta u Excel tabelu, ili uvoz tabele u ovaj ili u nov projekat. Red sa datumom koji ne postoji ili nije prepoznat dobija današnji datum, a obaveštenje posle uvoza kaže koliko je takvih."], ["Ostala podešavanja", "Podešavanja imaju dve grupe: „ovaj projekat“ (podaci o projektu, Excel, obriši projekat) i „aplikacija · svi projekti“ (sve ostalo). Podaci o projektu: naziv i datum projekta (datum koji ne postoji se ne čuva). Jezik aplikacije: automatski po telefonu, srpski ili engleski; važi za celu aplikaciju i sve projekte, a na tom jeziku su i opisi troškova koje piše AI. Tema: pet izgleda, promena se vidi odmah.", "AI obrada: Gemini API ključ (pravi se besplatno na aistudio.google.com, Get API key, i čuva samo na ovom telefonu; bez ključa unos glasom, tekstom i slikom ne radi), izbor modela, trošak i poslednje obrade. Izabrani model radi sve AI poslove. Uz Flash-Lite, ako za 3 sekunde ne počne da odgovara, uskače i 3.8 Flash; 3.8 Flash prvo razmišlja, pa se čeka, a Flash-Lite uskače samo ako on javi grešku ili ne odgovori.", "Sa ikone se aplikacija otvara odmah, iz sačuvane kopije; nova verzija se preuzme u pozadini i vidi se od sledećeg otvaranja (link sa ?v= otvara najnoviju odmah). Na dnu Podešavanja piše broj verzije aplikacije. Ako se na telefonu desi greška, ispod verzije se pojavi crveno „N greške“: dodir otvara dnevnik grešaka, a „Kopiraj“ ga kopira da ga pošalješ. „Veličina fonta“: obična, veća (110 %) ili najveća (120 %) slova u celoj aplikaciji; pamti se posebno za svaku temu i čuva u rezervnoj kopiji."]], 'en-US': [["Adding an expense", "Tap the field at the bottom and type an expense, or dictate it with the keyboard microphone, e.g. “coffee 3 euros” or “fuel 60 and parking 9”. While you type, the field grows up to the header; tapping outside it or going back closes it. An empty field shrinks back to one line with a second tap, the arrow or the delete key, and the keyboard stays open.", "The arrow or the Enter key sends the text. AI picks out the description, amount, currency and category; several expenses in one sentence become separate items. The date is today, unless you say one (e.g. “yesterday” or “October 10”).", "The expense is saved right away and a notice at the top says what was saved; the new item briefly glows in the list. The keyboard stays open for the next entry. If the same expense already exists in the project, the app first asks whether to add it again. While the expense is being processed, the Send button shows a spinning circle and what was sent, e.g. “Processing „coffee 3“…”.", "Between the field and the Send button are the payment methods (e.g. Cash, Euro card). Tap the one you pay with: it applies to every next entry until you change it, and it is shown before the amount in the list. “+” adds a new method; tapping an existing one there renames, recolours or deletes it."], ["Receipt photo", "The “Receipt” square in the header offers the camera, the gallery or a file (image or PDF). The chosen image is shown above the input field; you can add a note and tap the arrow.", "AI reads the items and the date from the receipt. When single items are not readable, it takes the total as one item."], ["Editing and deleting", "Tapping an item opens “edit item” on the full screen: date, description, amount, currency, category and note. A date that does not exist (e.g. Oct 32) is not saved: the field turns red and a warning appears at the top. The ↶ ↷ arrows at the top undo typing word by word. Below the “category” field are the project’s existing categories to tap. “save” saves the change, “cancel” or going back leaves without changes.", "When you tap a field with text, the field empties and the old text is shown shaded: typing or the keyboard microphone enters new text, leaving the field without typing brings the old text back, and a second tap on the field brings the old text back so you can edit part of it. Delete in an empty field goes back to the previous field.", "The red bin deletes the item: it asks first, then the item goes to the trash, where it can be restored. Swiping an item left in the list does the same: a red “Delete” slides in from the right (the phone buzzes briefly when it stays open); tapping the item just hides it. Write the amount as on a Serbian receipt: comma for decimals, dot for thousands (“1.338” is one thousand three hundred thirty-eight, “12,50” is twelve and a half). An invalid amount is not saved: the field turns red."], ["Header", "At the top are the project name (tap to open all projects), the project date (“since 13.09.2026”; tap to open “project details”, where it is changed) and ⚙ for Settings.", "Below are the squares: Project (new project), Search, Currency, Sort and Receipt. The “total” card shows the project total and the number of items; tapping it opens the totals (only the found items while searching). “Categories”: amount, percentage and average per day. “Payment”: how much was paid with each method; tapping a row opens its items. Tapping “All ▾” picks a year or month. “Unmarked” are items without a payment method; add it in “edit item”."], ["Projects", "Tapping the project name opens all projects on the full screen; search by name is at the top, and tapping a project opens it. Make a new project with the “Project” square.", "Long-press a project to select it and open the selection bar: “edit” (project name and date, when exactly one is selected), “export” (a JSON file of the selected) and “delete” (goes to the trash). ✕ ends the selection."], ["Currencies and rates", "Every project has an accounting currency: all items and totals are shown large in it, with the original amount small below when it is in another currency.", "The “Currency” window changes the accounting currency and has one rate for each foreign currency in the items, for the whole project. Enter the rate as “1 foreign currency = how much of the accounting currency” (e.g. 1 HUF = 0.30 RSD).", "When a currency has no rate, the “Currency” square, its row in the Currency window and each of its items get a gold frame, and “enter rate ›” goes straight to entering it; once the rate is entered they return to the theme colour. Below the total it says “+ N items without rate ›”. The rate field for a new currency is empty; below it is a “last entered rate” suggestion (from any project, with its date) — tapping it fills the field, and it applies only after “save”. The “Currency” square shows the currency missing a rate, otherwise the one changed last."], ["Search and sorting", "The “Search” square opens the search field. You can type several words or parts of words, e.g. “coff 3”: items that contain all of them are found, in the description, category, note, amount or currency. The project list is searched the same way. While searching, the “total” card shows the sum of the found items only. ✕ or clearing the word brings back the project total.", "The “Sort” square orders items by date (with the weekday, e.g. “Mon 12.10.”), by category or by name.", "When you open the app, switch projects or add an expense, the list shows the last item you entered together with the total of its day (or category), above the input field. When the list is scrolled down, a round arrow appears above the input field: tap it to go back to the top."], ["AI chat", "The speech-bubble button at the bottom left opens a chat with AI. Ask anything about the expenses of all projects, e.g. “how much did I spend on food?”, or tap one of the ready questions.", "AI can suggest a change (add, edit or delete an item), but never makes it on its own: a suggestion is applied only when you confirm it. Items deleted from the chat also go to the trash. When you confirm changes, the app checks them like a normal entry; an invalid one is skipped and the message says how many were applied."], ["Notices", "After every action a notice appears at the top. A check mark means it is done, a red “!” that something needs checking (e.g. no internet or no key). The notice floats over the top of the screen and moves nothing; tapping it or pushing it up closes it at once.", "The notice disappears on its own after a few seconds; tapping does not close it, so you can keep working. While it is shown, the screen moves down instead of being covered."], ["Trash", "Deleted expenses and projects go to the trash (Settings → trash) and wait there for the set number of days (30 by default), after which they are deleted for good when the app opens.", "Tapping an item in the trash selects it; “Restore” and “Delete forever” appear at the bottom. A project is restored with all its items and rates. An expense goes back to its project, or to the open project if its project no longer exists.", "“empty trash” deletes everything for good. Deleting for good always asks once more."], ["Backup", "Data is stored only in Chrome on this phone: clearing the site data of troskovi.github.io in Chrome removes it. That is why you should save a backup regularly.", "Settings → backup: “share backup” opens the share menu, so one tap sends the backup to Google Drive or by email and it does not stay only on this phone. “export” downloads the same file to Downloads, and “import” restores it. Before an import the current state is saved automatically as “troskovi-pre-uvoza-date.json” (in the backup folder, otherwise in Downloads; only the latest is kept), so a wrong import can be undone by importing that copy. “backup folder”: once you choose a folder on the phone, export goes straight into it and the last 3 backups are kept there. When the set number of days passes without a backup (7 by default), a red reminder bar appears at the top.", "The trash and the Gemini key are not in the backup.", "The app asks Chrome to keep its data permanently; whether that was granted is shown at the bottom of the backup screen. If saving to phone storage ever fails (e.g. storage full), a red “NOT SAVED!” warning appears right away."], ["Excel", "Settings → Excel: export the open project to an Excel sheet, or import a sheet into this project or a new one. A row with a date that does not exist or is not recognized gets today’s date, and the notice after the import says how many there were."], ["Other settings", "Settings have two groups: “this project” (project details, Excel, delete project) and “app · all projects” (everything else). Project details: project name and date (a date that does not exist is not saved). App language: automatic by phone, Serbian or English; it applies to the whole app and all projects, and AI writes the expense descriptions in it. Theme: five looks, the change shows right away.", "AI processing: the Gemini API key (made for free at aistudio.google.com, Get API key, and stored only on this phone; without a key, voice, text and photo entry do not work), model choice, cost and recent jobs. The chosen model does all AI work. With Flash-Lite, if it does not start answering in 3 seconds, 3.8 Flash steps in too; 3.8 Flash thinks first, so the app waits for it, and Flash-Lite steps in only if it reports an error or does not answer.", "From the icon the app opens at once, from the saved copy; a new version downloads in the background and shows from the next opening (a link with ?v= opens the newest at once). The app version number is at the bottom of Settings. If an error happens on the phone, a red “N errors” appears below it: tap it to open the error log, and “Copy” copies it so you can send it. “Text size”: normal, larger (110 %) or largest (120 %) text throughout the app; it is remembered separately for each theme and saved in the backup too."]] };
 function guideHtml(){
   const secs = GUIDE[resolveAppLanguage()] || GUIDE['sr-RS'];
   return '<div class="settings-hint guide-intro">'+t('guide_intro')+'</div>'+
@@ -3928,9 +4097,9 @@ function hitWords(text, q){
 }
 function entryMatchesSearch(e, q){
   const n = Number(e.iznos);
-  return hitWords([e.opis, e.kategorija, e.napomena, e.valuta, isFinite(n) ? String(n)+' '+fmtNum(n) : ''].join('\n'), q);
+  return hitWords([e.opis, e.kategorija, e.napomena, e.valuta, (payById(e.placanje)||{}).name || '', isFinite(n) ? String(n)+' '+fmtNum(n) : ''].join('\n'), q);
 }
-function categoryTotals(){
+function categoryTotals(period){
   const dispCur = displayCurrency();
   const searchActive = searchOpen && searchQuery.trim().length>0;
   const q = foldDiacritics(searchQuery.trim());
@@ -3939,6 +4108,7 @@ function categoryTotals(){
   Object.keys(groups).forEach(label=>{
     let items = groups[label];
     if(searchActive) items = items.filter(e=>entryMatchesSearch(e, q));
+    if(period) items = items.filter(e=>String(e.datum||'').startsWith(period));
     if(!items.length) return;
     let tot = 0, counted = 0;
     items.forEach(e=>{ const c = convert(e.iznos, e.valuta, dispCur); if(c===null) missing.push(e.valuta); else { tot += c; counted++; } });
@@ -3960,8 +4130,23 @@ function fmtPct(p){
   if(p>0 && p<0.5) return '<1%';
   return Math.round(p)+'%';
 }
-function openCategoryTotals(){
-  const d = categoryTotals();
+/* v60 (Zoran 21.12.): prozor „zbir“ — Kategorije | Plaćanje, period (sve, godina, mesec) kao u Zakazivanju.
+   Dodir na period → spisak perioda; dodir na način plaćanja → njegove stavke; ‹ i korak nazad = jedan korak. */
+let zbTab = 'kat', zbPeriod = '', zbSub = null;   /* zbSub: null | {k:'per'} | {k:'pay', id} */
+function zbEntries(period){
+  const q = foldDiacritics(searchQuery.trim()), on = searchOpen && q.length>0;
+  return entries.filter(e=>(!period || String(e.datum||'').startsWith(period)) && (!on || entryMatchesSearch(e, q)));
+}
+function zbSum(list){
+  const cur = displayCurrency(); const o = { n:list.length, sum:0, missing:[] };
+  list.forEach(e=>{ const c = convert(e.iznos, e.valuta, cur); if(c===null) o.missing.push(e.valuta); else o.sum += c; });
+  return o;
+}
+function zbName(p){ return !p ? t('zb_all') : (p.length===4 ? t('zb_year')+' '+p : t('zb_months')[+p.slice(5,7)-1]+' '+p.slice(0,4)); }
+function zbAmt(n){ return fmtAmt(n)+' <span class="ct-cur">'+(displayCurrency()||'').toLowerCase()+'</span>'; }
+function zbMiss(list){ return list.length ? '<div class="ct-miss" onclick="closeModal(); openRateModal(\''+list[0]+'\')">'+missingText(list.length)+'</div>' : ''; }
+function zbCatHtml(){
+  const d = categoryTotals(zbPeriod);
   const cur = (d.dispCur||'').toLowerCase();
   const body = d.rows.length ? ('<table class="cat-table">'+
       d.rows.map(r=>'<tr><td class="ct-name">'+escapeHtml(r.label)+'<span class="ct-n">'+r.n+' '+itemsWord(r.n)+'</span></td>'+
@@ -3970,12 +4155,62 @@ function openCategoryTotals(){
       '<tr class="ct-sum"><td>'+escapeHtml(t('total'))+'</td><td class="ct-amt num">'+fmtAmt(d.sum)+' <span class="ct-cur">'+cur+'</span></td><td class="ct-pct num">100%</td></tr>'+
       (d.days>1 ? '<tr class="ct-avg"><td>'+escapeHtml(t('cat_per_day'))+'<span class="ct-n">'+d.days+' '+daysWord(d.days)+' · '+dmFromISO(d.first)+'.–'+dmFromISO(d.last)+'.'+'</span></td><td class="ct-amt num">'+fmtAmt(d.sum/d.days)+' <span class="ct-cur">'+cur+'</span></td><td></td></tr>' : '')+
       '</table>') : '<p class="ct-empty">'+t('cat_none')+'</p>';
-  const miss = d.missing.length ? '<div class="ct-miss" onclick="closeModal(); openRateModal(\''+d.missing[0]+'\')">'+missingText(d.missing.length)+'</div>' : '';
+  return '<div class="ct-wrap">'+body+'</div>'+zbMiss(d.missing);
+}
+function zbPayHtml(list){
+  const known = payAll(), rows = known.map(m=>({m, l:list.filter(e=>e.placanje===m.id)}));
+  rows.sort((a,b)=>zbSum(b.l).sum-zbSum(a.l).sum);
+  rows.push({m:{id:'', name:t('np_none'), color:'#8A8F98'}, l:list.filter(e=>!known.some(m=>m.id===e.placanje))});
+  const cur = displayCurrency();
+  const html = rows.filter(r=>r.l.length).map(r=>{
+    const s = zbSum(r.l), orig = {};
+    r.l.forEach(e=>{ if(e.valuta!==cur) orig[e.valuta] = (orig[e.valuta]||0) + Number(e.iznos||0); });
+    return '<tr onclick="zbOpenSub(\'pay\',\''+r.m.id+'\')"><td class="ct-name"><span class="np-n" style="--c:'+r.m.color+'"><i class="np-dot"></i>'+escapeHtml(r.m.name)+'</span><span class="ct-n">'+s.n+' '+itemsWord(s.n)+'</span></td>'+
+      '<td class="ct-amt num">'+zbAmt(s.sum)+Object.keys(orig).map(k=>'<span class="ct-eur">= '+fmtAmt(orig[k])+' '+escapeHtml(k.toLowerCase())+'</span>').join('')+'</td><td class="np-go">›</td></tr>';
+  }).join('');
+  return '<div class="ct-wrap">'+(html ? '<table class="cat-table np-t dots">'+html+'</table>' : '<p class="ct-empty">'+t('cat_none')+'</p>')+'</div>'+zbMiss(zbSum(list).missing);
+}
+function zbPeriodsHtml(){
+  const set = new Set(); zbEntries('').forEach(e=>{ const d = String(e.datum||''); if(d.length>=7){ set.add(d.slice(0,4)); set.add(d.slice(0,7)); } });
+  const years = Array.from(set).filter(x=>x.length===4).sort().reverse(), list = [''];
+  years.forEach(y=>{ list.push(y); Array.from(set).filter(x=>x.length===7 && x.startsWith(y)).sort().reverse().forEach(m=>list.push(m)); });
+  return '<div class="ct-wrap"><table class="cat-table np-t">'+list.map(p=>{ const s = zbSum(zbEntries(p));
+    return '<tr'+(p.length===7?' class="in"':'')+' onclick="zbSetPeriod(\''+p+'\')"><td class="ct-name">'+zbName(p)+'<span class="ct-n">'+s.n+' '+itemsWord(s.n)+'</span></td><td class="ct-amt num">'+zbAmt(s.sum)+'</td><td class="np-go">'+(p===zbPeriod?'✓':'')+'</td></tr>'; }).join('')+'</table></div>';
+}
+function zbItemsHtml(id){
+  const known = payAll(), list = zbEntries(zbPeriod).filter(e=>id ? e.placanje===id : !known.some(m=>m.id===e.placanje));
+  list.sort((a,b)=>b.datum.localeCompare(a.datum));
+  const cur = displayCurrency();
+  return '<div class="ct-sub">'+zbName(zbPeriod)+' · '+list.length+' '+itemsWord(list.length)+' · '+zbAmt(zbSum(list).sum)+'</div><div class="ct-wrap"><table class="cat-table np-t">'+list.map(e=>{
+    const c = convert(e.iznos, e.valuta, cur), org = fmtAmt(e.iznos)+' <span class="ct-cur">'+escapeHtml(e.valuta.toLowerCase())+'</span>';
+    return '<tr onclick="openEditEntry(\''+e.id+'\')"><td class="ct-name">'+escapeHtml(e.opis)+'<span class="ct-n">'+dmFromISO(e.datum)+'. · '+escapeHtml(e.kategorija||'')+'</span></td><td class="ct-amt num">'+(c===null ? org : zbAmt(c)+(e.valuta!==cur?'<span class="ct-eur">= '+org+'</span>':''))+'</td><td class="np-go">›</td></tr>'; }).join('')+'</table></div>';
+}
+function zbDraw(){
+  const m = document.querySelector('#modalBackdrop .zb-modal'); if(!m) return;
+  const x = '<button class="modal-close-x" onclick="closeModal()">✕</button>';
+  if(zbSub){
+    const p = payById(zbSub.id);
+    m.innerHTML = x+'<h2><button type="button" class="np-back" onclick="zbBack()">‹ '+(zbSub.k==='per' ? t('zb_period') : escapeHtml(p ? p.name : t('np_none')))+'</button></h2>'+(zbSub.k==='per' ? zbPeriodsHtml() : zbItemsHtml(zbSub.id));
+    return;
+  }
+  const list = zbEntries(zbPeriod), s = zbSum(list);
+  m.innerHTML = x+'<h2>'+t('zb_title')+'</h2>'+
+    (searchOpen && searchQuery.trim() ? '<div class="ct-sub">'+escapeHtml(t('found_label')+': '+searchQuery.trim())+'</div>' : '')+
+    '<div class="np-tabs"><button type="button" class="'+(zbTab==='kat'?'on':'')+'" onclick="zbSetTab(\'kat\')">'+t('zb_cat')+'</button><button type="button" class="'+(zbTab==='pay'?'on':'')+'" onclick="zbSetTab(\'pay\')">'+t('zb_pay')+'</button></div>'+
+    '<button type="button" class="np-per" onclick="zbOpenSub(\'per\')"><span>'+zbName(zbPeriod)+' ▾<small>'+s.n+' '+itemsWord(s.n)+'</small></span><b class="num">'+zbAmt(s.sum)+'</b></button>'+
+    (zbTab==='kat' ? zbCatHtml() : zbPayHtml(list));
+}
+function zbSetTab(k){ zbTab = k; zbDraw(); }
+function zbOpenSub(k, id){ zbSub = {k, id:id||''}; zbDraw(); pushOverlayEntry(zbBackDom); }
+function zbBackDom(){ zbSub = null; zbDraw(); }
+function zbBack(){ zbBackDom(); popOverlayEntry(zbBackDom); }
+function zbSetPeriod(p){ zbPeriod = p; zbBack(); }
+function openCategoryTotals(){
+  zbPeriod = ''; zbSub = null;   /* otvara se na „Sve“ (isti zbir kao kartica); kartica Kategorije/Plaćanje ostaje kao poslednji put */
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('cat_title')+'</h2>'+
-    (d.searchActive ? '<div class="ct-sub">'+escapeHtml(t('found_label')+': '+searchQuery.trim())+'</div>' : '')+
-    '<div class="ct-wrap">'+body+'</div>'+miss+'</div>';
+  backdrop.innerHTML = '<div class="modal zb-modal"></div>';
   appendModalBackdrop(backdrop, closeModal);
+  zbDraw();
   backdrop.addEventListener('click',(e)=>{ if(e.target===backdrop) closeModal(); });
 }
 function openCurrencyWindow(){
@@ -4021,6 +4256,7 @@ function openEditEntry(id){
     '<input class="yy" type="text" inputmode="numeric" id="eY" value="'+y+'" min="2000" max="2100"></div></div>'+
     '<div class="field"><label>'+t('label_description')+'</label><input type="text" id="editOpis" value="'+escapeHtml(e.opis)+'"></div>'+
     '<div class="field"><label>'+t('label_amount')+'</label><input type="text" inputmode="decimal" id="editIznos" value="'+numToField(e.iznos)+'"></div>'+
+    payFieldHtml(e.placanje)+
     '<div class="field"><label>'+t('label_currency')+'</label><input type="text" id="editValuta" value="'+e.valuta+'" style="text-transform:uppercase;"></div>'+
     '<div class="field"><label>'+t('category')+'</label><input type="text" id="editKategorija" value="'+escapeHtml(e.kategorija||'')+'">'+catChipsHtml(e.kategorija||'')+'</div>'+
     '<div class="field"><label>'+t('label_note')+'</label><input type="text" id="editNapomena" value="'+escapeHtml(e.napomena||'')+'"></div>'+
@@ -4042,8 +4278,9 @@ function saveEntryFromModal(id){
   const valuta=document.getElementById('editValuta').value.trim().toUpperCase();
   const kategorija=document.getElementById('editKategorija').value.trim()||'ostalo';
   const napomena=document.getElementById('editNapomena').value.trim();
+  const placanje=document.getElementById('editPlacanje').value;
   closeModal();
-  updateEntry(id, {datum: iso, opis, iznos, valuta, kategorija, napomena});
+  updateEntry(id, {datum: iso, opis, iznos, valuta, kategorija, napomena, placanje});
   showNote(t('note_edited')+' '+opis, { ms:5000 });
 }
 /* v31 (Zoran 15.10.): brisanje stavke prevlačenjem ulevo, po uzoru na Apoteku v52 (swipeToDelete; Arhiva v122).
@@ -4180,7 +4417,8 @@ function handleExcelImportFile(inputEl){
         kategorija: headerRow.indexOf('kategorija'),
         iznos: headerRow.indexOf('iznos'),
         valuta: headerRow.indexOf('valuta'),
-        napomena: headerRow.indexOf('napomena')
+        napomena: headerRow.indexOf('napomena'),
+        placanje: headerRow.indexOf('plaćanje')
       };
       if(idx.opis<0 || idx.iznos<0){
         showBanner(t('excel_import_bad_columns'), 'error'); inputEl.value=''; return;
@@ -4199,7 +4437,9 @@ function handleExcelImportFile(inputEl){
         const valuta = idx.valuta>=0 ? normCur(r[idx.valuta]) : (displayCurrency()||'RSD');
         const kategorija = idx.kategorija>=0 ? String(r[idx.kategorija]||'').trim() : '';
         const napomena = idx.napomena>=0 ? String(r[idx.napomena]||'').trim() : '';
-        items.push({ datum, opis, iznos, valuta, kategorija, napomena });
+        const payNm = idx.placanje>=0 ? foldDiacritics(String(r[idx.placanje]||'').trim()) : '';
+        const payM = payNm ? payAll().find(m=>foldDiacritics(m.name)===payNm) : null;
+        items.push({ datum, opis, iznos, valuta, kategorija, napomena, placanje: payM ? payM.id : '' });
       }
     } catch(err){
       showBanner(t('excel_import_generic_error'), 'error');
@@ -4383,8 +4623,8 @@ function exportXlsxSad(){
 
   // Drugi list: ravna tabela sa Excel filterima na zaglavlju (slobodno sortiranje/filtriranje)
   const sortedEntries = [...entries].sort((a,b)=>a.datum.localeCompare(b.datum));
-  const flatAoa = [];
-  flatAoa.push(fullRow(['datum','opis','kategorija','iznos','valuta','iznos u '+dispCur.toLowerCase(),'napomena'], headerStyle));
+  const flatAoa = [], imaPay = sortedEntries.some(e=>payById(e.placanje));   /* v60: kolona „plaćanje“ na listu filter */
+  flatAoa.push(fullRow(['datum','opis','kategorija','iznos','valuta','iznos u '+dispCur.toLowerCase(),'napomena'].concat(imaPay?['plaćanje']:[]), headerStyle));
   sortedEntries.forEach((e,i)=>{
     const conv = convert(e.iznos, e.valuta, dispCur);
     const alt = i%2===1;
@@ -4393,10 +4633,10 @@ function exportXlsxSad(){
       xc(e.iznos, rowStyle(alt, true, "#,##0.00")), xc((e.valuta||'').toLowerCase(), rowStyle(alt)),
       xc(conv!==null?Math.round(conv*100)/100:'', rowStyle(alt, true, "#,##0.00")),
       xc(e.napomena||'', rowStyle(alt))
-    ]);
+    ].concat(imaPay?[xc((payById(e.placanje)||{}).name||'', rowStyle(alt))]:[]));
   });
   const ws2 = XLSX.utils.aoa_to_sheet(flatAoa);
-  const colMaxLen2 = [0,0,0,0,0,0,0];
+  const colMaxLen2 = imaPay?[0,0,0,0,0,0,0,0]:[0,0,0,0,0,0,0];
   flatAoa.forEach(row=>{
     row.forEach((cell,cidx)=>{
       if(!cell || cell.v===undefined || cell.v===null || cell.v==='') return;
@@ -4404,8 +4644,8 @@ function exportXlsxSad(){
       if(s.length > colMaxLen2[cidx]) colMaxLen2[cidx] = s.length;
     });
   });
-  ws2['!cols'] = colMaxLen2.map((len,i)=> ({ wch: Math.min(maxW[i], Math.max(minW[i], len+2)) }));
-  ws2['!autofilter'] = { ref: XLSX.utils.encode_range({ s:{r:0,c:0}, e:{r:flatAoa.length-1, c:6} }) };
+  ws2['!cols'] = colMaxLen2.map((len,i)=> ({ wch: Math.min(maxW[i]||18, Math.max(minW[i]||10, len+2)) }));
+  ws2['!autofilter'] = { ref: XLSX.utils.encode_range({ s:{r:0,c:0}, e:{r:flatAoa.length-1, c:imaPay?7:6} }) };
   XLSX.utils.book_append_sheet(wb, ws2, 'filter');
 
   const safeName = (proj.name||'troskovi').trim().replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,'_');
