@@ -746,13 +746,22 @@ html td.col-opis .meta.has-cat, html[data-theme] td.col-opis .meta.has-cat{ marg
 .kt-ed{ flex:none; width:48px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:12px; background:none; color:var(--hd-acc, var(--blue-deep)); font-family:inherit; font-size:calc(18px * var(--fs,1)); padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .field textarea.one-line{ display:block; width:100%; box-sizing:border-box; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:calc(15px * var(--fs,1)); line-height:1.3; white-space:nowrap; overflow:hidden; resize:none; }
 /* v65 (Zoran 24.12.): prozor sa nazivom (kategorija, kartica) — otvara se sa tastaturom, uvek na vrhu; obriši · otkaži · sačuvaj u istom redu */
-.modal-backdrop.small-modal .modal.name-win, .modal-backdrop.anch.small-modal .modal.name-win{ top:8px; transform:translateX(-50%); max-height:calc(100% - 16px); }
+.modal-backdrop.small-modal .modal.name-win, .modal-backdrop.anch.small-modal .modal.name-win{ top:8px; transform:translateX(-50%); width:calc(100% - 16px); max-height:calc(100% - 16px); }
+body.kb-on .name-win{ display:flex; flex-direction:column; justify-content:space-between; min-height:calc(100% - 16px); }   /* tačno do tastature: 8 px sa svih strana */
+body.kb-on .name-win > *{ flex:none; }
 .modal-backdrop.small-modal:has(.name-win){ background:rgba(20,20,20,.5); }
-.name-win .modal-actions{ position:sticky; bottom:calc(-20px - env(safe-area-inset-bottom)); z-index:2; gap:8px; margin:0 -18px calc(-20px - env(safe-area-inset-bottom)); padding:8px 18px calc(16px + env(safe-area-inset-bottom)); background:var(--surface); }
+/* ostali prozori sa poljem (nov projekat, izmeni projekat, kurs): ivica tik iznad tastature; ispod zaglavlja se dopune, preko celog ekrana stoje dole */
+.modal-backdrop.small-modal .modal.kb-win{ width:calc(100% - 16px); }
+body.kb-on .modal-backdrop.small-modal.anch .modal.kb-win{ display:flex; flex-direction:column; justify-content:space-between; min-height:calc(100% - var(--hd-bottom,0px) - 16px); }
+body.kb-on .modal-backdrop.small-modal.anch .modal.kb-win > *{ flex:none; }
+body.kb-on .modal-backdrop.small-modal:not(.anch) .modal.kb-win{ top:auto; bottom:8px; transform:translateX(-50%); max-height:calc(100% - 16px); }
+/* uska traka između prozora i tastature je jednobojna: iz nje ne viri isečen tekst */
+body.kb-on .modal-backdrop.small-modal:has(.name-win, .kb-win)::before{ content:""; position:fixed; left:0; right:0; bottom:0; height:28px; background:color-mix(in srgb, rgb(20,20,20), var(--bg)); }
+.name-win .modal-actions, .kb-win .modal-actions{ position:sticky; bottom:calc(-20px - env(safe-area-inset-bottom)); z-index:2; gap:8px; margin:0 -18px calc(-20px - env(safe-area-inset-bottom)); padding:8px 18px calc(16px + env(safe-area-inset-bottom)); background:var(--surface); }
 .name-win .modal-actions button{ min-width:0; padding:11px 4px; font-size:calc(14px * var(--fs,1)); }
 /* tastatura smanjuje stranicu (interactive-widget=resizes-content): ekran ispod prozora zadržava punu visinu, pa se donji red ne penje */
 body.name-open .bottom-bar{ transform:translateY(var(--kb,0px)); }
-body.name-open .modal-backdrop.ed-backdrop .modal.ed-modal{ bottom:auto; height:calc(100% + var(--kb,0px)); }
+body.name-open .modal-backdrop.ed-backdrop .modal.ed-modal, body.name-open .modal-backdrop.proj-screen .modal{ bottom:auto; height:calc(100% + var(--kb,0px)); }
 body.name-open #catBackdrop, body.name-open .to-top{ visibility:hidden; }
 .kt-list{ max-height:55vh; overflow-y:auto; overscroll-behavior:contain; }
 .kt-info{ color:var(--text-dim); font-size:calc(13px * var(--fs,1)); line-height:1.4; margin:0 0 14px; }
@@ -1676,11 +1685,12 @@ let _fullW = 0, _fullH = 0, _kbTm = 0;
 function nameSync(){
   if(innerWidth!==_fullW){ _fullW = innerWidth; _fullH = 0; }
   _fullH = Math.max(_fullH, innerHeight);
-  const kb = _fullH - innerHeight, open = !!document.querySelector('.name-win'), c = document.body.classList;
+  const kb = _fullH - innerHeight, open = !!document.querySelector('.name-win, .kb-win'), c = document.body.classList;
   document.documentElement.style.setProperty('--kb', kb+'px');
+  c.toggle('kb-on', kb>120);
   clearTimeout(_kbTm);
   if(open) c.add('name-open');
-  else if(c.contains('name-open')){ if(kb<1) c.remove('name-open'); else _kbTm = setTimeout(()=>{ if(!document.querySelector('.name-win')) c.remove('name-open'); }, 700); }
+  else if(c.contains('name-open')){ if(kb<1) c.remove('name-open'); else _kbTm = setTimeout(()=>{ if(!document.querySelector('.name-win, .kb-win')) c.remove('name-open'); }, 700); }
 }
 window.addEventListener('resize', nameSync);
 nameSync();
@@ -3602,7 +3612,7 @@ function openRenameSelectedProject(){
   const pid = Array.from(selectedProjectIds)[0];
   const proj = projects.find(p=>p.id===pid); if(!proj) return;
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='confirmBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeConfirmModal()">✕</button><h2>'+t('rename_title')+'</h2>'+
+  backdrop.innerHTML = '<div class="modal kb-win"><button class="modal-close-x" onclick="closeConfirmModal()">✕</button><h2>'+t('rename_title')+'</h2>'+
     '<div data-chain><div class="field"><label>'+t('project_name')+'</label><input type="text" id="renameProjInput" value="'+escapeHtml(proj.name)+'" maxlength="40"></div>'+
     '<div class="field"><label>'+t('proj_date')+'</label>'+dateTrioHtml('rp', projDateISO(proj))+'</div></div>'+
     '<div class="modal-actions"><button class="cancel-btn" onclick="closeConfirmModal()">'+t('cancel')+'</button>'+
@@ -3646,7 +3656,7 @@ function openProjectSwitcher(){
 }
 function openNewProjectForm(){
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('new_project')+'</h2>'+
+  backdrop.innerHTML = '<div class="modal kb-win"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('new_project')+'</h2>'+
     '<div class="field"><label>'+t('project_name')+'</label><input type="text" id="quickNewName" maxlength="40" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitQuickNew(); }"></div>'+
     '<div class="modal-actions"><button class="cancel-btn" onclick="closeModal()">'+t('cancel')+'</button><button class="create-btn" onclick="submitQuickNew()">'+t('create')+'</button></div></div>';
   appendModalBackdrop(backdrop, closeModal);
@@ -4416,7 +4426,7 @@ function openRateModal(foreign){
   const lastPill = lastInfo ? '<button type="button" class="rate-last" onpointerdown="event.preventDefault()" onclick="useLastRate('+cleanRate(lastInfo.rate)+')">'+t('rate_last')+' '+fmtRate(lastInfo.rate)+(lastInfo.d?' · '+dmFromISO(lastInfo.d)+'.':'')+' ›</button>' : '';
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
   const save = "setRate('"+from+"','"+to+"', document.getElementById('rateInput').value)";
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('rate_title')+' '+foreign.toLowerCase()+'</h2>'+
+  backdrop.innerHTML = '<div class="modal kb-win"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('rate_title')+' '+foreign.toLowerCase()+'</h2>'+
     '<div class="field"><label>1 '+from+' = '+t('rate_how_much')+' '+to+'?</label><input type="text" inputmode="decimal" id="rateInput" value="'+(existing!==''?numToField(existing):'')+'" autofocus onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); '+save.replace(/"/g,'&quot;')+'; }"></div>'+lastPill+
     '<div class="modal-actions"><button class="cancel-btn" onclick="closeModal()">'+t('cancel')+'</button><button class="create-btn" onclick="'+save.replace(/"/g,'&quot;')+'">'+t('save')+'</button></div></div>';
   appendModalBackdrop(backdrop, closeModal);
