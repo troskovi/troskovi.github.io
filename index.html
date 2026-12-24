@@ -660,6 +660,19 @@ input.pre-sel::placeholder, textarea.pre-sel::placeholder{ color:var(--text); op
 [data-theme="klasicna"] .tr2-total .tr2-label{ font-size:calc(9.5px * var(--fs,1)); margin-top:1px; }
 [data-theme="klasicna"] .tr2-total .tr2-val{ margin-left:auto; text-align:right; font-size:calc(18px * var(--fs,1)); }
 
+/* v64 (Zoran 24.12.): svaki red ima svoju širinu iznosa. Ranije je kao kolona tabele najširi iznos (npr. „Raiffeisen din 1.143,80“)
+   skraćivao tekst u SVIM redovima, pa se napomena prelamala iako do iznosa ima mesta. */
+table.entries-table{ display:block; box-sizing:border-box; }
+.entries-table > tbody{ display:block; }
+.entries-table tr{ display:flex; align-items:stretch; }
+.entries-table tr > td{ box-sizing:border-box; }
+.entries-table tr > td:first-child{ flex:1 1 0; min-width:30%; overflow-wrap:break-word; }
+.entries-table tr > td:last-child{ flex:none; }
+html .entries-table.entries-table tr > td:first-child{ padding-right:6px; }
+html .entries-table.entries-table tr > td:last-child{ padding-left:4px; }
+html[data-theme="ponoc"] table.entries-table{ margin-top:0; }
+html[data-theme="ponoc"] .entries-table tr + tr{ margin-top:2px; }
+
 /* v31: brisanje prevlačenjem (kao Apoteka v52) */
 .group-block{ position:relative; }
 .entries-table tr[id^="entry-"] > td{ touch-action:pan-y; }
@@ -731,6 +744,9 @@ html td.col-opis .meta.has-cat, html[data-theme] td.col-opis .meta.has-cat{ marg
 .np-row.kt-on > span:nth-child(2){ font-weight:700; } .np-row.kt-on small{ font-weight:400; }
 .np-row.kt-new{ color:var(--hd-acc, var(--blue-deep)); font-weight:600; }
 .kt-ed{ flex:none; width:48px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:12px; background:none; color:var(--hd-acc, var(--blue-deep)); font-family:inherit; font-size:calc(18px * var(--fs,1)); padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.field textarea.one-line{ display:block; width:100%; box-sizing:border-box; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:calc(15px * var(--fs,1)); line-height:1.3; white-space:nowrap; overflow:hidden; resize:none; }
+/* „obriši / sačuvaj“ se vide i dok je tastatura otvorena */
+#catEdBackdrop .modal-actions{ position:sticky; bottom:0; z-index:2; margin:0 -18px calc(-20px - env(safe-area-inset-bottom)); padding:10px 18px calc(20px + env(safe-area-inset-bottom)); background:var(--surface); }
 .kt-list{ max-height:55vh; overflow-y:auto; overscroll-behavior:contain; }
 .kt-info{ color:var(--text-dim); font-size:calc(13px * var(--fs,1)); line-height:1.4; margin:0 0 14px; }
 #editCat .kt-all{ color:var(--hd-acc, var(--blue-deep)); font-weight:600; }
@@ -1425,7 +1441,7 @@ new MutationObserver(muts=>{
   }));
 }).observe(document.documentElement, { childList:true, subtree:true });
 /* polja u kojima se tek piše (unos, čet, pretrage) se ne označavaju na dodir */
-const NO_SELECT_IDS = ['manualInput','chatInput','searchInput','projSearchInput'];
+const NO_SELECT_IDS = ['manualInput','chatInput','searchInput','projSearchInput','catName'];
 /* MODUL gboard-backspace v3 (prilagođeno: povezivanje preko document-a za sva polja selectableField, prethodno polje iz
    niza [data-chain] (prevField), ↶ ↷ fokus bez senke (_focusNoSelect), vrednost osenčenog polja kroz fieldVal()).
    v47 (Zoran 1.12. potvrdio grešku): ZAMENJUJE logiku iz Apoteke v47 (v1) — na označenom tekstu Gboard za mikrofon šalje
@@ -1635,7 +1651,7 @@ function openCatEdit(name){
   const c = name===null ? null : catFind(name); _catEd = c ? c.name : null; _catColor = c ? c.color : '';
   const del = c && foldDiacritics(c.name)!=='ostalo';   /* „ostalo“ prima stavke obrisanih kategorija */
   catWindow('catEdBackdrop', catEdDom, '<h2>'+t(c?'kt_edit':'kt_new_t')+'</h2>'+
-    '<div class="field"><label>'+t('kt_name')+'</label><input type="text" id="catName" maxlength="24" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="'+(c?escapeHtml(c.name):'')+'" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); saveCat(); }"></div>'+
+    '<div class="field"><label>'+t('kt_name')+'</label><textarea id="catName" class="one-line" rows="1" maxlength="24" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onpointerdown="this._in=document.activeElement===this" onclick="if(!this._in) this.setSelectionRange(this.value.length,this.value.length)" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); saveCat(); }">'+(c?escapeHtml(c.name):'')+'</textarea></div>'+
     '<div class="field"><label>'+t('np_color')+'</label><div class="np-cols">'+PAY_COLORS.map(x=>'<button type="button" class="np-col'+(x===_catColor?' on':'')+(x?'':' none')+'" style="--c:'+x+'" data-c="'+x+'" onmousedown="event.preventDefault()" onclick="pickCatColor(this)" aria-label="'+t(x?'np_color':'np_none_c')+'"></button>').join('')+'</div></div>'+
     (c ? '<div class="kt-info">'+t('kt_scope').replace('{n}', c.n+' '+itemsWord(c.n))+'</div>' : '')+
     '<div class="modal-actions">'+(del ? '<button class="delete-btn" onclick="deleteCat()">'+t('delete')+'</button>' : '<button class="cancel-btn" onclick="catClose()">'+t('cancel')+'</button>')+
@@ -1778,7 +1794,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 63; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 64; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
