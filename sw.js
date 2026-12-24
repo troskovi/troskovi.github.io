@@ -5,7 +5,7 @@
    - Nema sačuvane kopije → mreža; nema mreže → sačuvana kopija.
    Nova verzija sw.js (novi CACHE_NAME) pri instalaciji uzima sveže fajlove mimo HTTP keša (cache:'reload'). */
 const PREFIKS = 'troskovi-cache-';
-const CACHE_NAME = PREFIKS + 'v65';
+const CACHE_NAME = PREFIKS + 'v66';
 const FILES_TO_CACHE = [
   './',
   './index.html',
