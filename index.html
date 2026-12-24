@@ -746,7 +746,11 @@ html td.col-opis .meta.has-cat, html[data-theme] td.col-opis .meta.has-cat{ marg
 .kt-ed{ flex:none; width:48px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:12px; background:none; color:var(--hd-acc, var(--blue-deep)); font-family:inherit; font-size:calc(18px * var(--fs,1)); padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .field textarea.one-line{ display:block; width:100%; box-sizing:border-box; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); font-size:calc(15px * var(--fs,1)); line-height:1.3; white-space:nowrap; overflow:hidden; resize:none; }
 /* „obriši / sačuvaj“ se vide i dok je tastatura otvorena */
-#catEdBackdrop .modal-actions{ position:sticky; bottom:0; z-index:2; margin:0 -18px calc(-20px - env(safe-area-inset-bottom)); padding:10px 18px calc(20px + env(safe-area-inset-bottom)); background:var(--surface); }
+#catEdBackdrop .modal-actions, .pay-win .modal-actions{ position:sticky; bottom:calc(-20px - env(safe-area-inset-bottom)); z-index:2; margin:0 -18px calc(-20px - env(safe-area-inset-bottom)); padding:10px 18px calc(20px + env(safe-area-inset-bottom)); background:var(--surface); }
+@media (max-height:560px){   /* tastatura otvorena: prozor sa nazivom ide do vrha ekrana, preko zaglavlja */
+  .modal-backdrop.anch.small-modal .modal.pay-win, #catEdBackdrop.anch.small-modal .modal{ top:8px; max-height:calc(100% - 16px); }
+  .modal-backdrop.anch:has(.pay-win), #catEdBackdrop.anch{ background:rgba(20,20,20,.5); }
+}
 .kt-list{ max-height:55vh; overflow-y:auto; overscroll-behavior:contain; }
 .kt-info{ color:var(--text-dim); font-size:calc(13px * var(--fs,1)); line-height:1.4; margin:0 0 14px; }
 #editCat .kt-all{ color:var(--hd-acc, var(--blue-deep)); font-weight:600; }
@@ -1441,7 +1445,7 @@ new MutationObserver(muts=>{
   }));
 }).observe(document.documentElement, { childList:true, subtree:true });
 /* polja u kojima se tek piše (unos, čet, pretrage) se ne označavaju na dodir */
-const NO_SELECT_IDS = ['manualInput','chatInput','searchInput','projSearchInput','catName'];
+const NO_SELECT_IDS = ['manualInput','chatInput','searchInput','projSearchInput','catName','payName'];
 /* MODUL gboard-backspace v3 (prilagođeno: povezivanje preko document-a za sva polja selectableField, prethodno polje iz
    niza [data-chain] (prevField), ↶ ↷ fokus bez senke (_focusNoSelect), vrednost osenčenog polja kroz fieldVal()).
    v47 (Zoran 1.12. potvrdio grešku): ZAMENJUJE logiku iz Apoteke v47 (v1) — na označenom tekstu Gboard za mikrofon šalje
@@ -1651,12 +1655,15 @@ function openCatEdit(name){
   const c = name===null ? null : catFind(name); _catEd = c ? c.name : null; _catColor = c ? c.color : '';
   const del = c && foldDiacritics(c.name)!=='ostalo';   /* „ostalo“ prima stavke obrisanih kategorija */
   catWindow('catEdBackdrop', catEdDom, '<h2>'+t(c?'kt_edit':'kt_new_t')+'</h2>'+
-    '<div class="field"><label>'+t('kt_name')+'</label><textarea id="catName" class="one-line" rows="1" maxlength="24" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onpointerdown="this._in=document.activeElement===this" onclick="if(!this._in) this.setSelectionRange(this.value.length,this.value.length)" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); saveCat(); }">'+(c?escapeHtml(c.name):'')+'</textarea></div>'+
+    '<div class="field"><label>'+t('kt_name')+'</label><textarea id="catName" class="one-line" rows="1" maxlength="24" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onpointerdown="nameDown(this)" onclick="nameClick(this)" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); saveCat(); }">'+(c?escapeHtml(c.name):'')+'</textarea></div>'+
     '<div class="field"><label>'+t('np_color')+'</label><div class="np-cols">'+PAY_COLORS.map(x=>'<button type="button" class="np-col'+(x===_catColor?' on':'')+(x?'':' none')+'" style="--c:'+x+'" data-c="'+x+'" onmousedown="event.preventDefault()" onclick="pickCatColor(this)" aria-label="'+t(x?'np_color':'np_none_c')+'"></button>').join('')+'</div></div>'+
     (c ? '<div class="kt-info">'+t('kt_scope').replace('{n}', c.n+' '+itemsWord(c.n))+'</div>' : '')+
     '<div class="modal-actions">'+(del ? '<button class="delete-btn" onclick="deleteCat()">'+t('delete')+'</button>' : '<button class="cancel-btn" onclick="catClose()">'+t('cancel')+'</button>')+
     '<button class="create-btn" onclick="saveCat()">'+t('save')+'</button></div>');
 }
+/* v64: polje sa nazivom (kategorija, kartica) — prvi dodir stavlja kursor na kraj, sledeći tamo gde se dodirne */
+function nameDown(el){ el._in = document.activeElement===el; }
+function nameClick(el){ if(!el._in) el.setSelectionRange(el.value.length, el.value.length); }
 function pickCatColor(b){ _catColor = b.dataset.c; document.querySelectorAll('#catEdBackdrop .np-col').forEach(x=>x.classList.toggle('on', x===b)); }
 function saveCat(){
   const name = fieldVal(document.getElementById('catName')).trim().replace(/\s+/g,' ').slice(0,24);
@@ -3028,8 +3035,8 @@ function openPayWindow(id){
   const all = payList(), m = id ? all.find(x=>x.id===id) : null;
   _payColor = m ? m.color : (PAY_COLORS.find(c=>c && !all.some(x=>x.color===c)) || PAY_COLORS[1]);
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t(m?'np_edit':'np_new')+'</h2>'+
-    '<div class="field"><label>'+t('np_name')+'</label><input type="text" id="payName" maxlength="14" enterkeyhint="done" value="'+(m?escapeHtml(m.name):'')+'" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); savePay(\''+(m?m.id:'')+'\'); }"></div>'+
+  backdrop.innerHTML = '<div class="modal pay-win"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t(m?'np_edit':'np_new')+'</h2>'+
+    '<div class="field"><label>'+t('np_name')+'</label><textarea id="payName" class="one-line" rows="1" maxlength="14" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onpointerdown="nameDown(this)" onclick="nameClick(this)" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); savePay(\''+(m?m.id:'')+'\'); }">'+(m?escapeHtml(m.name):'')+'</textarea></div>'+
     '<div class="field"><label>'+t('np_color')+'</label><div class="np-cols">'+PAY_COLORS.map(c=>'<button type="button" class="np-col'+(c===_payColor?' on':'')+(c?'':' none')+'" style="--c:'+c+'" data-c="'+c+'" onmousedown="event.preventDefault()" onclick="pickPayColor(this)" aria-label="'+t(c?'np_color':'np_none_c')+'"></button>').join('')+'</div></div>'+
     '<div class="modal-actions">'+(m?'<button class="delete-btn" onclick="deletePay(\''+m.id+'\')">'+t('delete')+'</button>':'<button class="cancel-btn" onclick="closeModal()">'+t('cancel')+'</button>')+
     '<button class="create-btn" onclick="savePay(\''+(m?m.id:'')+'\')">'+t('save')+'</button></div>'+
@@ -3040,7 +3047,7 @@ function openPayWindow(id){
 }
 function pickPayColor(b){ _payColor = b.dataset.c; document.querySelectorAll('.np-col').forEach(x=>x.classList.toggle('on', x===b)); }
 function savePay(id){
-  const name = fieldVal(document.getElementById('payName')).trim().slice(0,14);
+  const name = fieldVal(document.getElementById('payName')).trim().replace(/\s+/g,' ').slice(0,14);
   if(!name){ showNote(t('np_noname'), {warn:true}); return; }
   const all = payAll(), f = foldDiacritics(name);
   const same = all.find(m=>m.id!==id && foldDiacritics(m.name)===f);
