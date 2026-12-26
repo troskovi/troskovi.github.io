@@ -5,7 +5,7 @@
    - Nema sačuvane kopije → mreža; nema mreže → sačuvana kopija.
    Nova verzija sw.js (novi CACHE_NAME) pri instalaciji uzima sveže fajlove mimo HTTP keša (cache:'reload'). */
 const PREFIKS = 'troskovi-cache-';
-const CACHE_NAME = PREFIKS + 'v73';
+const CACHE_NAME = PREFIKS + 'v74';
 const FILES_TO_CACHE = [
   './',
   './index.html',
@@ -54,8 +54,26 @@ function saMreze(req, kljuc) {
   });
 }
 
+/* ista baza kao devDb() u index.html */
+async function primiDeljeno(req) {
+  let ok = 0;
+  try {
+    const f = (await req.formData()).getAll('racun').filter((x) => x && x.size);
+    if (f.length) {
+      const db = await new Promise((res, rej) => { const r = indexedDB.open('troskovi-uredjaj', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      await new Promise((res, rej) => { const tx = db.transaction('kv', 'readwrite'), st = tx.objectStore('kv'), g = st.get('podeljeno'); g.onsuccess = () => st.put((g.result || []).concat(f), 'podeljeno'); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+      db.close(); ok = 1;
+    }
+  } catch (e) {}
+  return Response.redirect(new URL('./index.html?podeljeno=' + ok, self.location.href).href, 303);
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
+  // v74: „Podeli“ → Troškovi (manifest share_target): fajl u bazu, pa 303 na aplikaciju (MDN, share_target)
+  if (req.method === 'POST' && new URL(req.url).origin === self.location.origin && /\/podeli$/.test(new URL(req.url).pathname)) {
+    event.respondWith(primiDeljeno(req)); return;
+  }
   // samo GET zahtevi ka samoj aplikaciji; sve ostalo (npr. Gemini API) ide direktno, bez service workera
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
