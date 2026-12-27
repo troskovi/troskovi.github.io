@@ -713,15 +713,15 @@ html[data-theme] .entries-table tr.sw-dim > td:not(:first-child), html[data-them
 html[data-theme] .tb-row:has(.tr2-btn){ display:flex; align-items:stretch; gap:8px; }
 html[data-theme] .tr2-total.tr2-btn{ flex:none; width:auto; min-height:48px; box-sizing:border-box; display:flex; align-items:center; gap:10px; font-family:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 html[data-theme] .tr2-total.tr2-sum{ flex:1 1 0; min-width:0; width:auto; box-sizing:border-box; }
-html:not([data-theme="ponoc"]) .tr2-total.tr2-btn{ border:none; }
+html:not([data-theme="ponoc"]) .tr2-total:is(.tr2-btn, .pg-tot){ border:none; }
 html[data-theme] .tr2-btn .tr2-left{ display:flex; flex-direction:column; min-width:0; }
 .tr2-btn:active{ filter:brightness(1.25); }
 .tr2-chev{ position:relative; font-size:calc(20px * var(--fs,1)); font-weight:700; line-height:1; color:var(--total-val); }
 html[data-theme="klasicna"] .tr2-btn .tr2-proj{ font-size:calc(13px * var(--fs,1)); font-weight:700; text-transform:none; letter-spacing:0; }
 html[data-theme="klasicna"] .tr2-btn .tr2-label{ font-size:calc(11px * var(--fs,1)); text-transform:none; letter-spacing:0; }
-html[data-theme="banka"] .tr2-btn .tr2-proj, html[data-theme="banka"] .tr2-chev{ color:#D9B46A; }
-html[data-theme="crna"] .tr2-btn .tr2-proj, html[data-theme="crna"] .tr2-chev{ color:#CDB27A; }
-html[data-theme="koza"] .tr2-btn .tr2-proj, html[data-theme="koza"] .tr2-chev{ color:#EAD6A2; }
+html[data-theme="banka"] :is(.tr2-btn, .pg-tot) .tr2-proj, html[data-theme="banka"] .tr2-chev{ color:#D9B46A; }
+html[data-theme="crna"] :is(.tr2-btn, .pg-tot) .tr2-proj, html[data-theme="crna"] .tr2-chev{ color:#CDB27A; }
+html[data-theme="koza"] :is(.tr2-btn, .pg-tot) .tr2-proj, html[data-theme="koza"] .tr2-chev{ color:#EAD6A2; }
 html[data-theme="ponoc"] .tr2-chev{ color:var(--gold); }
 html[data-theme] .tr2-btn.is-search .tr2-proj{ max-width:none; text-align:left; }
 html[data-theme="klasicna"] .tr2-btn.is-search .tr2-proj{ color:var(--total-val); font-size:calc(13px * var(--fs,1)); font-weight:700; }
