@@ -3894,7 +3894,7 @@ function render(){
     '</div></div>';
   { const n = document.getElementById('manualInput'); if(n && _miText) n.value = _miText; }
   sumFit();
-  miSync(); miCheck();
+  miSync(); if(!_miKeep) miCheck();
   setHdBottom();
   wireSwipeRows();
   flashNewRows();
@@ -4803,7 +4803,7 @@ function sizeManualInput(){
 /* v91 (Zoran 28.12., uzor Spisak nabavke): na početnom ekranu dole je samo dugme „+ Ukucaj ili izgovori“ (i AI čet). Dodir otvara polje, traku
    plaćanja i tastaturu odjednom; posle slanja ostaje otvoreno; kad se tastatura spusti ili se dodirne van trake, vraća se dugme.
    Izabrana slika računa drži traku otvorenu (treba joj „Pošalji“). Započet tekst se vidi na dugmetu. body.mi-open = otvoreno. */
-let _miOpen = false, _miTm = 0;
+let _miOpen = false, _miTm = 0, _miBar = false, _miKeep = false;   /* _miBar = poslednji dodir je bio na traci; _miKeep = prozor otvoren sa trake */
 const MI_OVER = '.modal-backdrop:not(#exitBackdrop), #chatOverlayRoot, #pgScreen, #blScreen, .kp';
 function miOpen(){
   const inp = document.getElementById('manualInput'); if(!inp) return;
@@ -4823,10 +4823,14 @@ function miLabel(){
 /* zatvara tek kad fokus stvarno ode (render i prozori sa trake ga samo na tren uzmu) */
 function miCheck(){
   clearTimeout(_miTm); if(!_miOpen) return;
-  _miTm = setTimeout(()=>{ const a = document.activeElement; if(!_miOpen || (a && a.id==='manualInput')) return; if(_ptrDown){ miCheck(); return; } if(document.querySelector(MI_OVER)) return; _miOpen = false; miSync(); _ttY = window.scrollY; _ttUp = false; }, 200);   /* strana se skrati: to nije listanje naviše (strelica ↑) */
+  _miTm = setTimeout(()=>{ const a = document.activeElement; if(!_miOpen || (a && a.id==='manualInput')) return; if(_ptrDown){ miCheck(); return; } if(_miBar && document.querySelector(MI_OVER)){ _miKeep = true; return; } _miOpen = false; miSync(); _ttY = window.scrollY; _ttUp = false; }, 200);   /* strana se skrati: to nije listanje naviše (strelica ↑) */
 }
 document.addEventListener('focusout', e=>{ if(e.target && e.target.id==='manualInput') miCheck(); });
-document.addEventListener('pointerdown', e=>{ if(_miOpen && e.target.closest && !e.target.closest('.bottom-bar, #noteTop, '+MI_OVER)) miCheck(); }, true);
+document.addEventListener('pointerdown', e=>{
+  if(!e.target.closest || e.target.closest('#noteTop, '+MI_OVER)) return;
+  _miBar = !!e.target.closest('.bottom-bar') && !e.target.closest('.chat-sq'); if(!_miBar){ _miKeep = false; miCheck(); }
+}, true);
+document.addEventListener('focusin', e=>{ if(e.target && e.target.id==='manualInput') _miKeep = false; });
 let miBaseH = 0, miKbOpen = false;
 /* v30 (Zoran 15.10., po uzoru na prevodilac v96/v97): PRAZNO raširenо polje se skupi u jedan red (body.mi-rest, isto kao posle
    slanja), a tastatura OSTAJE: drugi dodir na otvoreno polje, Pošalji/Enter, ⌫. ⌫ se hvata kao u prevodiocu (keydown 'Backspace' ili
