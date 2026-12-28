@@ -6052,7 +6052,7 @@ function curDraw(all){
   k.dataset.all = all ? '1' : ''; k.scrollTop = 0;
   k.innerHTML = all ? '<div class="cu-n"><label for="curNew">'+t('cu_ph')+'</label><input type="text" id="curNew" maxlength="8" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" data-ok="1" aria-label="'+t('save')+'">✓</button></div>'+
       '<div class="np-wrap">'+CUR_COMMON.filter(c=>!l.includes(c)).map(c=>'<button type="button" class="np-chip" data-v="'+c+'">'+c+'</button>').join('')+'</div>'
-    : l.map(c=>'<button type="button" class="cu-r'+(c===now ? ' on' : '')+'" data-v="'+escapeHtml(c)+'">'+escapeHtml(c)+'</button>').join('')+'<button type="button" class="cu-r" data-n="1">+ '+t('cu_new')+'</button>';
+    : '<button type="button" class="cu-r" data-n="1">+ '+t('cu_new')+'</button>'+l.map(c=>'<button type="button" class="cu-r'+(c===now ? ' on' : '')+'" data-v="'+escapeHtml(c)+'">'+escapeHtml(c)+'</button>').join('');
   curPos();
 }
 /* uz desnu ivicu kockice, odmah ispod nje; kad se tastatura otvori, visina se prilagodi */
