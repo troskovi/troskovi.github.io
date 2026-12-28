@@ -86,7 +86,8 @@ button, input, select, textarea{ font-family:inherit; }
   .hd-title{ flex:1; min-width:0; display:flex; align-items:center; gap:8px; cursor:pointer; }
   .hd-name{ font-size:calc(18px * var(--fs,1)); font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
   .hd-chev{ font-size:calc(12px * var(--fs,1)); color:var(--text-dim); flex:none; }
-  .hd-date{ font-size:calc(13px * var(--fs,1)); font-weight:600; color:var(--text-dim); flex:none; border-left:1px solid var(--line); padding:4px 0 4px 8px; cursor:pointer; }
+  .hd-date{ position:relative; font-size:calc(9.1px * var(--fs,1)); font-weight:600; color:var(--text-dim); flex:none; border-left:1px solid var(--line); padding:4px 0 4px 6px; cursor:pointer; }   /* v94: 30 % manji, mesto ide nazivu; dodir ostaje velik */
+  .hd-date::after{ content:''; position:absolute; inset:-11px -4px -11px 0; }
   .hd-icons{ display:flex; align-items:flex-start; margin-top:11px; }
   .hd-ico{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; padding:0; border:none; background:none; cursor:pointer; font-family:inherit; }
   .topbar .icon-btn.hd-sq{ width:54px; height:54px; border-radius:16px; font-size:calc(21px * var(--fs,1)); }
@@ -2078,7 +2079,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 93; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 94; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -3929,7 +3930,7 @@ function render(){
   { const n = document.getElementById('manualInput'); if(n && _miText) n.value = _miText; }
   sumFit();
   miSync(); if(!_miKeep) miCheck();
-  setHdBottom();
+  hdFit(); setHdBottom();
   wireSwipeRows();
   flashNewRows();
   toTopSync();   /* v43 */
@@ -4929,6 +4930,17 @@ window.addEventListener('resize', ()=>{
 /* v8: na početnom ekranu prozor počinje tačno ispod zaglavlja (zaglavlje ostaje vidljivo, ne tamni).
    Prozori preko celog ekrana (podešavanja, projekti, izmeni stavku, čet) se ne sidre, a ni prozor otvoren preko njih. */
 const FULL_SCREENS = '.pg-screen, .settings-screen, .proj-screen, .ed-backdrop, .chat-overlay';
+/* v94 (Zoran 28.12.): naziv projekta koji ne staje prvo se smanji taman koliko treba (najviše na 78 %, oko 4 slova više), tek onda „…“.
+   Meri se stvarna širina teksta: scrollWidth je zaokružen na ceo piksel i promaši za delić. */
+const HD_MIN = .78;
+function hdFit(){
+  const e = document.querySelector('#app .hd-name'); if(!e || !e.firstChild) return;
+  e.style.fontSize = ''; const base = parseFloat(getComputedStyle(e).fontSize), r = document.createRange(); r.selectNodeContents(e);
+  const w = ()=>r.getBoundingClientRect().width, has = ()=>e.getBoundingClientRect().width;
+  for(let k = 1, i = 0; i<6 && w()>has()+.01 && k>HD_MIN; i++){ k = Math.max(HD_MIN, k*Math.min(.99, has()/w())); e.style.fontSize = (base*k).toFixed(2)+'px'; }
+}
+window.addEventListener('resize', hdFit);
+if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', hdFit);
 function setHdBottom(){
   const tb = document.querySelector('#app .topbar');
   if(tb) document.documentElement.style.setProperty('--hd-bottom', Math.round(tb.getBoundingClientRect().bottom)+'px');
