@@ -662,6 +662,20 @@ input.pre-sel::placeholder, textarea.pre-sel::placeholder{ color:var(--text); op
 .pick-row.rate-row{ border-bottom:0; }
 /* v97: naslov i ✕ stoje, pomera se samo spisak valuta */
 .modal-backdrop.small-modal .modal.cur-win{ display:flex; flex-direction:column; overflow:hidden; padding-bottom:0; } .cur-win > h2{ flex:none; } #curWinBody{ flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; margin:0 -18px; padding:0 18px calc(20px + env(safe-area-inset-bottom)); }
+/* v99: ⓘ kratko uputstvo */
+.ih-b{ position:absolute; top:16px; right:16px; width:30px; height:30px; box-sizing:border-box; border-radius:50%; border:1.5px solid var(--hd-acc, var(--blue-deep)); background:none; color:var(--hd-acc, var(--blue-deep)); display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; z-index:5; flex:none; }
+.ih-b svg{ width:20px; height:20px; } .ih-b.on{ background:var(--hd-acc, var(--blue-deep)); color:var(--bg); }
+.ih-b::after{ content:""; position:absolute; inset:-8px -5px; }   /* veće mesto za prst */
+.modal-close-x ~ .ih-b{ right:56px; } .modal:has(> .modal-close-x ~ .ih-b) > h2{ padding-right:78px; }
+:is(.set-header, .ed-head, .chat-header, .pg-tw) .ih-b{ position:relative; top:auto; right:auto; }
+.set-header .ih-b{ width:34px; height:34px; margin:0 6px 0 8px; }
+.pg-tw{ display:flex; align-items:center; gap:10px; margin:0 0 8px; } html[data-theme] .pg-tw .tr2-total.pg-tot{ margin:0; flex:1 1 0; min-width:0; width:auto; } .pg-tw .ih-b{ width:34px; height:34px; }
+.ih-x{ flex:none; box-sizing:border-box; border:1px solid var(--line); border-radius:14px; background:var(--bg-card); padding:12px 14px 8px; margin:0 0 10px; text-align:left; }
+.modal > h2[style] + .ih-x{ margin-top:12px; }
+.ih-x p{ margin:0 0 8px; font-size:calc(14px * var(--fs,1)); line-height:1.45; color:var(--text); } .ih-x p b{ font-weight:700; color:var(--hd-acc, var(--blue-deep)); }
+.ih-m{ display:block; border:none; background:none; padding:8px 0; color:var(--hd-acc, var(--blue-deep)); font-family:var(--font-ui); font-size:calc(14.5px * var(--fs,1)); font-weight:700; text-decoration:underline; text-underline-offset:3px; text-align:left; cursor:pointer; }
+:is(.set-header, .pj-top, .chat-header) + .ih-x{ margin:12px 14px 0; }
+#ihScreen{ z-index:80; } #ihScreen .set-body{ padding:16px 16px calc(40px + env(safe-area-inset-bottom)); }
 /* v75: srednji kurs NBS u prozoru Valuta */
 .nbs-r{ display:flex; align-items:center; width:100%; box-sizing:border-box; min-height:44px; margin:8px 0 12px; padding:0 14px; border-radius:20px; border:1.5px dashed var(--nr-b); background:var(--nr-bg); color:var(--nr-c); font-family:var(--font-ui); font-size:calc(14px * var(--fs,1)); font-weight:600; text-align:left; cursor:pointer; }
 .modal .rate-flip[hidden]{ display:none; }
@@ -834,6 +848,9 @@ html .entries-table tr.sw-dim > .col-k.p .kf{ opacity:0; }
    .name-win (kategorija, kartica, od v70 kurs) = od vrha; .kb-win (nov/izmeni projekat) = ispod zaglavlja, a preko celog ekrana dole. */
 .modal-backdrop.small-modal .modal.name-win, .modal-backdrop.small-modal .modal.kb-win{ width:calc(100% - 16px); display:flex; flex-direction:column; justify-content:space-between; transform:translateX(-50%); transition:height .18s ease, bottom .18s ease; }
 .name-win > *, .kb-win > *{ flex:none; }
+/* v99: otvoren ⓘ = tastatura je sklonjena, pa prozor sme preko njenog mesta (dodir na polje skloni ⓘ, v. ihTap) */
+.modal-backdrop.small-modal .modal:is(.name-win, .kb-win):has(> .ih-x){ height:auto !important; bottom:auto !important; top:8px !important; max-height:calc(100% - 16px) !important; }
+.modal-backdrop.anch.small-modal .modal.kb-win:has(> .ih-x){ top:calc(var(--hd-bottom,0px) + 8px) !important; max-height:calc(100% - var(--hd-bottom,0px) - 16px) !important; }
 .modal-backdrop.small-modal .modal.name-win, .modal-backdrop.anch.small-modal .modal.name-win{ top:8px; height:calc(var(--vh) - 16px); max-height:none; }
 .modal-backdrop.anch.small-modal .modal.kb-win{ height:calc(var(--vh) - var(--hd-bottom,0px) - 16px); max-height:none; }
 .modal-backdrop.small-modal:not(.anch) .modal.kb-win{ top:auto; bottom:calc(100% - var(--vh) + 8px); max-height:calc(var(--vh) - 16px); }
@@ -1263,13 +1280,13 @@ const I18N = {
     ai_action_confirm: 'potvrdi',
     ai_action_cancel: 'odbaci',
     ai_action_applied: 'gotovo - izmene su sačuvane.',
-    guide_tile: 'uputstvo', guide_sub: 'kako se koristi aplikacija', guide_ph: 'pretraži uputstvo...', guide_none: 'Nijedno poglavlje ne sadrži te reči.',
+    guide_tile: 'uputstvo', guide_sub: 'kako se koristi aplikacija', ih_a: 'kratko uputstvo', ih_more: 'Više u uputstvu', guide_ph: 'pretraži uputstvo...', guide_none: 'Nijedno poglavlje ne sadrži te reči.',
     settings_title: 'podešavanja', grp_project: 'ovaj projekat', grp_app: 'aplikacija · svi projekti',
     excel_bad_dates: 'Stavke sa neispravnim datumom ({n}) dobile su današnji datum.',
     hd_since: 'od', date_invalid: 'Uneti datum ne postoji', proj_date: 'datum projekta', note_proj_edited: 'Izmenjeno:',
     lang_hint: 'jezik važi za celu aplikaciju i sve projekte; na njemu su i opisi troškova koje piše AI. „automatski“ uzima jezik telefona.',
     tr_tile: 'korpa', tr_empty_sub: 'prazna', tr_in: 'u korpi', tr_keeps: 'čuva', tr_days: 'dana', tr_day: 'dan',
-    tr_days_label: 'čuvaj obrisano (dana)', tr_hint: 'obrisani troškovi i projekti čekaju ovde. kad prođe ovoliko dana, trajno se brišu pri otvaranju aplikacije. korpa se ne čuva u bekapu.',
+    tr_days_label: 'čuvaj obrisano (dana)', tr_hint: 'obrisani troškovi, projekti i beleške čekaju ovde. kad prođe ovoliko dana, trajno se brišu pri otvaranju aplikacije. korpa se ne čuva u bekapu.',
     tr_is_empty: 'korpa je prazna.', tr_sel_all: 'izaberi sve', tr_sel_none: 'poništi izbor', tr_empty_btn: 'isprazni korpu',
     tr_restore: 'Vrati', tr_purge: 'Obriši trajno', tr_left: 'još', tr_today: 'briše se danas', tr_project: 'projekat',
     tr_goes: 'ide u korpu, gde čeka {d} dana i može se vratiti.', tr_go_many: 'idu u korpu, gde čekaju {d} dana i mogu se vratiti.',
@@ -1441,13 +1458,13 @@ const I18N = {
     ai_action_confirm: 'confirm',
     ai_action_cancel: 'dismiss',
     ai_action_applied: 'done - changes saved.',
-    guide_tile: 'user guide', guide_sub: 'how to use the app', guide_ph: 'search the guide...', guide_none: 'No chapter contains these words.',
+    guide_tile: 'user guide', guide_sub: 'how to use the app', ih_a: 'short guide', ih_more: 'More in the guide', guide_ph: 'search the guide...', guide_none: 'No chapter contains these words.',
     settings_title: 'settings', grp_project: 'this project', grp_app: 'app · all projects',
     excel_bad_dates: 'Items with an invalid date ({n}) got today’s date.',
     hd_since: 'since', date_invalid: 'The entered date does not exist', proj_date: 'project date', note_proj_edited: 'Edited:',
     lang_hint: 'the language applies to the whole app and all projects; AI also writes the expense descriptions in it. “automatic” uses the phone language.',
     tr_tile: 'trash', tr_empty_sub: 'empty', tr_in: 'in trash', tr_keeps: 'keeps', tr_days: 'days', tr_day: 'day',
-    tr_days_label: 'keep deleted (days)', tr_hint: 'deleted expenses and projects wait here. after this many days they are deleted for good when the app opens. the trash is not in the backup.',
+    tr_days_label: 'keep deleted (days)', tr_hint: 'deleted expenses, projects and notes wait here. after this many days they are deleted for good when the app opens. the trash is not in the backup.',
     tr_is_empty: 'the trash is empty.', tr_sel_all: 'select all', tr_sel_none: 'clear selection', tr_empty_btn: 'empty trash',
     tr_restore: 'Restore', tr_purge: 'Delete forever', tr_left: '', tr_today: 'deleted today', tr_project: 'project',
     tr_goes: 'it goes to the trash, where it waits {d} days and can be restored.', tr_go_many: 'they go to the trash, where they wait {d} days and can be restored.',
@@ -1896,7 +1913,7 @@ function openCatPick(ctx){ _catCtx = ctx; catPickDraw(); }
 function catPickDraw(){
   const e = _catCtx==='form' ? null : entries.find(x=>x.id===_catCtx);
   const cur = foldDiacritics(e ? catOf(e) : ((document.getElementById('editKategorija')||{}).value||''));
-  catWindow('catBackdrop', catPickDom, '<h2>'+t('kt_t')+'</h2>'+(e ? '<div class="ct-sub">'+escapeHtml(e.opis)+' · '+fmtAmt(e.iznos)+' '+escapeHtml(e.valuta.toLowerCase())+'</div>' : '')+
+  catWindow('catBackdrop', catPickDom, ihB('cat')+'<h2>'+t('kt_t')+'</h2>'+(e ? '<div class="ct-sub">'+escapeHtml(e.opis)+' · '+fmtAmt(e.iznos)+' '+escapeHtml(e.valuta.toLowerCase())+'</div>' : '')+
     '<div class="np-row kt-new" onclick="openCatEdit(null)"><span class="np-ri">+</span><span>'+t('kt_new')+'</span></div><div class="kt-list">'+
     catList().map(c=>{ const on = foldDiacritics(c.name)===cur, d = ' data-cat="'+escapeHtml(c.name)+'"';
       return '<div class="np-row'+(on?' kt-on':'')+'" style="--c:'+catC(c)+'"'+d+' onclick="catChoose(this.dataset.cat)"><span class="np-ri">'+(on?'✓':(c.color?'<i class="np-dot"></i>':''))+'</span><span>'+escapeHtml(nV(c.name))+'<small>'+c.n+' '+itemsWord(c.n)+'</small></span>'+
@@ -1912,7 +1929,7 @@ function catChoose(name){
 function openCatEdit(name){
   const c = name===null ? null : catFind(name); _catEd = c ? c.name : null; _catColor = c ? c.color : colFree(catList());
   const del = c && foldDiacritics(c.name)!=='ostalo';   /* „ostalo“ prima stavke obrisanih kategorija */
-  catWindow('catEdBackdrop', catEdDom, '<h2>'+t(c?'kt_edit':'kt_new_t')+'</h2>'+
+  catWindow('catEdBackdrop', catEdDom, ihB('cated')+'<h2>'+t(c?'kt_edit':'kt_new_t')+'</h2>'+
     '<div class="field"><label>'+t('kt_name')+'</label><div class="kf-in"><textarea id="catName" oninput="kfPrev()" class="one-line" rows="1" maxlength="24" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); saveCat(); }">'+(c?escapeHtml(c.name):'')+'</textarea>'+kfHtml(c?c.name:'', _catColor||'var(--text-dim)')+'</div></div>'+
     colGrid(_catColor, 'pickCatColor')+
     (c ? '<div class="kt-info">'+t('kt_scope').replace('{n}', c.n+' '+itemsWord(c.n))+'</div>' : '')+
@@ -2388,7 +2405,7 @@ function blDraw(){
   const el = document.getElementById('blScreen'); if(!el) return;
   const l = blGet(currentProjectId).map((b,i)=>({ b, i })).sort((x,y)=>y.b.d.localeCompare(x.b.d) || y.i-x.i).map(x=>x.b);
   _swOpen = null;
-  el.innerHTML = settingsHeader(t('bl_t')+' · '+currentProject().name, 'blBack')+'<div class="set-body"><button type="button" class="bl-new" onclick="blEdit(\'\')"><b>+</b>'+t('bl_new')+'</button>'+
+  el.innerHTML = settingsHeader(t('bl_t')+' · '+currentProject().name, 'blBack', 'note')+'<div class="set-body"><button type="button" class="bl-new" onclick="blEdit(\'\')"><b>+</b>'+t('bl_new')+'</button>'+
     (l.length ? l.map(b=>'<div class="bl-w"><button type="button" class="bl-c" data-b="'+b.id+'"><small>'+dmyFromISO(b.d)+'</small><span>'+escapeHtml(b.t)+'</span></button></div>').join('') : '<p class="ct-empty pg-em">'+t('bl_em')+'</p>')+'</div>';
   el.querySelectorAll('.bl-c').forEach(c=>{ swipeToDelete(c, c.dataset.b, blDel); c.addEventListener('click', ()=>blEdit(c.dataset.b)); });
 }
@@ -2408,7 +2425,7 @@ function blEdit(id){
   const dr = blDraft(), use = dr && dr.pid===pid && dr.id===id && typeof dr.t==='string' && dr.t.trim() && dr.t!==(b ? b.t : '') ? dr : null;
   const p = ((use && validIsoOrNull(use.d)) || (b ? b.d : todayISO())).split('-'), w = document.createElement('div'); w.className = 'modal-backdrop ed-backdrop'; w.id = 'modalBackdrop';
   const f = (c, i, v)=>'<input class="'+c+'" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="'+i+'" value="'+v+'">';
-  w.innerHTML = '<div class="modal ed-modal"><div class="ed-head"><h2>'+t(b ? 'bl_ed' : 'bl_newh')+'</h2>'+
+  w.innerHTML = '<div class="modal ed-modal"><div class="ed-head"><h2>'+t(b ? 'bl_ed' : 'bl_newh')+'</h2>'+ihB('noted')+
     '<button type="button" class="ur-btn" id="edUndo" disabled title="'+t('undo')+'">'+ICONS.undo+'</button><button type="button" class="ur-btn" id="edRedo" disabled title="'+t('redo')+'">'+ICONS.redo+'</button>'+
     '<button type="button" class="ur-btn ed-x" onclick="blCancel()" title="'+t('cancel')+'">'+ICONS.close+'</button></div>'+
     '<div class="ed-body"><div class="field"><label>'+t('date')+'</label><div class="date-trio" data-chain>'+f('dd','eD',+p[2])+f('mm','eM',+p[1])+f('yy','eY',p[0])+'</div></div>'+
@@ -3142,7 +3159,7 @@ function qStripHtml(){
 function qRedraw(){ const h = document.getElementById('qSlot'); if(h) h.innerHTML = qStripHtml(); const w = document.getElementById('qBody'); if(w) w.innerHTML = qBodyHtml(); }
 function openQueue(){
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('q_title')+'</h2><div id="qBody"></div></div>';
+  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button>'+ihB('queue')+'<h2>'+t('q_title')+'</h2><div id="qBody"></div></div>';
   appendModalBackdrop(backdrop, closeModal);
   backdrop.addEventListener('click',(e)=>{ if(e.target===backdrop) closeModal(); });
   qRedraw();
@@ -3640,10 +3657,10 @@ function paySaveOrder(ids){
   if(!persistChecked('troskovi:payMethods', JSON.stringify(l.concat(all.filter(m=>!l.includes(m)))))) return false;
   renderKeepText(); return true;
 }
-function payModal(title, body){
+function payModal(title, body, ih){
   const inp = document.getElementById('manualInput'); if(inp) inp.blur();
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+title+'</h2>'+body+'</div>';
+  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button>'+(ih ? ihB(ih) : '')+'<h2>'+title+'</h2>'+body+'</div>';
   appendModalBackdrop(backdrop, closeModal);
   backdrop.addEventListener('click',(e)=>{ if(e.target===backdrop) closeModal(); });
 }
@@ -3654,13 +3671,13 @@ function openPayMenu(id){
     (l[0].id!==id ? row(PAY_PIN.replace('np-pin"','np-pin" style="color:inherit"'), t('np_pin')+'<small>'+t('np_pin2')+'</small>', 'payPinFirst(\''+id+'\')') : '')+
     (l.length>1 ? row('≡', t('np_order'), 'openPayOrder()') : '')+
     row('✎', t('np_nc'), 'closeModal(); openPayWindow(\''+id+'\')')+
-    row(ICONS.trash, t('sw_delete'), 'closeModal(); deletePay(\''+id+'\')', ' danger'));
+    row(ICONS.trash, t('sw_delete'), 'closeModal(); deletePay(\''+id+'\')', ' danger'), 'paym');
 }
 function payPinFirst(id){
   if(!paySaveOrder([id].concat(payList().map(m=>m.id).filter(x=>x!==id)))) return;
   closeModal(); showNote(t('np_pinned')+' '+nV(payById(id).name));
 }
-function openPayOrder(){ payModal(t('np_order_t'), '<div class="ct-sub">'+t('np_order_h')+'</div><div id="payOrd"></div>'); payOrderDraw(); }
+function openPayOrder(){ payModal(t('np_order_t'), '<div class="ct-sub">'+t('np_order_h')+'</div><div id="payOrd"></div>', 'paym'); payOrderDraw(); }
 function payOrderDraw(){
   const el = document.getElementById('payOrd'); if(!el) return;
   el.innerHTML = payList().map((m,i)=>'<div class="np-row ord" data-id="'+m.id+'" style="--c:'+payC(m)+'"><span class="np-ri">'+(i ? '<i class="np-dot"></i>' : PAY_PIN)+'</span><span>'+escapeHtml(nV(m.name))+'</span><span class="np-h" aria-label="'+t('np_order')+'">≡</span></div>').join('');
@@ -3695,7 +3712,7 @@ function openPayWindow(id){   /* v87: isti prozor kao kategorija (openCatEdit) *
   const mi = document.getElementById('manualInput'); if(mi) mi.blur();
   const all = payList(), m = id ? payById(id) : null, sv = 'savePay(\''+(m?m.id:'')+'\')';
   _payColor = m ? m.color : colFree(all);
-  catWindow('catEdBackdrop', catEdDom, '<h2>'+t(m?'np_edit':'np_new')+'</h2>'+
+  catWindow('catEdBackdrop', catEdDom, ihB('payed')+'<h2>'+t(m?'np_edit':'np_new')+'</h2>'+
     '<div class="field"><label>'+t('np_name')+'</label><div class="kf-in"><textarea id="payName" oninput="kfPrev()" class="one-line" rows="1" maxlength="24" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); '+sv.replace(/'/g,'&#39;')+'; }">'+(m?escapeHtml(m.name):'')+'</textarea>'+kfHtml(m?m.name:'', _payColor||'var(--text-dim)')+'</div></div>'+
     colGrid(_payColor, 'pickPayColor')+
     (m ? '<div class="kt-info">'+t('np_scope')+'</div>' : '')+
@@ -3707,7 +3724,7 @@ function openPayWindow(id){   /* v87: isti prozor kao kategorija (openCatEdit) *
 function openPayPick(ctx){ _catCtx = ctx; payPickDraw(); }
 function payPickDraw(){
   const e = _catCtx==='form' ? null : entries.find(x=>x.id===_catCtx), f = document.getElementById('editPlacanje'), cur = e ? e.placanje : f ? f.value : '', n = {}; entries.forEach(x=>{ n[x.placanje] = (n[x.placanje]||0)+1; });
-  catWindow('catBackdrop', catPickDom, '<h2>'+t('np_label')+'</h2>'+(e ? '<div class="ct-sub">'+escapeHtml(e.opis)+' · '+fmtAmt(e.iznos)+' '+escapeHtml(e.valuta.toLowerCase())+'</div>' : '')+
+  catWindow('catBackdrop', catPickDom, ihB('pay')+'<h2>'+t('np_label')+'</h2>'+(e ? '<div class="ct-sub">'+escapeHtml(e.opis)+' · '+fmtAmt(e.iznos)+' '+escapeHtml(e.valuta.toLowerCase())+'</div>' : '')+
     '<div class="np-row kt-new" onclick="openPayWindow()"><span class="np-ri">+</span><span>'+t('np_new_c')+'</span></div><div class="kt-list" data-w="p">'+
     payList().map(m=>{ const on = m.id===cur, k = n[m.id]||0;
       return '<div class="np-row'+(on?' kt-on':'')+'" style="--c:'+payC(m)+'" data-pay="'+m.id+'" onclick="payChoose(this.dataset.pay)"><span class="np-ri">'+(on?'✓':(m.color?'<i class="np-dot"></i>':''))+'</span><span>'+escapeHtml(nV(m.name))+'<small>'+k+' '+itemsWord(k)+'</small></span>'+
@@ -4255,7 +4272,7 @@ function renderChatOverlay(){
   let root = document.getElementById('chatOverlayRoot');
   if(!root){ root = document.createElement('div'); root.id='chatOverlayRoot'; document.body.appendChild(root); }
   root.innerHTML = '<div class="chat-overlay">'+
-    '<div class="chat-header"><h2>'+t('ai_chat_title')+'</h2><button class="chat-close-btn" onclick="closeChatMode()">✕</button></div>'+
+    '<div class="chat-header"><h2>'+t('ai_chat_title')+'</h2>'+ihB('chat')+'<button class="chat-close-btn" onclick="closeChatMode()">✕</button></div>'+
     '<div class="chat-messages" id="chatMessagesEl">'+
     (chatMessages.length===0 ? ('<div class="chat-empty">'+t('ai_chat_empty')+'</div>'+chatSuggestHtml()) :
       chatMessages.map((m,idx)=>
@@ -4427,7 +4444,7 @@ function openRenameSelectedProject(){
   const pid = Array.from(selectedProjectIds)[0];
   const proj = projects.find(p=>p.id===pid); if(!proj) return;
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='confirmBackdrop';
-  backdrop.innerHTML = '<div class="modal kb-win"><button class="modal-close-x" onclick="closeConfirmModal()">✕</button><h2>'+t('rename_title')+'</h2>'+
+  backdrop.innerHTML = '<div class="modal kb-win"><button class="modal-close-x" onclick="closeConfirmModal()">✕</button>'+ihB('projd')+'<h2>'+t('rename_title')+'</h2>'+
     '<div data-chain><div class="field"><label>'+t('project_name')+'</label><textarea id="renameProjInput" class="one-line" rows="1" maxlength="40" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); const d=document.getElementById(\'rpD\'); d.focus(); caretEnd(d); }">'+escapeHtml(proj.name)+'</textarea></div>'+
     '<div class="field"><label>'+t('proj_date')+'</label>'+dateTrioHtml('rp', projDateISO(proj))+'</div></div>'+
     '<div class="modal-actions"><button class="cancel-btn" onclick="closeConfirmModal()">'+t('cancel')+'</button>'+
@@ -4455,7 +4472,7 @@ function filterProjectList(v){ projectSearchQuery = v; renderProjectList(); }
 function openProjectSwitcher(){
   projectSearchQuery = '';
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop proj-screen'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal pj-ls"><div class="pj-top">'+settingsHeader(t('projects_title'), 'closeModal')+
+  backdrop.innerHTML = '<div class="modal pj-ls"><div class="pj-top">'+settingsHeader(t('projects_title'), 'closeModal', 'proj')+
     '<div class="pj-sr"><input type="text" id="projSearchInput" placeholder="'+t('search_projects_placeholder')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterProjectList(this.value)"><div id="projSelectBar"></div></div></div>'+
     '<div id="projListArea"></div><div class="pj-hint">'+t('long_press_hint')+'</div></div>';
   appendModalBackdrop(backdrop, closeModal);
@@ -4465,7 +4482,7 @@ function openProjectSwitcher(){
 }
 function openNewProjectForm(){
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal kb-win"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('new_project')+'</h2>'+
+  backdrop.innerHTML = '<div class="modal kb-win"><button class="modal-close-x" onclick="closeModal()">✕</button>'+ihB('newp')+'<h2>'+t('new_project')+'</h2>'+
     '<div class="field"><label>'+t('project_name')+'</label><textarea id="quickNewName" class="one-line" rows="1" maxlength="40" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitQuickNew(); }"></textarea></div>'+
     '<div class="modal-actions"><button class="cancel-btn" onclick="closeModal()">'+t('cancel')+'</button><button class="create-btn" onclick="submitQuickNew()">'+t('create')+'</button></div></div>';
   appendModalBackdrop(backdrop, closeModal);
@@ -4474,7 +4491,7 @@ function openNewProjectForm(){
 }
 function openAttachMenu(){
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2 style="margin-bottom:4px;">'+t('attach_photo')+'</h2>'+
+  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button>'+ihB('rec')+'<h2 style="margin-bottom:4px;">'+t('attach_photo')+'</h2>'+
     '<div class="attach-options">'+
     '<button class="attach-opt" onclick="triggerPhotoInput(\'camera\')"><span class="attach-icon">📷</span><span>'+t('attach_camera')+'</span></button>'+
     '<button class="attach-opt" onclick="triggerPhotoInput(\'gallery\')"><span class="attach-icon">🖼️</span><span>'+t('attach_gallery')+'</span></button>'+
@@ -4848,7 +4865,7 @@ function sizeManualInput(){
    plaćanja i tastaturu odjednom; posle slanja ostaje otvoreno; kad se tastatura spusti ili se dodirne van trake, vraća se dugme.
    Izabrana slika računa drži traku otvorenu (treba joj „Pošalji“). Započet tekst se vidi na dugmetu. body.mi-open = otvoreno. */
 let _miOpen = false, _miTm = 0, _miBar = false, _miKeep = false;   /* _miBar = poslednji dodir je bio na traci; _miKeep = prozor otvoren sa trake */
-const MI_OVER = '.modal-backdrop:not(#exitBackdrop), #chatOverlayRoot, #pgScreen, #blScreen, .kp';
+const MI_OVER = '.modal-backdrop:not(#exitBackdrop), #chatOverlayRoot, #pgScreen, #blScreen, #ihScreen, .kp';
 function miOpen(){
   const inp = document.getElementById('manualInput'); if(!inp) return;
   _miOpen = true; document.body.classList.remove('mi-rest'); miSync();
@@ -4979,7 +4996,7 @@ function appendModalBackdrop(backdrop, closeFn){
 }
 function releaseScrollLockIfNoModals(){
   nameSync();
-  const anyOpen = document.getElementById('modalBackdrop') || document.getElementById('confirmBackdrop') || document.getElementById('aiAskBackdrop') || document.getElementById('catBackdrop') || document.getElementById('catEdBackdrop') || document.getElementById('pgScreen') || document.getElementById('blScreen');
+  const anyOpen = document.getElementById('modalBackdrop') || document.getElementById('confirmBackdrop') || document.getElementById('aiAskBackdrop') || document.getElementById('catBackdrop') || document.getElementById('catEdBackdrop') || document.getElementById('pgScreen') || document.getElementById('blScreen') || document.getElementById('ihScreen');
   if(!anyOpen){ document.body.style.overflow = ''; }
 }
 function closeModalDomOnly(){
@@ -5069,8 +5086,8 @@ document.getElementById('exitStayBtn').addEventListener('click', () => {
 /* ---------- MODAL: project settings (pločice + pod-ekrani) ---------- */
 let settingsSubOpen = false;
 const SETTINGS_BACK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-function settingsHeader(title, backFnName){
-  return '<div class="set-header"><button class="set-back" onclick="'+backFnName+'()" aria-label="'+t('back')+'">'+SETTINGS_BACK_SVG+'</button><h2 class="set-title">'+escapeHtml(title)+'</h2></div>';
+function settingsHeader(title, backFnName, ih){
+  return '<div class="set-header"><button class="set-back" onclick="'+backFnName+'()" aria-label="'+t('back')+'">'+SETTINGS_BACK_SVG+'</button><h2 class="set-title">'+escapeHtml(title)+'</h2>'+(ih ? ihB(ih) : '')+'</div>';
 }
 function settingsTile(icon, title, sub, onclick, extraClass){
   return '<button class="set-tile'+(extraClass?' '+extraClass:'')+'" onclick="'+onclick+'">'+
@@ -5094,7 +5111,7 @@ function renderSettingsTiles(){
   const proj = currentProject() || {name:'', language:'auto'};
   const langObj = LANGS.find(l=>l.code===getAppLanguageSetting());
   /* v16: dve grupe — šta važi samo za otvoreni projekat, a šta za celu aplikaciju */
-  m.innerHTML = settingsHeader(t('settings_title'), 'closeModal')+
+  m.innerHTML = settingsHeader(t('settings_title'), 'closeModal', 'set')+
     '<div class="set-body">'+
     '<div class="set-group">'+t('grp_project')+' · '+escapeHtml(proj.name)+'</div>'+
     settingsTile(ic('📝','sEdit'), t('section_basic'), proj.name+(projDateISO(proj)?' · '+t('hd_since')+' '+dmyFromISO(projDateISO(proj)):''), "openSettingsSub('basic')")+
@@ -5112,10 +5129,108 @@ function renderSettingsTiles(){
     '</div>';
   m.scrollTop = 0;
 }
+/* =====================================================================
+   v99: ⓘ u svakom prozoru i ekranu (uzor Arhiva). ihB(ključ) = dugme u zaglavlju; dodir otvara IH[jezik][ključ], a „Više u uputstvu ›“
+   otvara poglavlje IH_CH[ključ] iz GUIDE preko svega; nazad vraća tačno ovde. Red „Naziv — opis“ = podebljan naziv; „@x“ = t('x').
+   Nov prozor ili ekran = ihB u zaglavlju + red ovde (sr i en).
+   ===================================================================== */
+const IH_CH = {"cur": "rate", "rate": "rate", "base": "base", "sort": "sort", "rec": "rec", "newp": "proj", "proj": "proj", "projd": "proj", "set": "look", "lang": "look", "theme": "look", "font": "look", "trash": "trash", "excel": "excel", "xli": "excel", "backup": "backup", "ai": "key", "err": "ver", "note": "note", "noted": "note", "edit": "edit", "cat": "cat", "cated": "cat", "pay": "pays", "payed": "pays", "paym": "pays", "queue": "off", "ov": "ov", "ovl": "ov", "chk": "chk", "bank": "bank", "chat": "chat"};
+const IH = { 'sr-RS': {
+  cur: ["Obračun u — valuta u kojoj su svi zbirovi.", "Kurs — jedan za ceo projekat. Dodir na njega ga menja.", "uzmi › — nudi srednji kurs NBS za dan poslednjeg troška.", "Zlatni okvir — toj valuti nedostaje kurs."],
+  rate: ["Upiši samo broj, npr. 118. Važi za ceo projekat.", "Ispod se vidi tvoja poslednja stavka po tom kursu.", "srednji kurs NBS — dodir ga upisuje u polje, a važi tek kad sačuvaš."],
+  base: ["Izabrana valuta postaje valuta svih zbirova u ovom projektu.", "Upisani iznosi se ne menjaju, samo se preračunaju."],
+  sort: ["Po datumu — dani redom, sa zbirom svakog dana.", "Po kategoriji — zbir za svaku kategoriju.", "Po nazivu — isti nazivi su zajedno."],
+  rec: ["kamera — slikaj račun.", "galerija — slika koja je već na telefonu.", "dokumenti — slika ili PDF račun.", "Posle izbora dodirni strelicu, a AI čita stavke i datum."],
+  newp: ["Upiši naziv i dodirni „napravi“. Nov projekat se odmah otvara.", "Dobija isti spisak kategorija kao projekat koji je sada otvoren."],
+  proj: ["Dodir — otvara projekat.", "Dug pritisak — označava ga: „izmeni“, „izvezi“ ili „obriši“.", "Dok biraš, dodirom dodaješ i druge projekte."],
+  projd: ["Naziv i datum se vide gore na početnom ekranu.", "Datum je dan kad je projekat počeo i ne menja datume troškova."],
+  set: ["Prva grupa važi samo za otvoren projekat.", "Druga grupa važi za sve projekte.", "obriši projekat — šalje ga u korpu, odakle može da se vrati."],
+  lang: ["@lang_hint"],
+  theme: ["@theme_hint"],
+  font: ["@font_hint"],
+  trash: ["@tr_hint", "Dodirni stavku, pa „Vrati“ ili „Obriši trajno“."],
+  excel: ["Izvoz pravi tabelu od otvorenog projekta.", "Pri uvozu biraš da li stavke idu u ovaj ili u nov projekat."],
+  xli: ["Ovde biraš gde idu stavke iz tabele.", "Ništa se ne upisuje dok ne izabereš."],
+  backup: ["Kopija čuva sve projekte i beleške u jednom fajlu.", "podeli kopiju — šalje je van telefona. Najsigurnije.", "izvezi — čuva je na telefonu.", "uvezi — vraća podatke. Trenutno stanje se pre toga samo sačuva."],
+  ai: ["AI čita troškove, račune i odgovara na pitanja preko tvog besplatnog Google ključa.", "model — radi sve AI poslove. Flash-Lite je brži, Flash je jači.", "trošak — koliko bi koštalo na plaćenom nivou."],
+  err: ["Ovde se beleže greške koje su se desile na ovom telefonu.", "Kopiraj — kopira dnevnik da ga pošalješ."],
+  note: ["Beleške pripadaju samo ovom projektu.", "Dodir — otvara belešku.", "Prevlačenje ulevo — briše je u korpu."],
+  noted: ["sredi tekst — AI doda kvačice i interpunkciju. Pregledaj, pa sačuvaj.", "↶ ↷ — vraćaju kucanje reč po reč."],
+  edit: ["Dodir na polje ga isprazni. Drugi dodir vraća stari tekst.", "Kockica pored iznosa — menja valutu.", "+ i ✎ — dodaju i menjaju plaćanja i kategorije.", "↶ ↷ — vraćaju kucanje reč po reč.", "Crvena kanta — briše trošak u korpu."],
+  cat: ["Dodir na naziv — bira tu kategoriju.", "✎ — menja naziv i boju ili je briše.", "Kategorije važe samo za ovaj projekat."],
+  cated: ["Pored naziva vidiš kako će izgledati u spisku.", "Nov naziv dobijaju sve stavke sa tom kategorijom.", "Kad je obrišeš, stavke ostaju i prelaze u „ostalo“."],
+  pay: ["Dodir na naziv — bira to plaćanje.", "✎ — menja naziv i boju ili ga briše.", "Načini plaćanja važe za sve projekte."],
+  payed: ["Pored naziva vidiš kako će izgledati u spisku.", "Kad ga obrišeš, stare stavke ga zadržavaju."],
+  paym: ["Zakači na prvo mesto — ta kartica stoji levo, ostale se listaju prstom.", "Promeni redosled — isti redosled važi i u pregledu."],
+  queue: ["pokušaj sada — šalje sve odmah.", "vrati u polje — vraća tekst da ga ispraviš.", "izbriši — uklanja ga.", "Kad se internet vrati, obradi se i samo."],
+  ov: ["Kvadrati gore — dele troškove po plaćanju, kategorijama ili danima.", "Dodir na red — otvara sve njegove stavke.", "▾ — pored perioda bira godinu ili mesec.", "⇅ i ≡ — menjaju redosled."],
+  ovl: ["Dodir na stavku — otvara izmenu.", "Dug pritisak — označava više troškova odjednom.", "⇅ — menja redosled."],
+  chk: ["Ovde su stavke kojima nedostaje plaćanje ili kurs, mogući duplikati i one koje čekaju obradu.", "Dodir na red — otvara te stavke."],
+  bank: ["PDF — izaberi izvod banke, a aplikacija štiklira troškove koje nađe.", "Gemini — uključi samo ako telefon ne prepozna izvod.", "provera — ručno štikliraš troškove iz izvoda.", "Crveno — banka ima, ti nemaš.", "Ljubičasto — upisano pod drugim plaćanjem.", "Žuto — iznos je malo drugačiji."],
+  chat: ["Pitaj bilo šta o troškovima ovog projekta, ili dodirni gotovo pitanje.", "Za ostale napiši „u svim projektima“.", "Izmenu koju AI predloži moraš da potvrdiš."]
+}, 'en-US': {
+  cur: ["Totals in — the currency of all totals.", "Rate — one for the whole project. Tap it to change it.", "use › — offers the NBS middle rate for the day of the last expense.", "Gold frame — that currency has no rate."],
+  rate: ["Enter just the number, e.g. 118. It applies to the whole project.", "Below is your latest item at that rate.", "NBS middle rate — a tap puts it in the field; it applies only after you save."],
+  base: ["The chosen currency becomes the currency of all totals in this project.", "The amounts you entered do not change, they are only converted."],
+  sort: ["By date — day by day, with a total for each day.", "By category — a total for each category.", "By name — the same names are together."],
+  rec: ["camera — take a photo of the receipt.", "gallery — a photo already on the phone.", "files — an image or a PDF receipt.", "After choosing, tap the arrow and AI reads the items and the date."],
+  newp: ["Enter a name and tap “create”. The new project opens right away.", "It gets the same list of categories as the project open now."],
+  proj: ["Tap — opens the project.", "Long press — selects it: “edit”, “export” or “delete”.", "While selecting, tap other projects to add them."],
+  projd: ["The name and date are shown at the top of the start screen.", "The date is the day the project started; it does not change expense dates."],
+  set: ["The first group applies only to the open project.", "The second group applies to all projects.", "delete project — sends it to the trash, where it can be restored."],
+  lang: ["@lang_hint"],
+  theme: ["@theme_hint"],
+  font: ["@font_hint"],
+  trash: ["@tr_hint", "Tap an item, then “Restore” or “Delete forever”."],
+  excel: ["Export makes a spreadsheet of the open project.", "When importing, you choose whether the items go into this project or a new one."],
+  xli: ["Here you choose where the items from the spreadsheet go.", "Nothing is saved until you choose."],
+  backup: ["The backup keeps all projects and notes in one file.", "share backup — sends it off the phone. The safest way.", "export — saves it on the phone.", "import — brings the data back. The current state is saved first by itself."],
+  ai: ["AI reads expenses and receipts and answers questions with your own free Google key.", "model — does all AI work. Flash-Lite is faster, Flash is stronger.", "cost — what it would cost on the paid tier."],
+  err: ["Errors that happened on this phone are recorded here.", "Copy — copies the log so you can send it."],
+  note: ["Notes belong only to this project.", "Tap — opens the note.", "Swipe left — moves it to the trash."],
+  noted: ["tidy up text — AI adds punctuation and corrects mistakes. Check it, then save.", "↶ ↷ — undo typing word by word."],
+  edit: ["Tapping a field empties it. A second tap brings the old text back.", "The tile next to the amount — changes the currency.", "+ and ✎ — add and change payments and categories.", "↶ ↷ — undo typing word by word.", "Red bin — moves the expense to the trash."],
+  cat: ["Tap a name — chooses that category.", "✎ — changes its name and colour or deletes it.", "Categories apply only to this project."],
+  cated: ["Next to the name you see how it will look in the list.", "All items with that category get the new name.", "When you delete it, its items stay and move to “ostalo”."],
+  pay: ["Tap a name — chooses that payment.", "✎ — changes its name and colour or deletes it.", "Payment methods apply to all projects."],
+  payed: ["Next to the name you see how it will look in the list.", "When you delete it, old items keep it."],
+  paym: ["Pin to first place — that card stays on the left, the rest scroll.", "Change order — the same order applies in the overview."],
+  queue: ["try now — sends everything at once.", "back to field — returns the text so you can correct it.", "delete — removes it.", "When the internet is back, it is also processed by itself."],
+  ov: ["Squares at the top — split expenses by payment, category or day.", "Tap a row — opens all its items.", "▾ — next to the period picks a year or month.", "⇅ and ≡ — change the order."],
+  ovl: ["Tap an item — opens editing.", "Long press — selects several expenses at once.", "⇅ — changes the order."],
+  chk: ["Here are items without a payment or rate, possible duplicates and those waiting to be processed.", "Tap a row — opens those items."],
+  bank: ["PDF — choose the bank statement and the app checks the expenses it finds.", "Gemini — turn it on only if the phone does not recognize the statement.", "check — you check the expenses from the statement by hand.", "Red — the bank has it, you do not.", "Purple — entered under another payment.", "Yellow — the amount is slightly different."],
+  chat: ["Ask anything about the expenses of this project, or tap a ready question.", "For the others write “all projects”.", "You must confirm any change AI suggests."]
+} };
+const IH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="10.8" x2="12" y2="17.4"/><circle cx="12" cy="6.7" r=".7" fill="currentColor"/></svg>';
+function ihB(k){ return '<button type="button" class="ih-b" data-ih="'+k+'" aria-expanded="false" aria-label="'+t('ih_a')+'" onclick="ihTap(this)">'+IH_SVG+'</button>'; }
+function ihLine(x){ if(x[0]==='@') return '<p>'+escapeHtml(t(x.slice(1)))+'</p>'; const i = x.indexOf(' — '); return '<p>'+(i>0 ? '<b>'+escapeHtml(x.slice(0, i)).replace(/ ›/g, '\u00a0›')+'</b>'+escapeHtml(x.slice(i)) : escapeHtml(x))+'</p>'; }
+function ihTap(b, keep){
+  const root = b.closest('.modal, .pg-screen, .chat-overlay'), old = root.querySelector('.ih-x'), on = !old; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on);
+  if(old){ old.remove(); return; }
+  if(!keep && document.activeElement && document.activeElement!==b) document.activeElement.blur();   /* tastatura se skloni da ima mesta za čitanje */
+  const k = b.dataset.ih, x = document.createElement('div'); x.className = 'ih-x'; x.dataset.k = k;
+  x.innerHTML = (IH[resolveAppLanguage()]||IH['sr-RS'])[k].map(ihLine).join('')+'<button type="button" class="ih-m" onclick="ihOpen(\''+IH_CH[k]+'\')">'+t('ih_more')+'\u00a0›</button>';
+  const cw = root.querySelector('#curWinBody'), ed = root.querySelector('.ed-body');
+  if(cw) cw.prepend(x); else if(ed) ed.prepend(x); else (b.closest('.pj-top, .set-header, .chat-header, .pg-tw') || root.querySelector('h2')).after(x);
+  if(!keep) (cw || ed || root).scrollTop = 0;
+  if(root.matches('.name-win, .kb-win') && !root._ihF){ root._ihF = true; root.addEventListener('focusin', e=>{ if(e.target.matches('input, textarea')) setTimeout(()=>{ const q = root.querySelector('.ih-b'); if(q && root.querySelector('.ih-x') && root.contains(document.activeElement)) ihTap(q, true); }, 120); }); }   /* tek posle dodira: prozor koji se skupi usred dodira bi se zatvorio */
+}
+/* ponovo iscrtan sadržaj (stigao NBS, pregled): otvoreno objašnjenje ostaje otvoreno */
+function ihRedraw(el, html){ const o = el.querySelector('.ih-x'), k = o && o.dataset.k; el.innerHTML = html; if(!k) return; const b = el.querySelector('.ih-b[data-ih="'+k+'"]'); if(b) ihTap(b, true); else if(el.id==='curWinBody') el.prepend(o); }
+function ihOpen(id){
+  const c = guideGroups().flatMap(g=>g[1]).find(x=>x[0]===id); if(!c || document.getElementById('ihScreen')) return;
+  if(document.activeElement) document.activeElement.blur();
+  const el = document.createElement('div'); el.id = 'ihScreen'; el.className = 'pg-screen';
+  el.innerHTML = settingsHeader(c[1], 'ihBack')+'<div class="set-body guide-item">'+c.slice(2).map(guideParHtml).join('')+'</div>';
+  document.body.appendChild(el); document.body.style.overflow = 'hidden'; pushOverlayEntry(ihCloseDom);
+}
+function ihCloseDom(){ const el = document.getElementById('ihScreen'); if(el) el.remove(); releaseScrollLockIfNoModals(); }
+function ihBack(){ ihCloseDom(); popOverlayEntry(ihCloseDom); }
 /* v12, v99: korisničko uputstvo kao u Arhivi: [grupa, [[id, naslov, red…]]]; red „# …“ = podnaslov; id je isti u oba jezika (na njega vodi ⓘ) */
 const GUIDE = { 'sr-RS': [
   ["Osnove", [
-    ["start", "Početni ekran", "Gore levo su knjige (svi projekti), pa naziv i datum otvorenog projekta, npr. „od 13.09.2026“.", "Dodir na naziv ili datum otvara podatke o projektu, gde ih menjaš.", "Gore desno su beležnica i zupčanik za Podešavanja.", "# Kvadrati", "Projekat pravi nov projekat.", "Pretraži nalazi stavke.", "Valuta otvara kurseve.", "Sortiraj menja redosled stavki.", "Račun čita sliku ili PDF računa.", "# Zbir", "Desno je iznos celog projekta. Dugme „ukupno“ pokazuje broj stavki i otvara pregled.", "# Dno ekrana", "„+ Ukucaj ili izgovori“ otvara unos troška, a oblačić pored njega razgovor sa AI.", "# Spisak", "Spisak stoji na poslednjoj unetoj stavci.", "Kad listaš naviše, na kratko se pojavi okrugla strelica: dodir vraća na vrh."],
+    ["start", "Početni ekran", "Gore levo su knjige (svi projekti), pa naziv i datum otvorenog projekta, npr. „od 13.09.2026“.", "Dodir na naziv ili datum otvara podatke o projektu, gde ih menjaš.", "Gore desno su beležnica i zupčanik za Podešavanja.", "# Kvadrati", "Projekat pravi nov projekat.", "Pretraži nalazi stavke.", "Valuta otvara kurseve.", "Sortiraj menja redosled stavki.", "Račun čita sliku ili PDF računa.", "# Zbir", "Desno je iznos celog projekta. Dugme „ukupno“ pokazuje broj stavki i otvara pregled.", "# Dno ekrana", "„+ Ukucaj ili izgovori“ otvara unos troška, a oblačić pored njega razgovor sa AI.", "# Spisak", "Spisak stoji na poslednjoj unetoj stavci.", "Kad listaš naviše, na kratko se pojavi okrugla strelica: dodir vraća na vrh.", "# Kratko uputstvo", "Dugme ⓘ gore desno u svakom prozoru kratko kaže šta se tu radi.", "„Više u uputstvu ›“ na dnu otvara pravo poglavlje, a korak nazad te vraća gde si bio."],
     ["proj", "Projekti", "Knjige gore levo otvaraju sve projekte. Dodir na projekat ga otvara.", "Gore je pretraga po nazivu.", "Nov projekat praviš kvadratom „Projekat“ na početnom ekranu.", "# Izmena", "Dodir na naziv na početnom ekranu otvara podatke otvorenog projekta: naziv i datum.", "Datum koji ne postoji (npr. 32.10.) se ne čuva.", "# Više projekata odjednom", "Dug pritisak na projekat u spisku ga označava. Dodirom dodaješ i druge.", "„izmeni“ menja naziv i datum, kad je označen samo jedan projekat.", "„izvezi“ čuva označene u fajl.", "„obriši“ ih šalje u korpu.", "✕ prekida izbor."],
     ["note", "Beleške", "Beležnica gore desno čuva beleške otvorenog projekta. Broj na njoj kaže koliko ih ima.", "U drugom projektu se ne vide.", "„+ Nova beleška“ upisuje datum i tekst. Tekst možeš i da izgovoriš preko mikrofona na tastaturi.", "Dodir na belešku otvara izmenu, a prevlačenje ulevo je šalje u korpu.", "# Sredi tekst", "„sredi tekst“ šalje tu belešku Gemini-ju, a on doda kvačice i interpunkciju i ispravi greške.", "Pregledaj, pa sačuvaj. Strelica ↶ vraća tvoj tekst.", "Ako je AI promenio neki broj, aplikacija te upozori."],
     ["find", "Pretraga", "Kvadrat „Pretraži“ otvara polje za pretragu.", "Možeš upisati više reči i delove reči, sa kvačicama ili bez njih, npr. „kaf 200“.", "Traži se u opisu, kategoriji, napomeni, plaćanju, iznosu i valuti.", "Dok pretraga traje, umesto „ukupno“ piše „pronađeno“, a iznos je zbir samo pronađenih stavki.", "✕ vraća ceo projekat."],
@@ -5156,7 +5271,7 @@ const GUIDE = { 'sr-RS': [
   ]]
 ], 'en-US': [
   ["Basics", [
-    ["start", "Start screen", "At the top left are the books (all projects), then the name and date of the open project, e.g. “since 13.09.2026”.", "Tapping the name or date opens the project details, where you change them.", "At the top right are the notebook and the gear for Settings.", "# Squares", "Project makes a new project.", "Search finds items.", "Currency opens the rates.", "Sort changes the order of items.", "Receipt reads a photo or PDF of a receipt.", "# Total", "On the right is the amount of the whole project. The “total” button shows the number of items and opens the overview.", "# Bottom of the screen", "“+ Type or dictate” opens expense entry, and the speech bubble next to it opens the AI chat.", "# List", "The list stays at the last item you entered.", "When you scroll up, a round arrow appears briefly: tap it to go to the top."],
+    ["start", "Start screen", "At the top left are the books (all projects), then the name and date of the open project, e.g. “since 13.09.2026”.", "Tapping the name or date opens the project details, where you change them.", "At the top right are the notebook and the gear for Settings.", "# Squares", "Project makes a new project.", "Search finds items.", "Currency opens the rates.", "Sort changes the order of items.", "Receipt reads a photo or PDF of a receipt.", "# Total", "On the right is the amount of the whole project. The “total” button shows the number of items and opens the overview.", "# Bottom of the screen", "“+ Type or dictate” opens expense entry, and the speech bubble next to it opens the AI chat.", "# List", "The list stays at the last item you entered.", "When you scroll up, a round arrow appears briefly: tap it to go to the top.", "# Short guide", "The ⓘ button at the top right of every window briefly says what you can do there.", "“More in the guide ›” at the bottom opens the right chapter, and going back returns you to where you were."],
     ["proj", "Projects", "The books at the top left open all projects. Tapping a project opens it.", "Search by name is at the top.", "Make a new project with the “Project” square on the start screen.", "# Editing", "Tapping the name on the start screen opens the details of the open project: name and date.", "A date that does not exist (e.g. 32.10.) is not saved.", "# Several projects at once", "Long-press a project in the list to select it. Tap others to add them.", "“edit” changes the name and date, when only one is selected.", "“export” saves the selected ones to a file.", "“delete” sends them to the trash.", "✕ ends the selection."],
     ["note", "Notes", "The notebook at the top right keeps notes of the open project. The number on it shows how many there are.", "They are not visible in other projects.", "“+ New note” takes a date and text. You can also dictate the text with the keyboard microphone.", "Tapping a note opens editing, and swiping left sends it to the trash.", "# Tidy up text", "“tidy up text” sends that note to Gemini, which adds punctuation and corrects mistakes.", "Check it, then save. The ↶ arrow brings your text back.", "If AI changed a number, the app warns you."],
     ["find", "Search", "The “Search” square opens the search field.", "You can type several words or parts of words, with or without accents, e.g. “coff 3”.", "It looks in the description, category, note, payment, amount and currency.", "While searching, “found” replaces “total”, and the amount is the sum of the found items only.", "✕ brings back the whole project."],
@@ -5226,7 +5341,7 @@ function openSettingsSub(which){
       '<div class="settings-card">'+
       '<div class="settings-field"><label>'+t('app_language')+'</label><select id="langSelect">'+LANGS.map(l=>'<option value="'+l.code+'" '+(l.code===getAppLanguageSetting()?'selected':'')+'>'+l.label+'</option>').join('')+'</select></div>'+
       '</div>'+
-      '<div class="settings-hint">'+t('lang_hint')+'</div>'+
+      ''+
       '<div class="modal-actions" style="margin-top:16px;"><button class="cancel-btn" onclick="settingsBack()">'+t('cancel')+'</button><button class="create-btn" onclick="saveProjectLanguage()">'+t('save')+'</button></div>';
   } else if(which==='excel'){
     title = t('tile_excel');
@@ -5261,11 +5376,11 @@ function openSettingsSub(which){
   } else if(which==='font'){
     title = t('tile_font');
     body = '<div id="fontOptList">'+fontOptionsHtml()+'</div>'+
-      '<div class="settings-hint">'+t('font_hint')+'</div>';
+      '';
   } else if(which==='theme'){
     title = t('tile_theme');
     body = '<div id="themeOptList">'+themeOptionsHtml()+'</div>'+
-      '<div class="settings-hint">'+t('theme_hint')+'</div>';
+      '';
   } else if(which==='ai'){
     title = t('tile_ai');
     _aiStage = 'main'; _aiStk = []; body = aiSetHtml();
@@ -5282,10 +5397,9 @@ function openSettingsSub(which){
       '<div class="settings-card">'+
       '<div class="settings-field"><label>'+t('tr_days_label')+'</label><input type="text" inputmode="numeric" id="trashDaysInput" value="'+getTrashDays()+'" oninput="saveTrashDays(this.value)"></div>'+
       '</div>'+
-      '<div class="settings-hint">'+t('tr_hint')+'</div>'+
       '<div id="trashList"></div>';
   } else { return; }
-  m.innerHTML = settingsHeader(title, 'settingsBack')+'<div class="set-body">'+body+'</div>'+
+  m.innerHTML = settingsHeader(title, 'settingsBack', { basic:'projd', errlog:'err', guide:'' }[which] ?? which)+'<div class="set-body">'+body+'</div>'+
     (which==='trash' ? '<div class="trash-bar" id="trashBar"><button type="button" class="cancel-btn" id="trashRestoreBtn" onclick="trashRestoreSelected()"></button><button type="button" class="trash-purge" id="trashPurgeBtn" onclick="trashPurgeSelected()"></button></div>' : '');
   if(which==='trash') renderTrashList();
   if(which==='ai') aiWire();
@@ -5439,7 +5553,7 @@ function nbsSlots(){
     const st = ()=>isFlipped(c, b)+'|'+rateBack(c, b, convertRate(c, b)), pre = st();
     nbsRate(c, b).then(x=>{ if(!x || !el.isConnected || baseCurrency()!==b) return;
       if(st()===pre){ el.innerHTML = nbsSlotHtml(c); return; }
-      render(); document.getElementById('curWinBody').innerHTML = currencyWindowBody();   /* v79: tek sad se zna pravi smer */
+      render(); ihRedraw(document.getElementById('curWinBody'), currencyWindowBody());   /* v79: tek sad se zna pravi smer */
     }); });
 }
 async function nbsRate(f, b){
@@ -5534,7 +5648,7 @@ function rateWinFlip(){
 function flipSavedRate(foreign){
   const base = baseCurrency(), r = convertRate(foreign, base); if(!rateBack(foreign, base, r)) return;
   storeRate(foreign, base, 1/r); render();
-  const w = document.getElementById('curWinBody'); if(w) w.innerHTML = currencyWindowBody();
+  const w = document.getElementById('curWinBody'); if(w) ihRedraw(w, currencyWindowBody());
 }
 function rateWinSave(){
   const v = rateWinValue(); if(v===null) return;
@@ -5550,7 +5664,7 @@ function openRateModal(foreign, takeNbs){
   const flip = isFlipped(foreign, base), cur = convertRate(foreign, base);
   _rw = { nbs:undefined, f:foreign, b:base, flip, r:cur, auto: cur===null ? '' : rateFieldText(flip ? 1/cur : cur) };
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal name-win rate-win"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('rate_title')+' '+escapeHtml(foreign.toLowerCase())+'</h2>'+
+  backdrop.innerHTML = '<div class="modal name-win rate-win"><button class="modal-close-x" onclick="closeModal()">✕</button>'+ihB('rate')+'<h2>'+t('rate_title')+' '+escapeHtml(foreign.toLowerCase())+'</h2>'+
     '<div class="field"><label id="rateLabel"></label><textarea inputmode="decimal" id="rateInput" class="one-line" rows="1" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="rateWinExample()" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); rateWinSave(); }">'+_rw.auto+'</textarea></div>'+
     '<button type="button" class="rate-flip" id="rateFlipBtn" onpointerdown="event.preventDefault()" onclick="rateWinFlip()"></button>'+
     '<div class="rate-ex" id="rateEx"></div>'+
@@ -5778,9 +5892,9 @@ function pgDraw(top){
   const y = el.scrollTop, st = pgSt(), l = pgList(), s = zbSum(l); let h = '';
   const srch = searchOpen && searchQuery.trim() ? '<div class="ct-sub pg-sr">'+escapeHtml(t('found_label')+': '+searchQuery.trim())+'</div>' : '';
   h = pgPath.length ? pgDetail(l) : '<section class="pg-tile" data-t="'+st.ek+'">'+pgMain(st.ek, l)+'</section>';
-  el.innerHTML = (pgPath.length ? (pgChk() ? pgCardHead(pgPath.map(z=>z.name).join(' · ')) : settingsHeader(pgPath.map(z=>z.name).join(' · '), 'pgBack')) : pgTop(l))+'<div class="set-body">'+srch+
-    '<button type="button" class="tr2-total pg-tot" data-per="1"><span class="tr2-left"><span class="tr2-proj">'+zbName(zbPeriod)+' ▾</span><span class="tr2-label">'+pgCount(s.n)+'</span></span><span class="tr2-val num">'+fmtAmt(s.sum)+' <span class="cur">'+escapeHtml((displayCurrency()||'').toLowerCase())+'</span></span></button>'+
-    (s.missing.length ? '<button type="button" class="nbs-r" data-rate="'+escapeHtml(s.missing[0])+'">'+missingText(s.missing.length)+'</button>' : '')+h+'</div>';
+  ihRedraw(el, (pgPath.length ? (pgChk() ? pgCardHead(pgPath.map(z=>z.name).join(' · ')) : settingsHeader(pgPath.map(z=>z.name).join(' · '), 'pgBack')) : pgTop(l))+'<div class="set-body">'+srch+
+    '<div class="pg-tw"><button type="button" class="tr2-total pg-tot" data-per="1"><span class="tr2-left"><span class="tr2-proj">'+zbName(zbPeriod)+' ▾</span><span class="tr2-label">'+pgCount(s.n)+'</span></span><span class="tr2-val num">'+fmtAmt(s.sum)+' <span class="cur">'+escapeHtml((displayCurrency()||'').toLowerCase())+'</span></span></button>'+ihB(pgPath.length ? (pgChk() ? 'bank' : 'ovl') : st.ek==='v' ? 'chk' : 'ov')+'</div>'+
+    (s.missing.length ? '<button type="button" class="nbs-r" data-rate="'+escapeHtml(s.missing[0])+'">'+missingText(s.missing.length)+'</button>' : '')+h+'</div>');
   el.scrollTop = top ? 0 : y; sumFit(); selSync(); kpSync();
 }
 const PG_PDF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg>';
@@ -6100,7 +6214,7 @@ function openCategoryTotals(){
 }
 function openCurrencyWindow(){
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal cur-win"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('hd_currency')+'</h2><div id="curWinBody">'+currencyWindowBody()+'</div></div>';
+  backdrop.innerHTML = '<div class="modal cur-win"><button class="modal-close-x" onclick="closeModal()">✕</button>'+ihB('cur')+'<h2>'+t('hd_currency')+'</h2><div id="curWinBody">'+currencyWindowBody()+'</div></div>';
   appendModalBackdrop(backdrop, closeModal);
   backdrop.addEventListener('click',(e)=>{ if(e.target===backdrop) closeModal(); });
 }
@@ -6109,7 +6223,7 @@ function openBaseCurrencyWindow(){
   const list = [];
   [base].concat(CURRENCY_OPTIONS, foreignCurrencies()).forEach(c=>{ if(c && !list.includes(c)) list.push(c); });
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('base_title')+'</h2>'+
+  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button>'+ihB('base')+'<h2>'+t('base_title')+'</h2>'+
     list.map(c=>'<div class="pick-row" onclick="setBaseCurrency(\''+c+'\'); openCurrencyWindow();"><span>'+c.toLowerCase()+'</span><span class="ok">'+(c===base?'✓':'')+'</span></div>').join('')+
     '</div>';
   appendModalBackdrop(backdrop, closeModal);
@@ -6118,7 +6232,7 @@ function openBaseCurrencyWindow(){
 function openSortWindow(){
   const opts = [['datum','sort_by_date'],['kategorija','sort_by_category'],['naziv','sort_by_name']];
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop small-modal'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button><h2>'+t('hd_sort')+'</h2>'+
+  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button>'+ihB('sort')+'<h2>'+t('hd_sort')+'</h2>'+
     opts.map(o=>'<div class="pick-row" onclick="closeModal(); setViewMode(\''+o[0]+'\');"><span>'+t(o[1])+'</span><span class="ok">'+(viewMode===o[0]?'✓':'')+'</span></div>').join('')+
     '</div>';
   appendModalBackdrop(backdrop, closeModal);
@@ -6131,7 +6245,7 @@ function openEditEntry(id, nov){   /* v83: nov = predlog troška iz izvoda (id '
   const parts = e.datum.split('-'); const y=parts[0], m=parts[1], d=parts[2];
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop ed-backdrop'; backdrop.id='modalBackdrop';
   /* v6: naslov (↶ ↷ ✕) i red dugmadi stoje stalno; između njih se pomeraju samo polja (i kad je tastatura otvorena) */
-  backdrop.innerHTML = '<div class="modal ed-modal"><div class="ed-head"><h2>'+t(nov ? 'iz_new' : 'edit_entry_title')+'</h2>'+
+  backdrop.innerHTML = '<div class="modal ed-modal"><div class="ed-head"><h2>'+t(nov ? 'iz_new' : 'edit_entry_title')+'</h2>'+ihB('edit')+
     '<button type="button" class="ur-btn" id="edUndo" disabled title="'+t('undo')+'">'+ICONS.undo+'</button><button type="button" class="ur-btn" id="edRedo" disabled title="'+t('redo')+'">'+ICONS.redo+'</button>'+
     '<button type="button" class="ur-btn ed-x" onclick="closeModal()" title="'+t('cancel')+'">'+ICONS.close+'</button></div>'+
     '<div class="ed-body ed-frm" data-chain>'+
@@ -6383,7 +6497,7 @@ function openExcelImportChoice(items, sourceName){
   pendingExcelImportItems = items;
   pendingExcelImportSourceName = sourceName;
   const backdrop=document.createElement('div'); backdrop.className='modal-backdrop'; backdrop.id='modalBackdrop';
-  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button>'+
+  backdrop.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="closeModal()">✕</button>'+ihB('xli')+
     '<h2 style="margin-bottom:4px;">'+t('excel_import_found_title')+' '+items.length+' '+t('excel_import_found_items')+'</h2>'+
     '<div class="attach-options">'+
     '<button class="attach-opt" onclick="importExcelIntoCurrent()"><span class="attach-icon">📥</span><span>'+t('excel_import_into_current')+'</span></button>'+
