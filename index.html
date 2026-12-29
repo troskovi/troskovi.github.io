@@ -667,7 +667,11 @@ input.pre-sel::placeholder, textarea.pre-sel::placeholder{ color:var(--text); op
 .ih-b svg{ width:20px; height:20px; } .ih-b.on{ background:var(--hd-acc, var(--blue-deep)); color:var(--bg); }
 .ih-b::after{ content:""; position:absolute; inset:-8px -5px; }   /* veće mesto za prst */
 .modal-close-x ~ .ih-b{ right:56px; } .modal:has(> .modal-close-x ~ .ih-b) > h2{ padding-right:78px; }
-:is(.set-header, .ed-head, .chat-header, .pg-tw) .ih-b{ position:relative; top:auto; right:auto; }
+:is(.set-header, .ed-head, .chat-header, .pg-tw, .kp-h, .ed-bh) .ih-b{ position:relative; top:auto; right:auto; }
+:is(.kp-h, .ed-bh) .ih-b{ width:30px; height:30px; border:1.5px solid var(--hd-acc, var(--blue-deep)); border-radius:50%; color:var(--hd-acc, var(--blue-deep)); margin-right:4px; } :is(.kp-h, .ed-bh) .ih-b.on{ background:var(--hd-acc, var(--blue-deep)); color:var(--bg); }
+.kp .ih-x{ margin:2px 0 10px; } .ed-box > div > .ih-x{ margin:8px 8px 0; }
+.mi-ih{ display:none; top:auto; right:10px; bottom:10px; z-index:3; } body.mi-open:not(.mi-rest) .entry-row-input:focus-within #manualInput:placeholder-shown ~ .mi-ih{ display:flex; }
+.modal > .ih-x[data-k="add"]{ border:none; background:none; padding:0; margin:0; }
 .set-header .ih-b{ width:34px; height:34px; margin:0 6px 0 8px; }
 .pg-tw{ display:flex; align-items:center; gap:10px; margin:0 0 8px; } html[data-theme] .pg-tw .tr2-total.pg-tot{ margin:0; flex:1 1 0; min-width:0; width:auto; } .pg-tw .ih-b{ width:34px; height:34px; }
 .ih-x{ flex:none; box-sizing:border-box; border:1px solid var(--line); border-radius:14px; background:var(--bg-card); padding:12px 14px 8px; margin:0 0 10px; text-align:left; }
@@ -1280,7 +1284,7 @@ const I18N = {
     ai_action_confirm: 'potvrdi',
     ai_action_cancel: 'odbaci',
     ai_action_applied: 'gotovo - izmene su sačuvane.',
-    guide_tile: 'uputstvo', guide_sub: 'kako se koristi aplikacija', ih_a: 'kratko uputstvo', ih_more: 'Više u uputstvu', guide_ph: 'pretraži uputstvo...', guide_none: 'Nijedno poglavlje ne sadrži te reči.',
+    guide_tile: 'uputstvo', guide_sub: 'kako se koristi aplikacija', ih_a: 'kratko uputstvo', ih_add: 'kako se upisuje trošak', ih_more: 'Više u uputstvu', guide_ph: 'pretraži uputstvo...', guide_none: 'Nijedno poglavlje ne sadrži te reči.',
     settings_title: 'podešavanja', grp_project: 'ovaj projekat', grp_app: 'aplikacija · svi projekti',
     excel_bad_dates: 'Stavke sa neispravnim datumom ({n}) dobile su današnji datum.',
     hd_since: 'od', date_invalid: 'Uneti datum ne postoji', proj_date: 'datum projekta', note_proj_edited: 'Izmenjeno:',
@@ -1458,7 +1462,7 @@ const I18N = {
     ai_action_confirm: 'confirm',
     ai_action_cancel: 'dismiss',
     ai_action_applied: 'done - changes saved.',
-    guide_tile: 'user guide', guide_sub: 'how to use the app', ih_a: 'short guide', ih_more: 'More in the guide', guide_ph: 'search the guide...', guide_none: 'No chapter contains these words.',
+    guide_tile: 'user guide', guide_sub: 'how to use the app', ih_a: 'short guide', ih_add: 'how to enter an expense', ih_more: 'More in the guide', guide_ph: 'search the guide...', guide_none: 'No chapter contains these words.',
     settings_title: 'settings', grp_project: 'this project', grp_app: 'app · all projects',
     excel_bad_dates: 'Items with an invalid date ({n}) got today’s date.',
     hd_since: 'since', date_invalid: 'The entered date does not exist', proj_date: 'project date', note_proj_edited: 'Edited:',
@@ -1873,12 +1877,12 @@ function catFormHtml(cur){
   const all = catList(), l = all.slice(0,8), c = catFind(cur, all) || {name:cur, color:''};
   if(!catFind(cur, l)) l.push(c);
   const f = foldDiacritics(cur);
-  return edBoxHead(t('category'), 'openCatForm', t('kt_new'))+'<div class="np-wrap">'+
+  return edBoxHead(t('category'), 'openCatForm', t('kt_new'), 'edcat')+'<div class="np-wrap">'+
     l.map(x=>'<button type="button" class="np-chip'+(foldDiacritics(x.name)===f?' on':'')+(x.color?'':' nc')+'" style="--c:'+catC(x)+'" data-cat="'+escapeHtml(x.name)+'" onmousedown="event.preventDefault()" onclick="catFormSet(this.dataset.cat)"><i class="np-dot"></i>'+escapeHtml(nV(x.name))+'</button>').join('')+'</div>';
 }
 function catFormSync(){
   const el = document.getElementById('editKategorija'), w = document.getElementById('editCat');
-  if(el && w) w.innerHTML = catFormHtml(el.value);
+  if(el && w) ihRedraw(w, catFormHtml(el.value));
 }
 function catFormSet(name){
   const el = document.getElementById('editKategorija'); if(!el) return;
@@ -2111,7 +2115,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 99; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 100; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -3625,7 +3629,7 @@ function selSync(){   /* i posle svakog crtanja spiska: skriveni i obrisani tro�
   _sel.forEach(id=>{ if(!entRow(id)) _sel.delete(id); }); if(!_sel.size){ selEnd(); return; }
   document.body.classList.add('ent-sel'); document.querySelectorAll('tr.ent-on').forEach(x=>x.classList.remove('ent-on')); _sel.forEach(id=>entRow(id).classList.add('ent-on'));
   const q = (k, tx)=>'<button type="button" class="'+k+'" data-s="'+k+'"><i><svg viewBox="0 0 24 24">'+SEL_ICO[k]+'</svg></i>'+tx+'</button>';
-  b.innerHTML = '<div class="kp-h"><span><b>'+t('sel_n')+': '+_sel.size+'</b></span><button type="button" data-s="x" aria-label="'+t('cancel')+'">✕</button></div><div class="sel-g">'+(_sel.size===1 ? q('ed', t('sel_ed')) : '')+q('c', t('sel_cat'))+q('p', t('sel_pay'))+q('del', t('sw_delete'))+'</div>';
+  ihRedraw(b, '<div class="kp-h"><span><b>'+t('sel_n')+': '+_sel.size+'</b></span>'+ihB('many')+'<button type="button" data-s="x" aria-label="'+t('cancel')+'">✕</button></div><div class="sel-g">'+(_sel.size===1 ? q('ed', t('sel_ed')) : '')+q('c', t('sel_cat'))+q('p', t('sel_pay'))+q('del', t('sw_delete'))+'</div>');
 }
 function selClick(ev){
   const b = ev.target.closest('button'), k = b && b.dataset.s, ids = [..._sel]; if(!k) return;
@@ -3640,7 +3644,7 @@ function selClick(ev){
   });
 }
 document.addEventListener('click', (ev)=>{
-  if(!_sel.size || !ev.target.closest || ev.target.closest('#selBar, .kp-back, .modal-backdrop, #noteTop')) return;
+  if(!_sel.size || !ev.target.closest || ev.target.closest('#selBar, .kp-back, .modal-backdrop, #ihScreen, #noteTop')) return;
   ev.stopImmediatePropagation(); ev.preventDefault();
   const tr = ev.target.closest('.entries-table tr:is([id^="entry-"], [data-e])'); if(!tr) return selEnd();
   const id = entId(tr); if(_sel.has(id)) _sel.delete(id); else _sel.add(id); selSync();
@@ -3764,17 +3768,17 @@ function deletePay(id){
   });
 }
 /* izmena stavke: dodir na izabrani način ga skida (→ neoznačeno) */
-function edBoxHead(name, fn, add){ const b = (c, v, l, x)=>'<button type="button" class="'+c+'" onmousedown="event.preventDefault()" onclick="'+fn+'('+v+')" aria-label="'+l+'">'+x+'</button>'; return '<div class="ed-bh"><label>'+name+'</label>'+b('np-add','true',add,'+')+b('kt-all','false',name+': '+t('kt_all'),'✎')+'</div>'; }
+function edBoxHead(name, fn, add, ih){ const b = (c, v, l, x)=>'<button type="button" class="'+c+'" onmousedown="event.preventDefault()" onclick="'+fn+'('+v+')" aria-label="'+l+'">'+x+'</button>'; return '<div class="ed-bh"><label>'+name+'</label>'+ihB(ih)+b('np-add','true',add,'+')+b('kt-all','false',name+': '+t('kt_all'),'✎')+'</div>'; }
 function payFieldHtml(cur){
   const c = payById(cur);
   return '<div class="field ed-box"><input type="hidden" id="editPlacanje" value="'+(c?c.id:'')+'"><div id="editPay">'+payFormHtml(c?c.id:'')+'</div></div>';
 }
 function payFormHtml(cur){   /* isto kao kategorija: naslov sa „+“ i „✎“, pa izbor */
   const l = payList(), c = payById(cur); if(c && c.del) l.push(c);
-  return edBoxHead(t('np_label'), 'openPayForm', t('np_new'))+'<div class="np-wrap">'+l.map(m=>payChip(m, m.id===cur, 'payEditPick')).join('')+'</div>';
+  return edBoxHead(t('np_label'), 'openPayForm', t('np_new'), 'edpay')+'<div class="np-wrap">'+l.map(m=>payChip(m, m.id===cur, 'payEditPick')).join('')+'</div>';
 }
 function openPayForm(isNew){ if(document.activeElement) document.activeElement.blur(); if(isNew) openPayWindow(); else openPayPick('form'); }
-function payFormSync(){ const el = document.getElementById('editPlacanje'), w = document.getElementById('editPay'); if(el && w) w.innerHTML = payFormHtml(el.value); }
+function payFormSync(){ const el = document.getElementById('editPlacanje'), w = document.getElementById('editPay'); if(el && w) ihRedraw(w, payFormHtml(el.value)); }
 function payEditSync(){ payFormSync(); }
 function payEditPick(id){
   const el = document.getElementById('editPlacanje'); if(!el) return;
@@ -3828,13 +3832,14 @@ function kpSync(){   /* i posle svakog crtanja spiska */
   const b = document.querySelector('#kpBack .kp'); if(!b || !_kp) return;
   const l = entries.filter(x=>_kp.ids.includes(x.id)), e = l[0]; if(!e){ kpClose(); return; }
   const chip = (v, name, col, on, no)=>'<button type="button" class="np-chip'+(on?' on':'')+'" style="--c:'+col+'" data-v="'+escapeHtml(v)+'"><i class="np-dot'+(no?' no':'')+'"></i>'+escapeHtml(nV(name))+'</button>', isc = c=>l.every(x=>foldDiacritics(catOf(x))===foldDiacritics(c.name)), isp = id=>l.every(x=>(payById(x.placanje) ? x.placanje : '')===id), p = payById(e.placanje);
-  b.innerHTML = '<div class="kp-h"><span><b>'+t(_kp.w==='c' ? 'kt_t' : 'np_label')+'</b> · '+(l.length>1 ? t('sel_n')+': '+l.length : escapeHtml(e.opis))+'</span><button type="button" data-x="1" aria-label="'+t('cancel')+'">✕</button></div><div class="np-wrap">'+
+  ihRedraw(b, '<div class="kp-h"><span><b>'+t(_kp.w==='c' ? 'kt_t' : 'np_label')+'</b> · '+(l.length>1 ? t('sel_n')+': '+l.length : escapeHtml(e.opis))+'</span>'+ihB(_kp.w==='c' ? 'kpc' : 'kpp')+'<button type="button" data-x="1" aria-label="'+t('cancel')+'">✕</button></div><div class="np-wrap">'+
     (_kp.w==='c' ? catList().map(c=>chip(c.name, c.name, catC(c), isc(c))).join('') : payList().concat(p && p.del && l.length===1 ? [p] : []).map(m=>chip(m.id, m.name, payC(m), isp(m.id))).join('')+chip('', t('k_none'), 'transparent', isp(''), true))+
-    '<button type="button" class="np-chip np-add" data-n="1" aria-label="'+t(_kp.w==='c' ? 'kt_new' : 'np_new')+'">+</button>'+(l.length===1 ? '<button type="button" class="np-chip" data-m="1">✎ '+t('kt_all')+'</button>' : '')+'</div>';
+    '<button type="button" class="np-chip np-add" data-n="1" aria-label="'+t(_kp.w==='c' ? 'kt_new' : 'np_new')+'">+</button>'+(l.length===1 ? '<button type="button" class="np-chip" data-m="1">✎ '+t('kt_all')+'</button>' : '')+'</div>');
   document.querySelectorAll('.col-k.on').forEach(x=>x.classList.remove('on')); const c = kpCell(); if(c) c.classList.add('on');
 }
 function kpClick(ev){
   const b = ev.target.closest('button'); if(!b){ if(!ev.target.closest('.kp')) kpClose(); return; }
+  if(b.closest('.ih-x') || b.dataset.ih) return;
   const d = b.dataset; if(!_kp) return; const id = _kp.ids[0];
   if(d.x) return kpClose();
   _catCtx = id;
@@ -3951,7 +3956,7 @@ function render(){
     (selectedPhoto ? ('<div class="photo-preview-row"><img src="'+selectedPhoto.dataUrl+'"><span class="pp-name">'+t('photo_selected')+': '+escapeHtml(selectedPhoto.name)+'</span><button class="pp-remove" onclick="clearSelectedPhoto()">✕ '+t('remove_photo')+'</button></div>') : '')+
     '<div class="entry-row entry-row-input">'+
     '<div class="entry-input-wrap">'+
-    '<textarea id="manualInput" rows="1" enterkeyhint="send" placeholder="'+t('manual_input_placeholder')+'" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitManualText(); }"></textarea>'+
+    '<textarea id="manualInput" rows="1" enterkeyhint="send" placeholder="'+t('manual_input_placeholder')+'" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitManualText(); }"></textarea><button type="button" class="ih-b mi-ih" aria-label="'+t('ih_a')+'" onmousedown="event.preventDefault()" onclick="ihAdd()">'+IH_SVG+'</button>'+
     '</div></div>'+
     payBarHtml()+   /* između polja i Pošalji: vidi se i dok je polje rašireno */
     '<div class="entry-row entry-row-actions">'+
@@ -4940,7 +4945,7 @@ document.addEventListener('pointerdown', (e)=>{
     return;
   }
   if(document.activeElement!==inp) return;
-  if(e.target.closest && e.target.closest('.bottom-bar .send-btn, .np-bar, #noteTop')) return;   /* v48: dodir na obaveštenje ne zatvara polje */
+  if(e.target.closest && e.target.closest('.bottom-bar .send-btn, .np-bar, .mi-ih, #noteTop')) return;   /* v48: dodir na obaveštenje ne zatvara polje */
   inp.blur();
 }, true);
 window.addEventListener('resize', ()=>{
@@ -5134,7 +5139,7 @@ function renderSettingsTiles(){
    otvara poglavlje IH_CH[ključ] iz GUIDE preko svega; nazad vraća tačno ovde. Red „Naziv — opis“ = podebljan naziv; „@x“ = t('x').
    Nov prozor ili ekran = ihB u zaglavlju + red ovde (sr i en).
    ===================================================================== */
-const IH_CH = {"cur": "rate", "rate": "rate", "base": "base", "sort": "sort", "rec": "rec", "newp": "proj", "proj": "proj", "projd": "proj", "set": "look", "lang": "look", "theme": "look", "font": "look", "trash": "trash", "excel": "excel", "xli": "excel", "backup": "backup", "ai": "key", "err": "ver", "note": "note", "noted": "note", "edit": "edit", "cat": "cat", "cated": "cat", "pay": "pays", "payed": "pays", "paym": "pays", "queue": "off", "ov": "ov", "ovl": "ov", "chk": "chk", "bank": "bank", "chat": "chat"};
+const IH_CH = {"cur": "rate", "rate": "rate", "base": "base", "sort": "sort", "rec": "rec", "newp": "proj", "proj": "proj", "projd": "proj", "set": "look", "lang": "look", "theme": "look", "font": "look", "trash": "trash", "excel": "excel", "xli": "excel", "backup": "backup", "ai": "key", "err": "ver", "note": "note", "noted": "note", "edit": "edit", "cat": "cat", "cated": "cat", "pay": "pays", "payed": "pays", "paym": "pays", "queue": "off", "ov": "ov", "ovl": "ov", "chk": "chk", "bank": "bank", "chat": "chat", "kpc": "cat", "kpp": "pays", "many": "many", "edpay": "pays", "edcat": "cat", "add": "add"};
 const IH = { 'sr-RS': {
   cur: ["Obračun u — valuta u kojoj su svi zbirovi.", "Kurs — jedan za ceo projekat. Dodir na njega ga menja.", "uzmi › — nudi srednji kurs NBS za dan poslednjeg troška.", "Zlatni okvir — toj valuti nedostaje kurs."],
   rate: ["Upiši samo broj, npr. 118. Važi za ceo projekat.", "Ispod se vidi tvoja poslednja stavka po tom kursu.", "srednji kurs NBS — dodir ga upisuje u polje, a važi tek kad sačuvaš."],
@@ -5167,7 +5172,13 @@ const IH = { 'sr-RS': {
   ovl: ["Dodir na stavku — otvara izmenu.", "Dug pritisak — označava više troškova odjednom.", "⇅ — menja redosled."],
   chk: ["Ovde su stavke kojima nedostaje plaćanje ili kurs, mogući duplikati i one koje čekaju obradu.", "Dodir na red — otvara te stavke."],
   bank: ["PDF — izaberi izvod banke, a aplikacija štiklira troškove koje nađe.", "Gemini — uključi samo ako telefon ne prepozna izvod.", "provera — ručno štikliraš troškove iz izvoda.", "Crveno — banka ima, ti nemaš.", "Ljubičasto — upisano pod drugim plaćanjem.", "Žuto — iznos je malo drugačiji."],
-  chat: ["Pitaj bilo šta o troškovima ovog projekta, ili dodirni gotovo pitanje.", "Za ostale napiši „u svim projektima“.", "Izmenu koju AI predloži moraš da potvrdiš."]
+  chat: ["Pitaj bilo šta o troškovima ovog projekta, ili dodirni gotovo pitanje.", "Za ostale napiši „u svim projektima“.", "Izmenu koju AI predloži moraš da potvrdiš."],
+  kpc: ["Dodir na naziv — menja kategoriju ovog troška.", "+ — dodaje novu kategoriju.", "✎ Izmeni — spisak svih: menja naziv i boju ili briše."],
+  kpp: ["Dodir na karticu — menja plaćanje ovog troška.", "Nema — uklanja plaćanje.", "+ — dodaje nov način plaćanja.", "✎ Izmeni — spisak svih: menja naziv i boju ili briše."],
+  many: ["Dodir na druge troškove — označava i njih.", "Kategorija i Plaćanje — menjaju sve označene odjednom.", "Izbriši — šalje ih u korpu.", "Izmeni — vidi se samo kad je označen jedan."],
+  edpay: ["Dodir na karticu — bira plaćanje. Dodir na izabranu ga uklanja.", "+ — dodaje nov način plaćanja.", "✎ — spisak svih: menja naziv i boju ili briše."],
+  edcat: ["Dodir na naziv — bira kategoriju.", "+ — dodaje novu kategoriju.", "✎ — spisak svih: menja naziv i boju ili briše."],
+  add: ["Jedan trošak — „kafa 300 dinara“.", "Više troškova — „gorivo 6200 i parking 900“.", "dalje — kad diktiraš, počinje sledeći trošak.", "napomena — što kažeš posle te reči ide u napomenu.", "Datum — „juče“ ili „10. oktobra“. Bez toga je današnji.", "Plaćanje — dodirni karticu ispod polja ili je izgovori."]
 }, 'en-US': {
   cur: ["Totals in — the currency of all totals.", "Rate — one for the whole project. Tap it to change it.", "use › — offers the NBS middle rate for the day of the last expense.", "Gold frame — that currency has no rate."],
   rate: ["Enter just the number, e.g. 118. It applies to the whole project.", "Below is your latest item at that rate.", "NBS middle rate — a tap puts it in the field; it applies only after you save."],
@@ -5200,19 +5211,27 @@ const IH = { 'sr-RS': {
   ovl: ["Tap an item — opens editing.", "Long press — selects several expenses at once.", "⇅ — changes the order."],
   chk: ["Here are items without a payment or rate, possible duplicates and those waiting to be processed.", "Tap a row — opens those items."],
   bank: ["PDF — choose the bank statement and the app checks the expenses it finds.", "Gemini — turn it on only if the phone does not recognize the statement.", "check — you check the expenses from the statement by hand.", "Red — the bank has it, you do not.", "Purple — entered under another payment.", "Yellow — the amount is slightly different."],
-  chat: ["Ask anything about the expenses of this project, or tap a ready question.", "For the others write “all projects”.", "You must confirm any change AI suggests."]
+  chat: ["Ask anything about the expenses of this project, or tap a ready question.", "For the others write “all projects”.", "You must confirm any change AI suggests."],
+  kpc: ["Tap a name — changes the category of this expense.", "+ — adds a new category.", "✎ Edit — the full list: change the name and colour or delete."],
+  kpp: ["Tap a card — changes the payment of this expense.", "None — removes the payment.", "+ — adds a new payment method.", "✎ Edit — the full list: change the name and colour or delete."],
+  many: ["Tap other expenses — selects them too.", "Category and Payment — change all selected at once.", "Delete — sends them to the trash.", "Edit — shown only when one is selected."],
+  edpay: ["Tap a card — chooses the payment. Tapping the chosen one removes it.", "+ — adds a new payment method.", "✎ — the full list: change the name and colour or delete."],
+  edcat: ["Tap a name — chooses the category.", "+ — adds a new category.", "✎ — the full list: change the name and colour or delete."],
+  add: ["One expense — “coffee 3 euros”.", "Several expenses — “fuel 60 and parking 9”.", "next — when dictating, starts the next expense.", "note — what you say after that word goes into the note.", "Date — “yesterday” or “October 10”. Without it, it is today.", "Payment — tap a card below the field or say it."]
 } };
 const IH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="10.8" x2="12" y2="17.4"/><circle cx="12" cy="6.7" r=".7" fill="currentColor"/></svg>';
 function ihB(k){ return '<button type="button" class="ih-b" data-ih="'+k+'" aria-expanded="false" aria-label="'+t('ih_a')+'" onclick="ihTap(this)">'+IH_SVG+'</button>'; }
 function ihLine(x){ if(x[0]==='@') return '<p>'+escapeHtml(t(x.slice(1)))+'</p>'; const i = x.indexOf(' — '); return '<p>'+(i>0 ? '<b>'+escapeHtml(x.slice(0, i)).replace(/ ›/g, '\u00a0›')+'</b>'+escapeHtml(x.slice(i)) : escapeHtml(x))+'</p>'; }
+function ihHtml(k){ return (IH[resolveAppLanguage()]||IH['sr-RS'])[k].map(ihLine).join('')+'<button type="button" class="ih-m" onclick="ihOpen(\''+IH_CH[k]+'\')">'+t('ih_more')+'\u00a0›</button>'; }
+/* v100: ⓘ u praznom polju za unos: poseban prozor, jer uz tastaturu nema mesta; unos ostaje otvoren (_miBar) */
+function ihAdd(){ payModal(t('ih_add'), '<div class="ih-x" data-k="add">'+ihHtml('add')+'</div>'); }
 function ihTap(b, keep){
-  const root = b.closest('.modal, .pg-screen, .chat-overlay'), old = root.querySelector('.ih-x'), on = !old; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on);
+  const k = b.dataset.ih, root = b.closest('.ed-box, .kp, .modal, .pg-screen, .chat-overlay'), old = root.querySelector('.ih-x[data-k="'+k+'"]'), on = !old; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on);
   if(old){ old.remove(); return; }
   if(!keep && document.activeElement && document.activeElement!==b) document.activeElement.blur();   /* tastatura se skloni da ima mesta za čitanje */
-  const k = b.dataset.ih, x = document.createElement('div'); x.className = 'ih-x'; x.dataset.k = k;
-  x.innerHTML = (IH[resolveAppLanguage()]||IH['sr-RS'])[k].map(ihLine).join('')+'<button type="button" class="ih-m" onclick="ihOpen(\''+IH_CH[k]+'\')">'+t('ih_more')+'\u00a0›</button>';
+  const x = document.createElement('div'); x.className = 'ih-x'; x.dataset.k = k; x.innerHTML = ihHtml(k);
   const cw = root.querySelector('#curWinBody'), ed = root.querySelector('.ed-body');
-  if(cw) cw.prepend(x); else if(ed) ed.prepend(x); else (b.closest('.pj-top, .set-header, .chat-header, .pg-tw') || root.querySelector('h2')).after(x);
+  if(cw) cw.prepend(x); else if(ed) ed.prepend(x); else (b.closest('.pj-top, .set-header, .chat-header, .pg-tw, .kp-h, .ed-bh') || root.querySelector('h2')).after(x);
   if(!keep) (cw || ed || root).scrollTop = 0;
   if(root.matches('.name-win, .kb-win') && !root._ihF){ root._ihF = true; root.addEventListener('focusin', e=>{ if(e.target.matches('input, textarea')) setTimeout(()=>{ const q = root.querySelector('.ih-b'); if(q && root.querySelector('.ih-x') && root.contains(document.activeElement)) ihTap(q, true); }, 120); }); }   /* tek posle dodira: prozor koji se skupi usred dodira bi se zatvorio */
 }
@@ -5230,7 +5249,7 @@ function ihBack(){ ihCloseDom(); popOverlayEntry(ihCloseDom); }
 /* v12, v99: korisničko uputstvo kao u Arhivi: [grupa, [[id, naslov, red…]]]; red „# …“ = podnaslov; id je isti u oba jezika (na njega vodi ⓘ) */
 const GUIDE = { 'sr-RS': [
   ["Osnove", [
-    ["start", "Početni ekran", "Gore levo su knjige (svi projekti), pa naziv i datum otvorenog projekta, npr. „od 13.09.2026“.", "Dodir na naziv ili datum otvara podatke o projektu, gde ih menjaš.", "Gore desno su beležnica i zupčanik za Podešavanja.", "# Kvadrati", "Projekat pravi nov projekat.", "Pretraži nalazi stavke.", "Valuta otvara kurseve.", "Sortiraj menja redosled stavki.", "Račun čita sliku ili PDF računa.", "# Zbir", "Desno je iznos celog projekta. Dugme „ukupno“ pokazuje broj stavki i otvara pregled.", "# Dno ekrana", "„+ Ukucaj ili izgovori“ otvara unos troška, a oblačić pored njega razgovor sa AI.", "# Spisak", "Spisak stoji na poslednjoj unetoj stavci.", "Kad listaš naviše, na kratko se pojavi okrugla strelica: dodir vraća na vrh.", "# Kratko uputstvo", "Dugme ⓘ gore desno u svakom prozoru kratko kaže šta se tu radi.", "„Više u uputstvu ›“ na dnu otvara pravo poglavlje, a korak nazad te vraća gde si bio."],
+    ["start", "Početni ekran", "Gore levo su knjige (svi projekti), pa naziv i datum otvorenog projekta, npr. „od 13.09.2026“.", "Dodir na naziv ili datum otvara podatke o projektu, gde ih menjaš.", "Gore desno su beležnica i zupčanik za Podešavanja.", "# Kvadrati", "Projekat pravi nov projekat.", "Pretraži nalazi stavke.", "Valuta otvara kurseve.", "Sortiraj menja redosled stavki.", "Račun čita sliku ili PDF računa.", "# Zbir", "Desno je iznos celog projekta. Dugme „ukupno“ pokazuje broj stavki i otvara pregled.", "# Dno ekrana", "„+ Ukucaj ili izgovori“ otvara unos troška, a oblačić pored njega razgovor sa AI.", "# Spisak", "Spisak stoji na poslednjoj unetoj stavci.", "Kad listaš naviše, na kratko se pojavi okrugla strelica: dodir vraća na vrh.", "# Kratko uputstvo", "Dugme ⓘ gore desno u svakom prozoru kratko kaže šta se tu radi.", "Pri unosu troška ⓘ je dole desno u praznom polju.", "„Više u uputstvu ›“ na dnu otvara pravo poglavlje, a korak nazad te vraća gde si bio."],
     ["proj", "Projekti", "Knjige gore levo otvaraju sve projekte. Dodir na projekat ga otvara.", "Gore je pretraga po nazivu.", "Nov projekat praviš kvadratom „Projekat“ na početnom ekranu.", "# Izmena", "Dodir na naziv na početnom ekranu otvara podatke otvorenog projekta: naziv i datum.", "Datum koji ne postoji (npr. 32.10.) se ne čuva.", "# Više projekata odjednom", "Dug pritisak na projekat u spisku ga označava. Dodirom dodaješ i druge.", "„izmeni“ menja naziv i datum, kad je označen samo jedan projekat.", "„izvezi“ čuva označene u fajl.", "„obriši“ ih šalje u korpu.", "✕ prekida izbor."],
     ["note", "Beleške", "Beležnica gore desno čuva beleške otvorenog projekta. Broj na njoj kaže koliko ih ima.", "U drugom projektu se ne vide.", "„+ Nova beleška“ upisuje datum i tekst. Tekst možeš i da izgovoriš preko mikrofona na tastaturi.", "Dodir na belešku otvara izmenu, a prevlačenje ulevo je šalje u korpu.", "# Sredi tekst", "„sredi tekst“ šalje tu belešku Gemini-ju, a on doda kvačice i interpunkciju i ispravi greške.", "Pregledaj, pa sačuvaj. Strelica ↶ vraća tvoj tekst.", "Ako je AI promenio neki broj, aplikacija te upozori."],
     ["find", "Pretraga", "Kvadrat „Pretraži“ otvara polje za pretragu.", "Možeš upisati više reči i delove reči, sa kvačicama ili bez njih, npr. „kaf 200“.", "Traži se u opisu, kategoriji, napomeni, plaćanju, iznosu i valuti.", "Dok pretraga traje, umesto „ukupno“ piše „pronađeno“, a iznos je zbir samo pronađenih stavki.", "✕ vraća ceo projekat."],
@@ -5271,7 +5290,7 @@ const GUIDE = { 'sr-RS': [
   ]]
 ], 'en-US': [
   ["Basics", [
-    ["start", "Start screen", "At the top left are the books (all projects), then the name and date of the open project, e.g. “since 13.09.2026”.", "Tapping the name or date opens the project details, where you change them.", "At the top right are the notebook and the gear for Settings.", "# Squares", "Project makes a new project.", "Search finds items.", "Currency opens the rates.", "Sort changes the order of items.", "Receipt reads a photo or PDF of a receipt.", "# Total", "On the right is the amount of the whole project. The “total” button shows the number of items and opens the overview.", "# Bottom of the screen", "“+ Type or dictate” opens expense entry, and the speech bubble next to it opens the AI chat.", "# List", "The list stays at the last item you entered.", "When you scroll up, a round arrow appears briefly: tap it to go to the top.", "# Short guide", "The ⓘ button at the top right of every window briefly says what you can do there.", "“More in the guide ›” at the bottom opens the right chapter, and going back returns you to where you were."],
+    ["start", "Start screen", "At the top left are the books (all projects), then the name and date of the open project, e.g. “since 13.09.2026”.", "Tapping the name or date opens the project details, where you change them.", "At the top right are the notebook and the gear for Settings.", "# Squares", "Project makes a new project.", "Search finds items.", "Currency opens the rates.", "Sort changes the order of items.", "Receipt reads a photo or PDF of a receipt.", "# Total", "On the right is the amount of the whole project. The “total” button shows the number of items and opens the overview.", "# Bottom of the screen", "“+ Type or dictate” opens expense entry, and the speech bubble next to it opens the AI chat.", "# List", "The list stays at the last item you entered.", "When you scroll up, a round arrow appears briefly: tap it to go to the top.", "# Short guide", "The ⓘ button at the top right of every window briefly says what you can do there.", "When adding an expense, ⓘ is at the bottom right of the empty field.", "“More in the guide ›” at the bottom opens the right chapter, and going back returns you to where you were."],
     ["proj", "Projects", "The books at the top left open all projects. Tapping a project opens it.", "Search by name is at the top.", "Make a new project with the “Project” square on the start screen.", "# Editing", "Tapping the name on the start screen opens the details of the open project: name and date.", "A date that does not exist (e.g. 32.10.) is not saved.", "# Several projects at once", "Long-press a project in the list to select it. Tap others to add them.", "“edit” changes the name and date, when only one is selected.", "“export” saves the selected ones to a file.", "“delete” sends them to the trash.", "✕ ends the selection."],
     ["note", "Notes", "The notebook at the top right keeps notes of the open project. The number on it shows how many there are.", "They are not visible in other projects.", "“+ New note” takes a date and text. You can also dictate the text with the keyboard microphone.", "Tapping a note opens editing, and swiping left sends it to the trash.", "# Tidy up text", "“tidy up text” sends that note to Gemini, which adds punctuation and corrects mistakes.", "Check it, then save. The ↶ arrow brings your text back.", "If AI changed a number, the app warns you."],
     ["find", "Search", "The “Search” square opens the search field.", "You can type several words or parts of words, with or without accents, e.g. “coff 3”.", "It looks in the description, category, note, payment, amount and currency.", "While searching, “found” replaces “total”, and the amount is the sum of the found items only.", "✕ brings back the whole project."],
