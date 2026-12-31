@@ -971,7 +971,7 @@ html:is([data-theme="crna"], [data-theme="ponoc"]) .iz-top .pg-top [data-z="nov"
 .iz-rr{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:9px 0; border-top:1px solid var(--line); font-size:calc(14.5px * var(--fs,1)); } .iz-rr small{ color:var(--text-dim); } .iz-rr b{ font-family:var(--font-num); white-space:nowrap; } .iz-p{ display:block; margin:10px 0; color:var(--text-dim); font-size:calc(13px * var(--fs,1)); line-height:1.4; } .pick-row.iz-0{ opacity:.4; }
 .iz-ok2{ padding:9px 12px; border-radius:11px; background:color-mix(in srgb, #2E8B57 20%, var(--bg-card)); font-weight:600; font-size:calc(14.5px * var(--fs,1)); } .iz-ok2.lo{ background:color-mix(in srgb, #C4503A 22%, var(--bg-card)); } .iz-ok2 small{ display:block; margin-top:3px; font-weight:400; font-size:calc(12.5px * var(--fs,1)); }
 .iz-tb{ display:flex; margin:10px 0 4px; border:1.5px solid var(--hd-acc, var(--blue-deep)); border-radius:11px; overflow:hidden; } .iz-tb button{ flex:1; min-height:42px; border:none; background:none; color:var(--hd-acc, var(--blue-deep)); font:600 calc(13px * var(--fs,1)) var(--font-ui); cursor:pointer; } .iz-tb [aria-pressed="true"]{ background:var(--hd-acc, var(--blue-deep)); color:var(--bg); }
-.iz-pl{ display:flex; align-items:baseline; gap:8px; padding:6px 0; border-top:1px solid var(--line); font-size:calc(13.5px * var(--fs,1)); } .iz-pl > small{ flex:none; width:calc(34px * var(--fs,1)); color:var(--text-dim); font-size:calc(11px * var(--fs,1)); } .iz-pl span{ flex:1; min-width:0; overflow-wrap:anywhere; } .iz-pl span small{ display:block; color:var(--text-dim); } .iz-pl b{ font-family:var(--font-num); white-space:nowrap; }
+.iz-pl{ display:flex; align-items:baseline; gap:8px; padding:6px 0; border-top:1px solid var(--line); font-size:calc(13.5px * var(--fs,1)); } .iz-pl > small{ flex:none; width:calc(41px * var(--fs,1)); white-space:nowrap; color:var(--text-dim); font-size:calc(11px * var(--fs,1)); } .iz-pl span{ flex:1; min-width:0; overflow-wrap:anywhere; } .iz-pl span small{ display:block; color:var(--text-dim); } .iz-pl b{ font-family:var(--font-num); white-space:nowrap; }
 .iz-str{ overflow-x:auto; min-height:60px; } .iz-str canvas{ display:block; width:100%; margin:0 0 8px; border:1px solid var(--line); border-radius:6px; } .iz-str canvas.z{ width:220%; } .iz-sk{ width:100%; margin-top:12px; }
 .pg-screen .set-header .set-title{ min-width:0; } html[data-theme] .topbar.pg-top.pg-hi{ position:static; flex:none; margin:0; padding:0; border:none; background:none; gap:2px; } .pg-hi .hd-ico{ flex:none; width:60px; }
 .pg-screen .set-header:has(> .pg-hi){ padding-top:calc(8px + env(safe-area-inset-top)); padding-bottom:8px; }
@@ -2160,7 +2160,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 113; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 114; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -6101,6 +6101,7 @@ function pgSt(){
 function pgSave(){ lsSet(PG_KEY, JSON.stringify(pgSt())); }
 function pgKey(q, e){ return q==='p' ? (payById(e.placanje) ? e.placanje : '') : q==='k' ? foldDiacritics(catOf(e)) : String(e.datum||''); }
 function pgDay(iso){ return iso ? dmFromISO(iso)+'.'+(iso.slice(0,4)===todayISO().slice(0,4) ? '' : iso.slice(0,4)+'.') : '—'; }
+function pgDm(iso){ return iso ? dmFromISO(iso)+'.' : '—'; }   /* v114: uski redovi izvoda, bez godine (od 1. januara je prošla godina prelazila preko naziva) */
 function pgName(q, v, l){ return q==='p' ? (v ? nV(payById(v).name) : t('np_none')) : q==='k' ? nV(catOf(l[0])) : pgDay(v); }
 function pgVal(e){ return convert(e.iznos, e.valuta, displayCurrency()); }
 /* „mogući duplikati“: isti dan, opis, iznos i valuta (isto pravilo kao upozorenje pri unosu) */
@@ -6222,6 +6223,7 @@ function izvOt(b){ return [b.d, b.n, Number(b.v).toFixed(2), b.c].join('|'); }
 function izvNaz(x){ return foldDiacritics(String(x||'')).replace(/[^a-z0-9]/g, '').slice(0, 6); }
 function izvLik(a, b, tx){
   if(Number(a.v).toFixed(2)!==Number(b.v).toFixed(2) || a.c!==b.c) return -1; if(izvOt(a)===izvOt(b)) return 0; if(!a.sl && !b.sl) return -1;
+  if((a.ap || b.ap) && b.sl && izvNaz(a.n)===izvNaz(b.n)){ const r = Math.abs(Date.parse(a.d)-Date.parse(b.d))/864e5; return r<=3 ? 1+r : -1; }   /* v114: ap = datum izračunat iz „pre 19 sati“, približan */
   if(b.sl) return a.d===b.d && (!a.sl || izvNaz(a.n)===izvNaz(b.n)) ? 1 : -1;
   const d = tx.filter(x=>!x.sl && !x.ran).map(x=>x.d).sort(), r = Math.abs(Date.parse(a.d)-Date.parse(b.d))/864e5; return d.length && a.d>=d[0] && a.d<=d[d.length-1] && r<=3 ? 1+r : -1;
 }
@@ -6364,9 +6366,19 @@ function izvBuild(novo, sum){
 }
 /* nov izvod preko starog: odluke ostaju; menja se samo ono što je banka promenila */
 /* snimak samo DODAJE: ono što je već pročitano, odlučeno ili zaključeno ostaje, a trošak kog nema na snimku „čeka se“ */
+/* v114: banka je umesto „pre 19 sati“ upisala pravi datum: menja se svuda gde stoji isto plaćanje (izvod, van projekta, zaključeno). Ne može da se upiše = datum ostaje stari */
+function izvDatumi(pay, z, l){
+  if(!l.length) return; const old = entries.map(e=>e.zak && e.zak.d), B = z.tx.concat(z.pre), sta = B.map(b=>b.d), used = new Set(); let zak = false;
+  l.forEach(([a, d])=>{ const o = izvOt(a), q = z.pre.find(p=>!used.has(p) && izvOt(p)===o) || (zakE(pay).find(e=>!used.has(e.zak) && !e.zak.nema && izvOt(e.zak)===o)||{}).zak; a.d = d; if(q){ used.add(q); if(!z.pre.includes(q)) zak = true; q.d = d; } });
+  if(zak && !persistEntries()){ entries.forEach((e,i)=>{ if(e.zak) e.zak.d = old[i]; }); B.forEach((b,i)=>{ b.d = sta[i]; }); }
+}
 function izvNovSl(pay, n){
   const old = izvAll(currentProjectId)[pay], z = old && old.tx.length ? old : Object.assign(izvNew0(pay), { sl:1, pre:old ? old.pre : [] }), sum = { zak:0, sti:0, pro:0, pon:0, nov:0, ist:0 }, P = z.tx.length, uz = new Set();
-  n.tx.forEach(x=>{ const b = { d:x.datum, n:izvName(x.opis.replace(/\s*(…|\.{2,})\s*$/, '')), v:x.iznos, c:x.valuta, sl:1 }; let j = -1; z.tx.forEach((a,i)=>{ if(j<0 && i<P && !uz.has(i) && izvLik(a, b, z.tx)>=0) j = i; }); if(j>=0){ uz.add(j); sum.ist++; } else z.tx.push(b); });
+  const N = n.tx.map(x=>({ d:x.datum, n:izvName(x.opis.replace(/\s*(…|\.{2,})\s*$/, '')), v:x.iznos, c:x.valuta, sl:1, ap:x.ap ? 1 : 0 })), par = [], ub = new Set(), ispr = [];
+  N.forEach((b,k)=>z.tx.forEach((a,i)=>{ const w = izvLik(a, b, z.tx); if(w>=0) par.push([w, k, i]); })); par.sort((x,y)=>x[0]-y[0] || x[1]-y[1] || x[2]-y[2]);   /* prvo najbliži parovi */
+  par.forEach(([w,k,i])=>{ if(ub.has(k) || uz.has(i)) return; ub.add(k); uz.add(i); sum.ist++; const a = z.tx[i], b = N[k]; if(!a.sl) return;
+    if(b.ap){ if(a.ap===undefined) a.ap = 1; } else{ if(a.ap && a.d!==b.d) ispr.push([a, b.d]); a.ap = 0; } });
+  N.forEach((b,k)=>{ if(!ub.has(k)) z.tx.push(b); }); izvDatumi(pay, z, ispr);
   if(z.sl){ const d = z.tx.map(b=>b.d).sort(); z.od = d[0]; z.dok = d[d.length-1]; z.gem = true; }
   const zk = zakE(pay), off = izvOffs(z.tx, zk, z.pre), novo = new Set(); z.tx.forEach((b,i)=>{ if(i<P) return; if(off.has(i)) sum.zak++; else novo.add(i); });
   Object.keys(z.e).forEach(id=>{ const o = z.e[id]; if(o.st==='isto') return; if(o.st===''){ o.b = -1; o.x = 1; } else o.x = 2; });
@@ -6469,20 +6481,20 @@ function izvCrtaj(c){
   const kv = (a, tx)=>'<button type="button" role="checkbox" aria-checked="'+(c.r.st===a)+'" data-z="'+a+'"><u>✓</u>'+tx+'</button>', i = x=>x ? ' <i>'+x+'</i>' : '', nz = s=>escapeHtml(s).replace(/([a-zšđčćž])([A-ZŠĐČĆŽ])/g, '$1<wbr>$2'), S = t('zk_s');
   if(c.k==='p' || c.k==='b' && !c.o && c.r.st!=='dod'){   /* v109: plaćanje bez troška je kratak red; dodir na red otvara celu pločicu */
     const q = izB(c), pr = c.k==='p' || c.r.st==='pre'; el.className = 'iz-t kr'+(pr ? ' pre' : '');
-    el.innerHTML = '<small>'+pgDay(q.d)+'</small><span>'+nz(q.n)+i(c.lici ? t('zk_lici')+' '+escapeHtml(c.lici) : '')+'</span><b class="num">'+fmtAmt(izBv(c))+'</b><button type="button" class="tx" data-z="'+(c.k==='p' ? 'otk' : pr ? 'vrati' : 'dod')+'">'+(pr ? t('zk_vrati') : '+ '+t('iz_add'))+'</button>'; return;
+    el.innerHTML = '<small>'+pgDm(q.d)+'</small><span>'+nz(q.n)+i(c.lici ? t('zk_lici')+' '+escapeHtml(c.lici) : '')+'</span><b class="num">'+fmtAmt(izBv(c))+'</b><button type="button" class="tx" data-z="'+(c.k==='p' ? 'otk' : pr ? 'vrati' : 'dod')+'">'+(pr ? t('zk_vrati') : '+ '+t('iz_add'))+'</button>'; return;
   }
   if(zak){
     const q = izB(c), e = c.e, bilo = e && (e.zak.bi!==q.v || e.zak.bv!==q.c) && !(e.napomena||'').includes(fmtAmt(e.zak.bi)) ? t('zk_bilo')+' '+fmtAmt(e.zak.bi)+(e.zak.bv!==q.c ? ' '+e.zak.bv.toLowerCase() : '') : '';
-    el.innerHTML = (e ? red('', pgDay(e.datum), escapeHtml(e.opis)+i([e.napomena, bilo].filter(Boolean).map(escapeHtml).join(' · ')), izIzn(c), '', e.id) : red('', '', t('zk_nijetr'), null))+(q.nema ? red('ba', t('iz_bank'), t('iz_t_no'), null) : red('ba', pgDay(q.d), nz(q.n), izBv(c)))+
+    el.innerHTML = (e ? red('', pgDm(e.datum), escapeHtml(e.opis)+i([e.napomena, bilo].filter(Boolean).map(escapeHtml).join(' · ')), izIzn(c), '', e.id) : red('', '', t('zk_nijetr'), null))+(q.nema ? red('ba', t('iz_bank'), t('iz_t_no'), null) : red('ba', pgDm(q.d), nz(q.n), izBv(c)))+
       '<div class="iz-q"><span>'+ZK+t(e ? 'zk_zak' : 'zk_pre')+'</span><button type="button" class="tx" data-z="otk">'+t('zk_un')+'</button></div>'; return;
   }
   const b = izB(c);
   if(c.k==='b'){ const u = c.r.st==='dod' && c.r.u;
-    el.innerHTML = (u ? red('', pgDay(u.datum), escapeHtml(u.opis)+i([nV(u.kategorija), u.napomena].filter(Boolean).map(escapeHtml).join(' · ')), izBv(c)) : red('', '', t('zk_nije')+i(c.lici ? t('zk_lici')+' '+escapeHtml(c.lici) : ''), null))+red('ba', pgDay(b.d), nz(b.n), izBv(c))+'<div class="iz-q dva">'+kv('dod', S.dod)+kv('pre', S.pre)+'</div>'; return; }
+    el.innerHTML = (u ? red('', pgDm(u.datum), escapeHtml(u.opis)+i([nV(u.kategorija), u.napomena].filter(Boolean).map(escapeHtml).join(' · ')), izBv(c)) : red('', '', t('zk_nije')+i(c.lici ? t('zk_lici')+' '+escapeHtml(c.lici) : ''), null))+red('ba', pgDm(b.d), nz(b.n), izBv(c))+'<div class="iz-q dva">'+kv('dod', S.dod)+kv('pre', S.pre)+'</div>'; return; }
   const e = c.e, ima = izIma(c), z = izRaz(c), m = c.dr ? payById(e.placanje) : null, np = c.r.nap||'', nap = np[0]==='b' ? t('zk_bilo')+' '+fmtAmt(+np.slice(1)) : np==='s' ? t('zk_stiglo') : np==='p' ? t('zk_pon') : np==='n' ? t('zk_novo') : '';
   const org = e.valuta!==izCur() ? fmtAmt(e.iznos)+' '+e.valuta.toLowerCase() : '', bk = convert(e.iznos, e.valuta, izCur())===null && e.valuta!==izCur();
-  el.innerHTML = red('', pgDay(e.datum), escapeHtml(e.opis)+i([c.dr ? '<b>'+(m ? escapeHtml(nV(m.name)) : t('np_none'))+'</b>' : '', escapeHtml(e.napomena||''), escapeHtml(org), bk ? t('zb_norate') : ''].filter(Boolean).join(' · ')), bk ? null : izIzn(c), '', e.id)+
-    red('ba', ima ? pgDay(b.d) : t('iz_bank'), ima ? nz(b.n)+i(nap ? '<b>'+nap+'</b>' : '') : t(c.r.st==='ceka' ? 'zk_ceka' : 'iz_t_no'), ima ? izBv(c) : null, c.r.st==='nije' && izvDrugo(c)>=0 ? '<button type="button" class="dr" data-z="drugo">'+t('zk_drugo')+' ›</button>' : z ? '<em>'+izZnak(z)+'</em>' : '')+
+  el.innerHTML = red('', pgDm(e.datum), escapeHtml(e.opis)+i([c.dr ? '<b>'+(m ? escapeHtml(nV(m.name)) : t('np_none'))+'</b>' : '', escapeHtml(e.napomena||''), escapeHtml(org), bk ? t('zb_norate') : ''].filter(Boolean).join(' · ')), bk ? null : izIzn(c), '', e.id)+
+    red('ba', ima ? pgDm(b.d) : t('iz_bank'), ima ? nz(b.n)+i(nap ? '<b>'+nap+'</b>' : '') : t(c.r.st==='ceka' ? 'zk_ceka' : 'iz_t_no'), ima ? izBv(c) : null, c.r.st==='nije' && izvDrugo(c)>=0 ? '<button type="button" class="dr" data-z="drugo">'+t('zk_drugo')+' ›</button>' : z ? '<em>'+izZnak(z)+'</em>' : '')+
     '<div class="iz-q">'+(c.r.b>=0 ? kv('isto', S.isto)+kv('nije', S.nije) : '')+(c.dr ? '' : kv('ceka', S.ceka)+kv('nema', S.nema))+'</div>';
 }
 /* „drugo“: sledeće slično slobodno plaćanje */
@@ -6558,7 +6570,7 @@ function izvPdf(){
   const st = (b, i)=>{ if(izOff.has(i)) return ZK+(izOff.get(i)===null ? t('zk_pre') : escapeHtml(izOff.get(i))); const c = izvUz(i); if(c) return (c.r.st==='isto' ? '✓ ' : '? ')+escapeHtml(c.e.opis); const x = izC.find(q=>q.k==='e' && q.r.st==='nije' && q.r.b===i); if(x) return '✕ '+t('zk_s').nije+': '+escapeHtml(x.e.opis); const q = izC.find(q=>q.k==='b' && q.i===i); return q && q.r.st==='dod' ? '✓ '+escapeHtml(q.r.u.opis) : q && q.r.st==='pre' ? t('zk_pre') : t('zk_nije'); };
   payModal(t('zk_pdf'), '<div class="iz-ok2">✓ '+t('zk_proc')+' '+tx.length+' '+t('iz_pays')+' · '+Object.keys(zb).map(c=>fmtAmt(zb[c])+' '+escapeHtml(c.toLowerCase())).join(' + ')+'<small>'+pgDay(izvGr(tx, izv.od, 0))+' – '+pgDay(izvGr(tx, izv.dok, 1))+(izv.str ? ' · '+t('zk_str')+' '+izv.str : '')+(izv.plus ? ' · '+t('iz_plus')+' '+izv.plus : '')+(izv.gem ? ' · Gemini. '+t(izv.sl ? 'iz_cmp_sl' : 'iz_cmp') : '')+'</small></div>'+
     (izv.sl ? '' : '<div class="iz-tb"><button type="button" aria-pressed="'+!izTab+'" onclick="izTab=0; izvPdf()">'+t('zk_sta')+'</button><button type="button" aria-pressed="'+!!izTab+'" onclick="izTab=1; izvPdf()">'+t('zk_ceo')+'</button></div>')+
-    (izTab ? '<small class="iz-p">'+t('zk_zum')+'</small><div class="iz-str" id="izStr"><div class="iz-pdf"><span class="spinner"></span></div></div>' : tx.sort((a,b)=>b.b.d.localeCompare(a.b.d) || a.i-b.i).map(x=>'<div class="iz-pl"><small>'+pgDay(x.b.d)+'</small><span>'+escapeHtml(x.b.n)+(x.b.sl && !izv.sl ? ' 📷' : '')+'<small>'+st(x.b, x.i)+'</small></span><b class="num">'+fmtAmt(x.b.v)+'</b></div>').join(''))+
+    (izTab ? '<small class="iz-p">'+t('zk_zum')+'</small><div class="iz-str" id="izStr"><div class="iz-pdf"><span class="spinner"></span></div></div>' : tx.sort((a,b)=>b.b.d.localeCompare(a.b.d) || a.i-b.i).map(x=>'<div class="iz-pl"><small>'+(x.b.ap ? '≈' : '')+pgDm(x.b.d)+'</small><span>'+escapeHtml(x.b.n)+(x.b.sl && !izv.sl ? ' 📷' : '')+'<small>'+st(x.b, x.i)+'</small></span><b class="num">'+fmtAmt(x.b.v)+'</b></div>').join(''))+
     '<button type="button" class="cancel-btn iz-sk" onclick="izvSkloni()">'+t('iz_hide')+'</button>');
   if(izTab) izvStrane(document.getElementById('izStr'));
 }
@@ -6610,7 +6622,7 @@ function izvAskSl(l){
   aiAsk({ title:t('iz_sl_t'), rows:[['📷', t('ai_cs_what'), t('iz_sl_what')], ['🏢', t('ai_cs_who'), t('ai_cs_who_t')], ['⚠️', t('ai_cs_imp'), t('ai_cs_imp_t')]], ok:t('iz_sl_ok'), no:t('cancel') }).then(ok=>{ if(!ok) return; lsSet('troskovi:izvSl', '1'); dalje(); });
 }
 function izvSpoji(L){
-  const k = x=>[x.datum, x.iznos.toFixed(2), x.valuta, x.plus].join('|'), S = L.filter(l=>l.length).map(l=>({ l, s:l.map(k), slab:false })), n0 = S.length;
+  const k = x=>[x.ap ? '~' : x.datum, x.iznos.toFixed(2), x.valuta, x.plus].join('|'), S = L.filter(l=>l.length).map(l=>({ l, s:l.map(k), slab:false })), n0 = S.length;
   const u = (a, b)=>{ for(let i=0; i+b.length<=a.length; i++) if(b.every((x,j)=>x===a[i+j])) return true; return false; }, pr = (a, b)=>{ for(let n=Math.min(a.length, b.length); n>0; n--) if(b.slice(0,n).every((x,j)=>x===a[a.length-n+j])) return n; return 0; };
   let red = 0;
   for(;;){
@@ -6627,26 +6639,40 @@ function izvIznos(x){
   const v = String(x==null ? '' : x).replace(/[^\d.,]/g, ''), m = /^(.*?)(?:[.,](\d{2}))?$/.exec(v); if(!/\d/.test(v)) return 0;
   const ceo = m[1]; if(!/^\d+$/.test(ceo) && !/^\d{1,3}(?:[.,]\d{3})+$/.test(ceo)) return 0; return +(ceo.replace(/[.,]/g, '')+'.'+(m[2]||'00'));
 }
+/* v114 (Zoran 31.12.): sveža plaćanja banka piše kao „Pre 19 sati“. Vreme snimka: iz imena fajla, pa vreme fajla, pa sada; datum računa telefon, ne AI, i vodi se kao približan (ap) */
+function slVreme(f){
+  const sad = Date.now(), m = /(20\d\d)-?(\d\d)-?(\d\d)[-_ ]?(\d\d)-?(\d\d)-?(\d\d)/.exec(f.name||''), d = m ? new Date(+m[1], m[2]-1, +m[3], +m[4], +m[5], +m[6]).getTime() : NaN;
+  if(m && +m[2]>=1 && +m[2]<=12 && +m[3]>=1 && +m[3]<=31 && +m[4]<24 && d<=sad+6e4) return d;
+  return f.lastModified>946684800000 && f.lastModified<=sad ? f.lastModified : sad;
+}
+function slPre(x, vr){
+  const s = foldDiacritics(String(x||'')).toLowerCase().trim(); if(!s) return null;
+  const d = new Date(vr), dan = n=>{ const q = new Date(d.getFullYear(), d.getMonth(), d.getDate()-n); return q.getFullYear()+'-'+String(q.getMonth()+1).padStart(2,'0')+'-'+String(q.getDate()).padStart(2,'0'); };
+  if(/prekjuce/.test(s)) return dan(2); if(/juce|yesterday/.test(s)) return dan(1); if(/danas|today|upravo|just now|malopre/.test(s)) return dan(0);
+  const m = /(\d+)?\s*(sekund|sec|min|sat|cas|hour|h\b|dan|day|nedelj|week)/.exec(s); if(!m) return null; const n = m[1] ? +m[1] : 1;
+  if(/^(dan|day)/.test(m[2])) return dan(n); if(/^(ned|week)/.test(m[2])) return dan(7*n);
+  d.setTime(vr-n*(/^se[ck]/.test(m[2]) ? 1e3 : m[2]==='min' ? 6e4 : 36e5)); return dan(0);
+}
 async function izvSnimci(files){
   const L = [], str = d=>({ type:'string', description:d }); let nec = 0, rez = 0;
-  const schema = { type:'object', properties:{ transakcije:{ type:'array', items:{ type:'object', properties:{ datum:str('GGGG-MM-DD'), opis:str('naziv kako piše'), iznos:str('tačno kako piše, npr. 6.606,42'), valuta:str('ISO kod, 3 slova'), smer:{ type:'string', enum:['isplata','uplata'] }, rezervisano:{ type:'boolean' }, citko:{ type:'boolean', description:'false ako datum ili iznos nije ceo vidljiv' } }, required:['datum','opis','iznos','valuta','smer','rezervisano','citko'] } } }, required:['transakcije'] };
-  const sys = 'Ovo je snimak ekrana spiska plaćanja u aplikaciji banke. Danas je '+todayISO()+'. Prepiši SVE redove spiska, redom odozgo nadole, ne preskači, ne spajaj i ne menjaj cifre. Ako su dva reda ista, prepiši oba. '+
-    'Iznos prepiši tačno kako piše: tačka odvaja hiljade, a zarez decimale; decimale su često ispisane sitnijim slovima. Datum može da stoji u redu ili kao naslov iznad više redova; „danas“ i „juče“ pretvori u datum. '+
+  const schema = { type:'object', properties:{ transakcije:{ type:'array', items:{ type:'object', properties:{ datum:str('GGGG-MM-DD; prazno ako uz red nema pravog datuma'), pre:str('ako umesto datuma piše koliko je vremena prošlo ili „danas“, „juče“: taj tekst tačno kako piše, npr. „Pre 19 sati“; inače prazno'), opis:str('naziv kako piše'), iznos:str('tačno kako piše, npr. 6.606,42'), valuta:str('ISO kod, 3 slova'), smer:{ type:'string', enum:['isplata','uplata'] }, rezervisano:{ type:'boolean' }, citko:{ type:'boolean', description:'false ako datum (ili tekst umesto njega) ili iznos nije ceo vidljiv' } }, required:['datum','pre','opis','iznos','valuta','smer','rezervisano','citko'] } } }, required:['transakcije'] };
+  const sys = 'Ovo je snimak ekrana spiska plaćanja u aplikaciji banke. Današnji datum: '+todayISO()+' (koristi ga samo za godinu, ako je na snimku nema). Prepiši SVE redove spiska, redom odozgo nadole, ne preskači, ne spajaj i ne menjaj cifre. Ako su dva reda ista, prepiši oba. '+
+    'Iznos prepiši tačno kako piše: tačka odvaja hiljade, a zarez decimale; decimale su često ispisane sitnijim slovima. Datum može da stoji u redu ili kao naslov iznad više redova; ako umesto datuma piše npr. „Pre 19 sati“, „danas“ ili „juče“, taj tekst prepiši u „pre“, a „datum“ ostavi prazan: ne računaj ga. '+
     '„smer“ je „uplata“ samo ako je jasno označeno da je novac primljen, inače „isplata“. „rezervisano“ je true samo ako uz red piše da je rezervisano, na čekanju ili u obradi. Za red kome datum ili iznos nije ceo vidljiv (odsečen je ili pokriven) upiši „citko“: false. Stanje računa, broj računa i dugmad nisu redovi. Vrati samo JSON po šemi.';
   for(let i=0; i<files.length; i++){
     if(izvBusy){ izvBusy.i = i+1; if(izvHere(izvBusy)) izvLista(); }
-    const f = files[i], o = await izvGem(f, f.type || 'image/png', sys, 'Snimak ekrana.', schema), l = []; let v0 = '';
+    const f = files[i], o = await izvGem(f, f.type || 'image/png', sys, 'Snimak ekrana.', schema), l = [], vr = slVreme(f); let v0 = '';
     (Array.isArray(o && o.transakcije) ? o.transakcije : []).forEach(x=>{ if(!v0) v0 = normCur(x && x.valuta)||''; });
     (Array.isArray(o && o.transakcije) ? o.transakcije : []).forEach((x, n, a)=>{
-      const datum = validIsoOrNull(x && x.datum), iznos = izvIznos(x && x.iznos), valuta = normCur(x && x.valuta) || v0;
+      const rel = slPre(x && x.pre, vr), datum = rel || validIsoOrNull(x && x.datum), iznos = izvIznos(x && x.iznos), valuta = normCur(x && x.valuta) || v0;
       if(x && x.citko===false && (n===0 || n===a.length-1)) return;   /* odsečen na ivici: ceo je na susednom snimku */
       if(!datum || !(iznos>0) || !valuta || x.citko===false){ nec++; return; } if(x.rezervisano){ rez++; return; }
-      l.push({ datum, opis:String(x.opis||''), iznos, valuta, plus:x.smer==='uplata' });
+      l.push({ datum, ap:!!(rel || String(x.pre||'').trim()), opis:String(x.opis||''), iznos, valuta, plus:x.smer==='uplata' });
     });
     L.push(l);
   }
   const q = izvSpoji(L), tx = q.tx.filter(x=>!x.plus); if(!tx.length) throw new Error(t('iz_none_sl'));
-  return izvDone({ od:'', dok:'', sl:1, plus:q.tx.length-tx.length, tx:tx.map(x=>({ datum:x.datum, opis:x.opis, iznos:x.iznos, valuta:x.valuta })), sp:{ n:files.length, red:q.red, rupa:q.rupa, slab:q.slab, nec, rez } });
+  return izvDone({ od:'', dok:'', sl:1, plus:q.tx.length-tx.length, tx:tx.map(x=>({ datum:x.datum, ap:x.ap, opis:x.opis, iznos:x.iznos, valuta:x.valuta })), sp:{ n:files.length, red:q.red, rupa:q.rupa, slab:q.slab, nec, rez } });
 }
 async function izvRead(file, gem, sl){
   const s = document.getElementById('izScreen'), pay = s ? s.dataset.pay : ''; if(!pay || izvBusy) return;
