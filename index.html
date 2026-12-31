@@ -2154,7 +2154,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 109; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 110; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -6205,7 +6205,7 @@ function zakOtk(ids){
     if(!z || !z.tx.length) return; if(q.nema){ z.e[e.id] = { st:'', b:-1, ne:[], k:izvK(e) }; return; }
     const off = izvOffs(z.tx, zakE(q.pay), z.pre), zauz = new Set(Object.keys(z.e).filter(i=>i!==e.id && ['','isto'].includes(z.e[i].st)).map(i=>z.e[i].b));
     let j = izvJ(z.tx, p, i=>!off.has(i) && !zauz.has(i)); if(j<0) j = z.tx.push(Object.assign({ ran:1 }, p))-1;
-    z.e[e.id] = { st:'', b:j, ne:[], k:izvK(e) };   /* v104 (Zoran): otključano = opet nerešeno, razlika stoji dok ga ne potvrdi */
+    z.e[e.id] = { st:'', b:j, ne:[], k:izvK(e), ot:1 };   /* ot = Zoran je dirao; v104 (Zoran): otključano = opet nerešeno, razlika stoji dok ga ne potvrdi */
   });
   if(!persistEntries()){ entries = JSON.parse(old); return false; }
   if(!izvPutAll(currentProjectId, all)){ entries = JSON.parse(old); persistEntries(); izvPutAll(currentProjectId, JSON.parse(z0)); return false; }
@@ -6281,9 +6281,11 @@ function izvIn(e, cur){ const v = e.valuta===cur ? Number(e.iznos) : convert(e.i
 const izvUz = (b, o)=>izC.find(c=>c!==o && c.k==='e' && c.r.b===b && (c.r.st==='' || c.r.st==='isto'));
 /* plaćanje ima svoju pločicu samo kad ga ne prikazuje nijedan trošak; „nije isto“ ga i dalje drži (v104, Zoran), „čeka se“ i „nema“ ga oslobode */
 const izvVid = c=>c.k!=='b' || !(izvUz(c.i) || izC.some(q=>q.k==='e' && q.r.st==='nije' && q.r.b===c.i));
+function izvReci(x){ return foldDiacritics(String(x||'')).split(/[^a-z0-9]+/).filter(z=>z.length>3); }
+function izvRec(a, b){ return a.some(m=>b.some(n=>{ const k = Math.max(4, Math.min(m.length, n.length)-1); return m.slice(0,k)===n.slice(0,k); })) ? 1 : 0; }
 function izvPar(U, novo, sum){
-  const tx = izv.tx, day = (a,b)=>(Date.parse(a)-Date.parse(b))/864e5, w = new Map(), rec = (k, x)=>{ if(!w.has(k)) w.set(k, foldDiacritics(x).split(/[^a-z0-9]+/).filter(z=>z.length>3)); return w.get(k); };
-  const rk = {}, ista = (e, j)=>{ const a = rec(e.id, e.opis+' '+(e.napomena||'')), b = rec(j, tx[j].n); return a.some(m=>b.some(n=>{ const k = Math.max(4, Math.min(m.length, n.length)-1); return m.slice(0,k)===n.slice(0,k); })) ? 1 : 0; };
+  const tx = izv.tx, day = (a,b)=>(Date.parse(a)-Date.parse(b))/864e5, w = new Map(), rec = (k, x)=>{ if(!w.has(k)) w.set(k, izvReci(x)); return w.get(k); };
+  const ista = (e, j)=>izvRec(rec(e.id, e.opis+' '+(e.napomena||'')), rec(j, tx[j].n));
   const cand = (L, ok, svi, odb)=>{ const o = []; L.forEach(c=>{ if(c.ok) return; tx.forEach((b,j)=>{
     if(izOff.has(j) || b.ran || (izv.b[j] && izv.b[j].st) || (!odb && c.r.ne.includes(j)) || (!svi && c.r.x===2 && !novo.has(j)) || izvUz(j, c)) return;
     const v = izvIn(c.e, b.c); if(v===null || !(v>0)) return; const x = { c, j, d:day(b.d, c.e.datum), q:b.v/v, tac:Math.abs(v-b.v)<.005, str:c.e.valuta!==b.c };
@@ -6299,13 +6301,16 @@ function izvPar(U, novo, sum){
   const bl = x=>x.q>=.97 && x.q<=1.12 && x.d>=0;
   take(cand(U, x=>bl(x) && (x.str || x.w)).sort(bliz), ''); take(cand(U, x=>bl(x) && x.d<=7).sort(bliz), '');
   U.forEach(c=>{ if(!c.ok && c.r.x===1){ c.r.b = -1; if(izv.sl || c.e.datum>izv.dok){ c.r.st = 'ceka'; c.r.au = 1; } else if(c.r.st==='isto'){ c.r.st = ''; if(sum) sum.nov++; } } });
-  /* v89 (Zoran 28.12.): traži se ceo projekat. Trošak pod drugim plaćanjem samo se nudi: isti iznos, ili sličan uz razlog (strana valuta, ista reč) */
+  /* v89 (Zoran 28.12.): traži se ceo projekat. Trošak pod drugim plaćanjem samo se nudi: isti iznos, ili sličan uz istu reč u nazivu.
+     v110 (Zoran 31.12.): strana valuta sama nije razlog — kesten plaćen kešom 10 eur nudio se uz Srbijagas */
   const dr = entries.filter(e=>!e.zak && e.placanje!==izv.pay && !izv.e[e.id]).map(e=>({ key:'e'+e.id, k:'e', e, dr:1, nov:1, r:{ st:'', b:-1, ne:[], k:izvK(e), x:1 } }));
-  take(cand(dr, x=>x.tac && x.d>=-3 && x.d<=10).sort(red), ''); take(cand(dr, x=>x.q>=.97 && x.q<=1.09 && x.d>=0 && x.d<=7 && (x.str || x.w)).sort(bliz), '');
+  take(cand(dr, x=>x.tac && x.d>=-3 && x.d<=10).sort(red), ''); take(cand(dr, x=>x.q>=.97 && x.q<=1.09 && x.d>=0 && x.d<=7 && x.w).sort(bliz), '');
 }
+/* v110: ponuda iz v103–v109 bez razloga (drugo plaćanje, drugačiji iznos, nijedna ista reč), a Zoran je nije dirao → sklanja se */
+function izvBezVeze(e, z){ const r = z.e[e.id], b = r && z.tx[r.b]; if(!b || e.placanje===z.pay || r.st!=='' || r.ot) return false; const v = izvIn(e, b.c); return v!==null && Math.abs(v-b.v)>=.005 && !izvRec(izvReci(e.opis+' '+(e.napomena||'')), izvReci(b.n)); }
 function izvBuild(novo, sum){
   const z = izv, zk = zakE(z.pay); izOff = izvOffs(z.tx, zk, z.pre);
-  const l = !z.tx.length ? [] : entries.filter(e=>!e.zak && (e.placanje===z.pay || (z.e[e.id] && z.e[e.id].b>=0))), ids = new Set(l.map(e=>e.id)); Object.keys(z.e).forEach(id=>{ if(!ids.has(id)) delete z.e[id]; });
+  const l = !z.tx.length ? [] : entries.filter(e=>!e.zak && (e.placanje===z.pay || (z.e[e.id] && z.e[e.id].b>=0 && !izvBezVeze(e, z)))), ids = new Set(l.map(e=>e.id)); Object.keys(z.e).forEach(id=>{ if(!ids.has(id)) delete z.e[id]; });
   izC = l.map(e=>{
     let r = z.e[e.id]; const k = izvK(e);
     if(!r || r.k!==k || !Array.isArray(r.ne)) r = { st:'', b:-1, ne:[], k, x:1 };   /* nov trošak ili promenjen iznos: ponovo */
@@ -6462,12 +6467,12 @@ function izvClick(ev){
     if(c.k==='z') return void zakAsk([c.e.id]);
     izv.pre.splice(izv.pre.indexOf(c.p), 1); let j = izvJ(izv.tx, c.p, i=>!izOff.has(i) || izOff.get(i)===null); if(j<0) j = izv.tx.push(Object.assign({ ran:1 }, c.p))-1; izv.b[j] = { st:'' }; izvBuild(); izvSave(); return izvLista(false, true);
   }
-  if(z==='drugo'){ c.r.ne.push(c.r.b); c.r.b = izvDrugo(c); c.r.st = ''; }
+  if(z==='drugo'){ c.r.ne.push(c.r.b); c.r.b = izvDrugo(c); c.r.st = ''; c.r.ot = 1; }
   else if(z==='dod' && c.r.st!=='dod'){ _izvNew = c.i; const x = izT(c), u = c.r.u || {}; return openEditEntry('izv', { datum:u.datum || x.d, opis:u.opis || '', iznos:x.v, valuta:x.c, kategorija:u.kategorija || 'ostalo', napomena:u.napomena || '', placanje:izv.pay, izv:c.i }); }
   else{
     const n = c.r.st===z ? '' : z; c.r.nap = '';
     if((n==='' || n==='isto') && c.k==='e' && c.r.b>=0){ const d = izvUz(c.r.b, c); if(d){ d.r.st = 'nije'; izvCrtaj(d); } }   /* jedno plaćanje, jedan trošak */
-    c.r.st = n; delete c.r.au;
+    c.r.st = n; if(c.k==='e') c.r.ot = 1; delete c.r.au;
   }
   izvPosle(c);
 }
