@@ -50,6 +50,15 @@
       await uKes(blob, putanja);
       return await SacuvajKao.sacuvaj({ putanja: putanja, ime: fn, mime: blob.type || 'application/octet-stream' });
     },
+    /* v120: fascikla za kopiju (Storage Access Framework); APK 3 nema ove radnje → false i ekran se ne nudi */
+    imaFasciklu: function(){ return SacuvajKao.proveriFasciklu({ uri: '' }).then(function(){ return true; }, function(){ return false; }); },
+    izaberiFasciklu: function(){ return SacuvajKao.izaberiFasciklu(); },
+    otpustiFasciklu: function(uri){ return SacuvajKao.otpustiFasciklu({ uri: uri }); },
+    uFasciklu: async function(blob, ime, uri, zadrzi){
+      var fn = bezbedno(ime), putanja = 'izvoz/' + Date.now() + '/' + fn;
+      await uKes(blob, putanja);
+      return await SacuvajKao.uFasciklu({ putanja: putanja, uri: uri, ime: fn, mime: 'application/json', zadrzi: zadrzi });
+    },
     otvori: function(url){ return Spoljno.otvori({ url: url }); },
     traka: function(boja){ try{ Trake.boja({ boja: boja }).catch(function(){}); }catch(e){} },
     apk: function(){ return App.getInfo().then(function(i){ return 'APK ' + ((i && i.build) || '?'); }); },
