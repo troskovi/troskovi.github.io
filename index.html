@@ -929,16 +929,18 @@ html .np-col.none{ background:none; border:1.5px dashed var(--text-dim); positio
 .iz-pdf{ width:100%; min-height:54px; border:1.5px solid var(--hd-acc, var(--blue-deep)); border-radius:14px; background:var(--bg-card); color:var(--hd-acc, var(--blue-deep)); font-family:inherit; font-size:calc(16px * var(--fs,1)); font-weight:600; display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 8px; cursor:pointer; }
 .iz-pdf .spinner{ margin-right:10px; vertical-align:-4px; }
 /* v103: sravnjenje sa izvodom na pločicama */
-.iz-screen{ --izb:var(--hd-acc, var(--blue-deep)); }
+.iz-screen{ --izb:var(--hd-acc, var(--blue-deep)); --zbg:var(--izb); --zc:var(--total-val); --zok:#8FE0AE; --zrz:#FFA594; }   /* v106 (Zoran): zbirna polja = kartica zbira te teme: ista podloga, zlatna slova */
+[data-theme="banka"] .iz-screen{ --zc:#D9B46A; } [data-theme="koza"] .iz-screen{ --zc:#EAD6A2; } [data-theme="crna"] .iz-screen{ --zbg:var(--bg-card); --zc:#CDB27A; } [data-theme="ponoc"] .iz-screen{ --zbg:#000; --zc:var(--gold); }
 .iz-top{ position:sticky; top:0; z-index:3; padding:calc(4px + env(safe-area-inset-top)) 10px 8px; background:var(--bg); border-bottom:1px solid var(--line); }
 .iz-h1{ display:flex; align-items:center; gap:4px; } .iz-h1 .set-back{ height:42px; } .iz-h1 h2{ flex:1; min-width:0; margin:0; overflow-wrap:anywhere; color:var(--izb); font:600 calc(18px * var(--fs,1))/1.1 var(--font-ui); }
 .iz-h1 .ih-b{ position:relative !important; inset:auto !important; flex:none; margin:0 6px 0 0 !important; }
 html[data-theme] .iz-top .pg-top{ position:static; padding:2px 0 0; border:none; background:none; } html[data-theme] .iz-top .pg-top .icon-btn.hd-sq{ width:50px; height:50px; } .iz-top .hd-ico:disabled{ opacity:.45; }
-html[data-theme] .iz-top .pg-top [data-z="nov"] .icon-btn.hd-sq{ border-color:var(--izb); background:var(--izb) !important; color:var(--bg); }
+html[data-theme] .iz-top .pg-top [data-z="nov"] .icon-btn.hd-sq{ border-color:var(--izb); background:var(--izb) !important; color:var(--zc); }
+html:is([data-theme="crna"], [data-theme="ponoc"]) .iz-top .pg-top [data-z="nov"] .icon-btn.hd-sq{ color:var(--bg); }
+.iz-h1 h2 small{ font-weight:400; font-size:.78em; color:var(--text-dim); white-space:nowrap; } .iz-h1 h2 small b{ color:var(--izb); }
 .iz-ok{ position:absolute; right:-6px; bottom:-5px; width:20px; height:20px; border-radius:50%; background:#2E8B57; color:#fff; font:700 12px/20px var(--font-ui); text-align:center; }
-.iz-zb{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; margin-top:6px; } .iz-zb div{ border:2px solid var(--izb); border-radius:10px; padding:2px 8px 3px; background:var(--izb); color:var(--bg); text-align:right; } .iz-zb small{ display:block; text-align:left; color:color-mix(in srgb, var(--bg) 82%, var(--izb)); font-size:calc(11px * var(--fs,1)); } .iz-zb small small{ display:inline; } .iz-zb b{ display:block; font:700 calc(14.5px * var(--fs,1) * var(--zf,1))/1.3 var(--font-num); white-space:nowrap; }
-.iz-zb .ba{ border-color:#C98A10; } .iz-zb .rz{ border-color:#C4503A; } .iz-zb .rz b{ color:color-mix(in srgb, #E0452B 38%, var(--bg)); } .iz-zb .ok{ border-color:#2E8B57; } .iz-zb .ok b{ color:color-mix(in srgb, #2EB968 45%, var(--bg)); }
-html:is([data-theme="ponoc"], [data-theme="crna"]) .iz-zb .ok b{ color:color-mix(in srgb, #0B5A2B 40%, var(--bg)); } html:is([data-theme="ponoc"], [data-theme="crna"]) .iz-zb .rz b{ color:color-mix(in srgb, #8E1606 55%, var(--bg)); }
+.iz-zb{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; margin-top:6px; } .iz-zb div{ border:2px solid var(--izb); border-radius:10px; padding:2px 8px 3px; background:var(--zbg); color:var(--zc); text-align:right; } .iz-zb small{ display:block; text-align:left; color:color-mix(in srgb, var(--zc) 88%, var(--zbg)); font-size:calc(11px * var(--fs,1)); } .iz-zb small small{ display:inline; } .iz-zb b{ display:block; font:700 calc(14.5px * var(--fs,1) * var(--zf,1))/1.3 var(--font-num); white-space:nowrap; }
+.iz-zb .ba{ border-color:#C98A10; } .iz-zb .rz{ border-color:#C4503A; } .iz-zb .rz b{ color:var(--zrz); } .iz-zb .ok{ border-color:#2E8B57; } .iz-zb .ok b{ color:var(--zok); }
 .iz-m{ padding:8px 10px calc(40px + env(safe-area-inset-bottom)); } .iz-m h4{ margin:10px 0 7px; padding:4px 11px; border-radius:8px; background:var(--izb); color:var(--bg); font:600 calc(12.5px * var(--fs,1)) var(--font-ui); } .iz-m h4:first-child{ margin-top:2px; }
 .iz-t{ --k:color-mix(in srgb, var(--text) 34%, var(--line)); margin:0 0 8px; padding:6px 9px 4px; border:1.5px solid var(--k); border-radius:14px; background:var(--bg-card); transition:background .2s, border-color .2s; } .iz-t[hidden]{ display:none; }
 .iz-t.isto, .iz-t.dod{ --k:#2E8B57; } .iz-t.nije{ --k:#C4503A; } .iz-t.ceka{ --k:#D9920A; } .iz-t.nema, .iz-t.pre{ --k:#858B96; } .iz-t.zak{ --k:color-mix(in srgb, var(--izb) 55%, var(--line)); }
@@ -958,8 +960,8 @@ html:is([data-theme="ponoc"], [data-theme="crna"]) .iz-zb .ok b{ color:color-mix
 .iz-tb{ display:flex; margin:10px 0 4px; border:1.5px solid var(--hd-acc, var(--blue-deep)); border-radius:11px; overflow:hidden; } .iz-tb button{ flex:1; min-height:42px; border:none; background:none; color:var(--hd-acc, var(--blue-deep)); font:600 calc(13px * var(--fs,1)) var(--font-ui); cursor:pointer; } .iz-tb [aria-pressed="true"]{ background:var(--hd-acc, var(--blue-deep)); color:var(--bg); }
 .iz-pl{ display:flex; align-items:baseline; gap:8px; padding:6px 0; border-top:1px solid var(--line); font-size:calc(13.5px * var(--fs,1)); } .iz-pl > small{ flex:none; width:calc(34px * var(--fs,1)); color:var(--text-dim); font-size:calc(11px * var(--fs,1)); } .iz-pl span{ flex:1; min-width:0; overflow-wrap:anywhere; } .iz-pl span small{ display:block; color:var(--text-dim); } .iz-pl b{ font-family:var(--font-num); white-space:nowrap; }
 .iz-str{ overflow-x:auto; min-height:60px; } .iz-str canvas{ display:block; width:100%; margin:0 0 8px; border:1px solid var(--line); border-radius:6px; } .iz-str canvas.z{ width:220%; } .iz-sk{ width:100%; margin-top:12px; }
-.pg-screen .set-header .set-title{ min-width:0; } html[data-theme] .topbar.pg-top.pg-hi{ position:static; flex:none; margin:0 0 0 auto; padding:0; border:none; background:none; gap:2px; } .pg-hi .hd-ico{ flex:none; width:60px; }
-.pg-screen .pg-hi .ih-b.ih-sq{ position:static; inset:auto; width:60px; height:auto; margin:0; border:none; border-radius:0; background:none; justify-content:flex-start; } .ih-sq::after{ content:none; } .pg-hi .ih-sq svg{ width:30px; height:30px; } .pg-screen .set-header:has(> .pg-hi){ padding-top:calc(8px + env(safe-area-inset-top)); padding-bottom:8px; }
+.pg-screen .set-header .set-title{ min-width:0; } html[data-theme] .topbar.pg-top.pg-hi{ position:static; flex:none; margin:0; padding:0; border:none; background:none; gap:2px; } .pg-hi .hd-ico{ flex:none; width:60px; }
+.pg-screen .set-header:has(> .pg-hi){ padding-top:calc(8px + env(safe-area-inset-top)); padding-bottom:8px; }
 .iz-h1 + .ih-x{ margin:8px 0 0; max-height:60vh; overflow-y:auto; }
 /* v83: AI obrada (uzor Arhiva) */
 .ai-hd{ padding:2px 2px 12px; } .ai-hd b{ font-size:calc(19px * var(--fs,1)); color:var(--text); } .ai-hd p{ margin:5px 0 0; color:var(--text-dim); font-size:calc(14px * var(--fs,1)); line-height:1.45; }
@@ -6278,10 +6280,10 @@ function izvZbir(){
 const izvOtv = ()=>izC.some(c=>izvVid(c) && c.r && !['isto','dod','pre','nema'].includes(c.r.st));
 const izvZa = ()=>izC.filter(c=>izvVid(c) && (c.k==='e' || c.k==='b') && ['isto','dod','pre','nema'].includes(c.r.st));
 function izvVrh(){
-  const el = document.querySelector('#izScreen .iz-top'); if(!el) return; const q = izvZbir(), ima = izv.tx.length>0, cur = ' <small>'+escapeHtml(izCur().toLowerCase())+'</small>';
+  const el = document.querySelector('#izScreen .iz-top'); if(!el) return; const q = izvZbir(), ima = izv.tx.length>0, n = izKol('ner'), cur = ' <small>'+escapeHtml(izCur().toLowerCase())+'</small>';
   const sq = (z, ic, on, zn, off)=>'<button type="button" class="hd-ico'+(on ? ' on' : '')+'" data-z="'+z+'"'+(off ? ' disabled' : '')+'><span class="icon-btn hd-sq">'+IZ_ICO[ic]+(zn||'')+'</span><span class="hd-tx">'+t('zk_i')[z]+'</span></button>';
   const b = (k, tx, v)=>'<div class="'+k+'"><small>'+tx+'</small><b class="num">'+v+'</b></div>';
-  ihRedraw(el, '<div class="iz-h1"><button type="button" class="set-back" onclick="izvBack()" aria-label="'+t('back')+'">'+SETTINGS_BACK_SVG+'</button><h2>'+escapeHtml(nV((payById(izv.pay)||{ name:'' }).name))+'</h2>'+ihB('bank')+'</div>'+
+  ihRedraw(el, '<div class="iz-h1"><button type="button" class="set-back" onclick="izvBack()" aria-label="'+t('back')+'">'+SETTINGS_BACK_SVG+'</button><h2>'+escapeHtml(nV((payById(izv.pay)||{ name:'' }).name))+(n ? ' <small>· '+t('zk_g').ner+' <b>'+n+'</b></small>' : '')+'</h2>'+ihB('bank')+'</div>'+
     '<div class="topbar pg-top">'+sq('nov','nov',!ima && !izvBusy,'',!!izvBusy)+sq('so','so',izF!=='sve')+sq('iz','iz')+sq('pdf','pdf',false,ima ? '<em class="iz-ok">✓</em>' : '')+sq('zak','zak',izvZa().length>0)+'</div>'+
     '<div class="iz-zb" style="--zf:'+Math.min(1, 9.4/Math.max(...[q.a, q.b, q.r].map(x=>izZnak(x).length))).toFixed(2)+'">'+b('', t('zk_tr'), fmtAmt(q.a))+b('ba', t('iz_bank'), ima || q.b ? fmtAmt(q.b) : '—')+b(q.r || !ima && !q.b ? 'rz' : izvOtv() ? 'ba' : 'ok', t('zk_rz')+cur, ima || q.b ? izZnak(q.r) : '—')+'</div>');
 }
@@ -6481,11 +6483,11 @@ async function izvGemini(file){
   return izvDone({ od:validIsoOrNull(o.od)||'', dok:validIsoOrNull(o.dok)||'', plus, tx });
 }
 /* v103: na ekranu kartice jedan kvadrat „Izvod“ */
-function pgCardHead(title){   /* v106 (Zoran 31.12.): kartica, kategorija, dan: gore standardni kvadrati Info · Sortiraj, a na kartici i Izvod */
+function pgCardHead(title){   /* v106 (Zoran 31.12.): kartica, kategorija, dan: gore okrugla ⓘ i kvadrat Sortiraj, a na kartici i Izvod */
   const kv = (at, ic, tx)=>'<button type="button" '+at+'><span class="icon-btn hd-sq">'+ic+'</span><span class="hd-tx">'+tx+'</span></button>';
-  let h = kv('class="hd-ico ih-b ih-sq" data-ih="ovl" aria-expanded="false" aria-label="'+t('ih_a')+'" onclick="ihTap(this)"', IH_SVG, 'Info')+kv('class="hd-ico" data-sort="s"', IZ_ICO.so, t('zk_i').so);
+  let h = kv('class="hd-ico" data-sort="s"', IZ_ICO.so, t('zk_i').so);
   if(pgChk()){ const z = izvAll(currentProjectId)[pgPath[0].v]; h += kv('class="hd-ico" data-z="izvod" aria-label="'+t('iz_btn')+'"', IZ_ICO.pdf+(z && (z.tx.length || z.cek) ? '<em class="iz-ok">✓</em>' : ''), t('zk_i').izvod); }
-  return settingsHeader(title, 'pgBack').replace(/<\/div>$/, '<div class="topbar pg-top pg-hi">'+h+'</div></div>');
+  return settingsHeader(title, 'pgBack', 'ovl').replace(/<\/div>$/, '<div class="topbar pg-top pg-hi">'+h+'</div></div>');
 }
 /* ručica: prevlačenje reda važi kao „moj redosled“ od onoga što se vidi */
 function pgDrag(ev){
