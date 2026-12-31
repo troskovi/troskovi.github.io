@@ -5,7 +5,7 @@
    - Nema sačuvane kopije → mreža; nema mreže → sačuvana kopija.
    Nova verzija sw.js (novi CACHE_NAME) pri instalaciji uzima sveže fajlove mimo HTTP keša (cache:'reload'). */
 const PREFIKS = 'troskovi-cache-';
-const CACHE_NAME = PREFIKS + 'v120';
+const CACHE_NAME = PREFIKS + 'v121';
 const FILES_TO_CACHE = [
   './',
   './index.html',
@@ -79,6 +79,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (/\/sw\.js$/.test(url.pathname)) return;   // v121: provera nove verzije ide pravo na mrežu i ne čuva se
 
   if (req.mode === 'navigate') {
     if (url.searchParams.has('v')) {

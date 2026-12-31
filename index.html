@@ -1197,6 +1197,7 @@ const I18N = {
     xl_share: 'podeli Excel', xl_share2: 'Viber, WhatsApp, mejl, Drive…', xl_save: 'sačuvaj Excel', xl_save2: 'na telefon',
     rd_1: 'Datum sa računa nije pročitan, upisan je današnji. Dodirni da ga promeniš.', rd_n: 'Datum sa računa nije pročitan, svim stavkama je upisan današnji.',
     tel_title: 'sama na telefon', tel_hint: 'Kopija se pravi kad otvoriš aplikaciju posle upisanog roka, ako se nešto promenilo.', tel_uv: 'Izaberi fasciklu na telefonu. Kopija se odmah napravi, a posle ide sama. Google Drive i dalje radi odvojeno.', tel_go: 'izaberi fasciklu', tel_on: 'uključeno', tel_ok: 'sačuvana', tel_no: 'nije sačuvana na telefon', tel_e: 'Fascikla nije dostupna ili nema mesta. Izaberi je ponovo.', tel_busy: 'čuvam…', tel_none: 'još nije napravljena', tel_f: 'fascikla na telefonu', tel_now: 'sačuvaj sada', tel_ch: 'promeni fasciklu', tel_sent: 'Kopija je sačuvana na telefon.', tel_chg: 'Upiši koliko ti odgovara, od 1 do 365. Kopija se pravi kad otvoriš aplikaciju posle tog roka. Bez izmena se ne pravi. Čuvaju se poslednje 3.', tel_rem: 'Dok se kopija pravi sama, crvena traka se pojavi samo ako kasni.',
+    ver_nova: 'Stigla je nova verzija {n}. Dodirni za osvežavanje.', ver_ok: 'Osveženo: verzija {n}.',
     pq_t: 'Čime je plaćeno?', pq_k: 'Na računu piše kartica, a izabrano je „{x}“. Dodirni karticu.', pq_g: 'Na računu piše gotovina, a izabrano je „{x}“. Dodirni čime je plaćeno.', pq_ost: 'ostavi {x}', pq_ok: 'Plaćanje: {x}',
     nat_saved: 'Sačuvano: „{f}“.', save_err: 'čuvanje nije uspelo:', nat_not: 'Nije sačuvano.', nat_safety: 'Prethodno stanje je sačuvano u „{f}“.',
     nat_move: 'Prelaziš iz Chrome-a?', nat_move2: 'Vrati projekte i troškove iz kopije.', nat_move_btn: 'vrati iz kopije',
@@ -1379,6 +1380,7 @@ const I18N = {
     xl_share: 'share Excel', xl_share2: 'Viber, WhatsApp, email, Drive…', xl_save: 'save Excel', xl_save2: 'to phone',
     rd_1: 'The receipt date could not be read, so today’s was entered. Tap to change it.', rd_n: 'The receipt date could not be read, so all items got today’s date.',
     tel_title: 'auto to phone', tel_hint: 'A backup is made when you open the app after the days you entered, if something changed.', tel_uv: 'Choose a folder on the phone. A backup is made right away, and later by itself. Google Drive still works separately.', tel_go: 'choose folder', tel_on: 'turned on', tel_ok: 'saved', tel_no: 'not saved to phone', tel_e: 'The folder is not available or there is no space. Choose it again.', tel_busy: 'saving…', tel_none: 'not made yet', tel_f: 'folder on the phone', tel_now: 'save now', tel_ch: 'change folder', tel_sent: 'The backup is saved to the phone.', tel_chg: 'Enter what suits you, from 1 to 365. A backup is made when you open the app after that time. Without changes nothing is made. The last 3 are kept.', tel_rem: 'While backups are made by themselves, the red bar appears only if one is late.',
+    ver_nova: 'New version {n} is here. Tap to refresh.', ver_ok: 'Updated: version {n}.',
     pq_t: 'How was it paid?', pq_k: 'The receipt says card, but “{x}” is selected. Tap the card.', pq_g: 'The receipt says cash, but “{x}” is selected. Tap how it was paid.', pq_ost: 'keep {x}', pq_ok: 'Payment: {x}',
     nat_saved: 'Saved: “{f}”.', save_err: 'saving failed:', nat_not: 'Not saved.', nat_safety: 'The previous state was saved in “{f}”.',
     nat_move: 'Moving from Chrome?', nat_move2: 'Restore projects and expenses from a backup.', nat_move_btn: 'restore from backup',
@@ -2180,7 +2182,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 120; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 121; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -4982,7 +4984,7 @@ async function telSend(force){
 async function telIzaberi(){
   if(_telBusy) return; let r; try{ r = await TR_NATIVE.izaberiFasciklu(); }catch(e){ logError(t('errlog_where_backup'), 'telefon: '+(e && e.message || e)); showBanner(t('tel_e')); return; }
   if(!r || r.otkazano || !r.uri) return; const stara = telGet('Uri');
-  if(!persistChecked('troskovi:telUri', r.uri)) return; lsSet('troskovi:telIme', r.ime || '');
+  if(!persistChecked('troskovi:telUri', r.uri)) return; lsSet('troskovi:telIme', String(r.ime || '').trim());
   if(stara && stara!==r.uri) TR_NATIVE.otpustiFasciklu(stara).catch(()=>{});
   if(!stara) lsDelete('troskovi:telPauza'); ['At','Sig','Err'].forEach(k=>lsDelete('troskovi:tel'+k)); telDraw(); telSend(true);
 }
@@ -4998,7 +5000,7 @@ function telRowHtml(){
 function telStatHtml(){
   const e = telGet('Err'), on = telSama();
   return '<div class="settings-card gd-st"><b class="'+(!on ? '' : e ? 'gd-bad' : 'gd-ok')+'">'+(!on ? t('gd_pauza') : e ? '! '+t('tel_no') : '✓ '+t('tel_on'))+'</b><small>'+(_telBusy ? t('tel_busy')+'<br>' : e ? t('tel_e')+'<br>' : '')+
-    t('gd_last')+': '+(telGet('At') ? telWhen() : t('tel_none'))+(on && !e && telGet('At') && !telDue() ? '<br>'+t('gd_next')+': '+dmyFromISO(todayISOFromDate(telNext())) : '')+'<br>'+t('tel_f')+': „'+escapeHtml(telGet('Ime') || '?')+'“</small></div>';
+    t('gd_last')+': '+(telGet('At') ? telWhen() : t('tel_none'))+(on && !e && telGet('At') && !telDue() ? '<br>'+t('gd_next')+': '+dmyFromISO(todayISOFromDate(telNext())) : '')+'<br>'+t('tel_f')+': „'+escapeHtml(telGet('Ime').trim() || '?')+'“</small></div>';
 }
 function telBodyHtml(){
   const red = (fn, em, ik, tx, sub)=>'<button class="settings-row" onclick="'+fn+'"><span class="row-icon">'+ic(em, ik)+'</span><span class="row-label">'+tx+(sub ? '<small>'+sub+'</small>' : '')+'</span><span class="chevron">›</span></button>';
@@ -5696,7 +5698,7 @@ const GUIDE = { 'sr-RS': [
     ["backup", "Rezervna kopija", "Podaci su samo na ovom telefonu. U Chrome-u nestaju kad obrišeš podatke sajta troskovi.github.io, a u Android aplikaciji kad nju obrišeš.", "Zato redovno čuvaj kopiju: Podešavanja → rezervna kopija.", "„podeli kopiju“ je šalje na Google Drive ili mejlom. Tako nije samo na telefonu.", "„izvezi“ je čuva na telefonu, a „uvezi“ vraća podatke iz nje.", "# Sama na Google Drive", "Kad jednom povežeš aplikaciju sa Drive-om, kopija ide sama jednom u 7 dana, ako se nešto promenilo. Broj dana upisuješ sam, od 1 do 365.", "Ode kad otvoriš aplikaciju posle tog roka, a „pošalji sada“ je šalje odmah.", "Za to treba mala skripta na tvom Google nalogu. Upišeš njenu adresu i lozinku i dodirneš „poveži i proveri“.", "Zeleno „stigla“ znači da je na Drive stigla cela. Ako nije, piše zašto, a aplikacija pokušava ponovo.", "Kopije su u fascikli „Kopije aplikacija“, pa „Troškovi“. Ostaju sve iz poslednjih mesec dana, a uvek najmanje 3.", "Prekidač „pravi kopiju sama“ je zaustavlja i ponovo pokreće. Adresa, lozinka i broj dana ostaju. Briše ih samo „zaboravi adresu i lozinku“.", "# Sama na telefon", "U Android aplikaciji „sama na telefon“ čuva kopiju u fasciklu koju izabereš. Vraćaš je preko „uvezi“.", "Kopija na telefonu ne pomaže ako telefon izgubiš, zato neka i Drive ostane uključen.", "# Vraćanje sa Drive-a", "„vrati sa Drive-a“ pokaže sve kopije po datumu, a najnovija je već označena. Izaberi jednu i dodirni „vrati“.", "Vraćanje zamenjuje sve u aplikaciji. Ako ti treba i sadašnje stanje, prvo dodirni „pošalji sada“.", "Dok se kopija ne preuzme cela, ništa se ne menja.", "# Nov telefon", "Upiši istu adresu i lozinku, dodirni „poveži i proveri“, pa „vrati sa Drive-a“.", "# Fascikla i podsetnik", "„fascikla za izvoz“: izvoz ide pravo u nju i tu ostaju poslednje 3 kopije.", "Kad dugo nema kopije, gore se pojavi crvena traka. Broj dana biraš sam, a početno je 7.", "# Pogrešan uvoz", "Pre uvoza se trenutno stanje samo sačuva u fajl „troskovi-pre-uvoza“ sa datumom.", "Uvezi taj fajl i sve je kao pre.", "# Šta nije u kopiji", "Korpa, AI ključ i lozinka za Drive ne idu u kopiju. Beleške idu.", "Ako piše „NIJE SAČUVANO!“, telefon nije upisao podatke, najčešće zbog punog prostora."],
     ["excel", "Excel", "Podešavanja → Excel čuva otvoren projekat kao tabelu ili uvozi tabelu.", "U Android aplikaciji „podeli Excel“ šalje tabelu na Viber, WhatsApp, mejl ili Drive.", "Tabela se uvozi u ovaj ili u nov projekat.", "Red čiji datum ne postoji ili nije prepoznat dobija današnji. Obaveštenje kaže koliko ih je."],
     ["look", "Jezik, tema i slova", "Jezik aplikacije je srpski ili engleski. Na njemu su i opisi troškova koje piše AI.", "Tema menja izgled. Ima ih pet, a promena se vidi odmah.", "Veličina fonta je obična, veća ili najveća. Pamti se posebno za svaku temu.", "Podaci o projektu i Excel važe samo za otvoren projekat. Ostala podešavanja važe za sve."],
-    ["ver", "Nova verzija i greške", "Broj verzije piše na dnu Podešavanja.", "Nova verzija se preuzme sama i vidi se od sledećeg otvaranja.", "Ako se desi greška, ispod verzije piše crveno koliko ih je.", "Dodir otvara dnevnik grešaka, a „Kopiraj“ ga kopira da ga pošalješ."]
+    ["ver", "Nova verzija i greške", "Broj verzije piše na dnu Podešavanja.", "Nova verzija se preuzme sama kad otvoriš aplikaciju ili joj se vratiš, i ekran se osveži.", "Ako tada nešto radiš, ne prekida te. Obaveštenje kaže da je stigla, a dodir na njega osvežava.", "Ako se desi greška, ispod verzije piše crveno koliko ih je.", "Dodir otvara dnevnik grešaka, a „Kopiraj“ ga kopira da ga pošalješ."]
   ]]
 ], 'en-US': [
   ["Basics", [
@@ -5737,7 +5739,7 @@ const GUIDE = { 'sr-RS': [
     ["backup", "Backup", "Your data is only on this phone. In Chrome it is gone if you clear the site data of troskovi.github.io, and in the Android app if you uninstall it.", "So save a backup regularly: Settings → backup.", "“share backup” sends it to Google Drive or by email. That way it is not only on the phone.", "“export” saves it on the phone, and “import” brings the data back from it.", "# Auto to Google Drive", "Once the app is connected to Drive, a backup goes by itself every 7 days, if something changed. You enter the number of days yourself, from 1 to 365.", "It goes when you open the app after that time, and “send now” sends it right away.", "It needs a small script on your Google account. Enter its address and password and tap “connect and check”.", "Green “arrived” means the whole backup is on Drive. If not, it says why, and the app tries again.", "Backups are in the folder “Kopije aplikacija”, then “Troškovi”. All from the last month stay, and always at least 3.", "The switch “back up by itself” stops it and starts it again. The address, password and days stay. Only “forget address and password” deletes them.", "# Auto to phone", "In the Android app, “auto to phone” saves a backup in a folder you choose. Restore it with “import”.", "A backup on the phone does not help if you lose the phone, so keep Drive on too.", "# Restoring from Drive", "“restore from Drive” shows all backups by date, with the latest already selected. Choose one and tap “restore”.", "Restoring replaces everything in the app. If you also need the current state, tap “send now” first.", "Nothing changes until the whole backup is downloaded.", "# New phone", "Enter the same address and password, tap “connect and check”, then “restore from Drive”.", "# Folder and reminder", "“export folder”: export goes straight into it, and the last 3 backups stay there.", "When there is no backup for a long time, a red bar appears at the top. You choose the number of days; it starts at 7.", "# Wrong import", "Before an import the current state is saved by itself to a “troskovi-pre-uvoza” file with the date.", "Import that file and everything is as before.", "# What is not in the backup", "The trash, the AI key and the Drive password are not in the backup. Notes are.", "If it says “NOT SAVED!”, the phone did not write the data, usually because storage is full."],
     ["excel", "Excel", "Settings → Excel saves the open project as a spreadsheet or imports one.", "In the Android app, “share Excel” sends the spreadsheet to Viber, WhatsApp, email or Drive.", "A spreadsheet is imported into this project or a new one.", "A row whose date does not exist or is not recognized gets today’s date. The notice says how many there were."],
     ["look", "Language, theme and text", "The app language is Serbian or English. AI also writes the expense descriptions in it.", "The theme changes the look. There are five, and the change shows right away.", "Text size is normal, larger or largest. It is remembered separately for each theme.", "Project details and Excel apply only to the open project. Other settings apply to all."],
-    ["ver", "New version and errors", "The version number is at the bottom of Settings.", "A new version downloads by itself and shows from the next opening.", "If an error happens, a red count appears below the version.", "Tapping it opens the error log, and “Copy” copies it so you can send it."]
+    ["ver", "New version and errors", "The version number is at the bottom of Settings.", "A new version downloads by itself when you open the app or come back to it, and the screen refreshes.", "If you are doing something, it does not interrupt you. A notice says it is here, and tapping it refreshes.", "If an error happens, a red count appears below the version.", "Tapping it opens the error log, and “Copy” copies it so you can send it."]
   ]]
 ] };
 function guideGroups(){ return GUIDE[resolveAppLanguage()] || GUIDE['sr-RS']; }
@@ -7517,6 +7519,35 @@ applyTheme(getTheme());
 try{ history.scrollRestoration = 'manual'; }catch(e){}
 loadAll();
 window.addEventListener('load', ()=>{ if(window.scrollY===0) scrollToLastEntry(); });
+
+/* ---- v121 (Zoran 31.12.): nova verzija se prikaže sama, bez zatvaranja aplikacije. Pri otvaranju i povratku čita broj iz sw.js; kad je novija,
+   prvo se CEO nov keš preuzme i uključi (da se nova strana i stari cap/*.js ne pomešaju), pa:
+   ništa nije dodirnuto ni otvoreno → osveži se sama; inače čeka da se zatvore prozori i AI, pa obaveštenje, dodir osvežava. ---- */
+let _verT = 0, _verOd = Date.now(), _verDodir = 0, _verRadi = false;
+document.addEventListener('pointerdown', ()=>{ _verDodir = Date.now(); }, true);
+document.addEventListener('keydown', ()=>{ _verDodir = Date.now(); }, true);
+function verZauzeto(){ return overlayStack.length>0 || !!selectedPhoto || _gdBusy || _telBusy || _gdVr || _qRunning || isProcessing || exitBackdrop.style.display!=='none' || !!document.querySelector('.modal-backdrop:not(#exitBackdrop)'); }
+function verMirno(){ return _verDodir < _verOd && !document.hidden && !verZauzeto() && qIdle() && !searchOpen; }
+function verOsvezi(n){ lsSet('troskovi:verPok', n+'|'+Date.now()); location.reload(); }
+async function verProveri(){
+  if(_verRadi || document.hidden || navigator.onLine===false || !navigator.serviceWorker || Date.now()-_verT<60000) return;
+  _verRadi = true; _verT = Date.now(); const cekaj = ms=>new Promise(r=>setTimeout(r, ms));
+  try{
+    const reg = await navigator.serviceWorker.getRegistration(); if(!reg) return;
+    const r = await fetch('./sw.js?p='+Date.now(), { cache:'no-store' }); if(!r.ok) return;
+    const m = /CACHE_NAME = PREFIKS \+ 'v(\d+)'/.exec(await r.text()), n = m ? +m[1] : 0; if(n<=APP_VERSION) return;
+    const p = String((lsGet('troskovi:verPok')||{}).value || '').split('|'); if(+p[0]===n && Date.now()-(+p[1])<600000) return;   /* već pokušano: bez vrtenja u krug */
+    await reg.update(); let ok = false;
+    for(let i=0; i<60 && !ok; i++){ ok = !reg.installing && !reg.waiting && await caches.has('troskovi-cache-v'+n); if(!ok) await cekaj(500); }
+    if(!ok) return;   /* spor internet: sledeći put */
+    if(verMirno()) return verOsvezi(n);
+    while(verZauzeto() || document.hidden) await cekaj(1500);
+    showNote(t('ver_nova').replace('{n}', n), { ms:20000, tap:()=>{ if(!verZauzeto()) verOsvezi(n); } });
+  }catch(e){ console.error(e); } finally{ _verRadi = false; }
+}
+setTimeout(verProveri, 1500);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ _verOd = Date.now(); setTimeout(verProveri, 600); } });
+{ const p = String((lsGet('troskovi:verPok')||{}).value || '').split('|'); if(+p[0]===APP_VERSION){ lsDelete('troskovi:verPok'); showNote(t('ver_ok').replace('{n}', APP_VERSION), { ms:3000 }); } }
 
 // Registracija service worker-a za rad bez interneta (offline)
 if('serviceWorker' in navigator){
