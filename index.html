@@ -7197,7 +7197,7 @@ function ucitajXlsx(){
 let _xlRadi = false;
 function exportXlsx(podeli){
   if(_xlRadi) return; _xlRadi = true; setTimeout(()=>{ _xlRadi = false; }, 1500);   /* v116: dvostruki dodir */
-  ucitajXlsx().then(()=>exportXlsxSad(podeli)).catch(e=>{ try{ logError('Excel', String(e && e.message || e)); }catch(x){} showBanner(t('excel_lib_error'), 'error'); });
+  ucitajXlsx().then(()=>exportXlsxSad(podeli)).catch(e=>{ _xlRadi = false; try{ logError('Excel', String(e && e.message || e)); }catch(x){} showBanner(t('excel_lib_error'), 'error'); });
 }
 async function exportXlsxSad(podeli){
   if(entries.length===0){ showBanner(t('no_items_to_export')); return; }
