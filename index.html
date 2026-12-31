@@ -32,6 +32,8 @@
   if(raw && raw.charAt(0)==='{'){ z = parseFloat(JSON.parse(raw)[th]); }
   if(z>1 && z<=1.3) document.documentElement.style.setProperty('--fs', String(z)); }catch(e){} })();   /* v59: veličina fonta po temi */   /* v58: veličina slova */
 </script>
+<!-- v116: samo u Android aplikaciji (Capacitor) most ka telefonu, window.TR_NATIVE; u Chrome-u se ništa ne učitava -->
+<script>if(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()){ document.write('<script src="cap/capacitor.js"><\/script><script src="cap/tr-native.js"><\/script>'); }</script>
 <!-- fontovi su ugrađeni u stil ispod (rade bez interneta i ne zavise od Google-a) -->
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -530,6 +532,7 @@ body{ -webkit-user-select:none; user-select:none; }
 input, textarea, [contenteditable], .chat-bubble, .chat-bubble *{ -webkit-user-select:text; user-select:text; }
 /* ===== v9: obaveštenje gore, bez „Vrati“; v48: MODUL obavestenja v2 — lebdi preko gornjeg reda, ekran se ne pomera ===== */
 :root{ --note-c:var(--hd-acc, var(--blue-deep)); }
+.nat-mv{ margin:0 0 26px; } .nat-mv .create-btn{ display:block; width:100%; min-height:52px; margin:12px 0 0; padding:14px; border:0; border-radius:16px; font:600 calc(16px * var(--fs,1))/1.3 inherit; font-family:inherit; }
 .note-top{ display:none; position:fixed; top:0; left:0; right:0; z-index:500; padding:calc(8px + env(safe-area-inset-top,0px)) 12px 0; box-sizing:border-box; background:transparent; pointer-events:none; }
 .note-top.on{ display:block; }
 .note-top .note-bar{ pointer-events:auto; cursor:pointer; touch-action:none; background:color-mix(in srgb, var(--note-c) 22%, var(--bg-card)); box-shadow:0 6px 22px rgba(0,0,0,.28); }
@@ -1190,6 +1193,9 @@ const I18N = {
     save: 'sačuvaj',
     export_project_excel: 'izvezi ovaj projekat u Excel',
     import_excel: 'uvezi iz Excela',
+    xl_share: 'podeli Excel', xl_share2: 'Viber, WhatsApp, mejl, Drive…', xl_save: 'sačuvaj Excel', xl_save2: 'na telefon',
+    nat_saved: 'Sačuvano: „{f}“.', save_err: 'čuvanje nije uspelo:', nat_not: 'Nije sačuvano.', nat_safety: 'Prethodno stanje je sačuvano u „{f}“.',
+    nat_move: 'Prelaziš iz Chrome-a?', nat_move2: 'Vrati projekte i troškove iz kopije.', nat_move_btn: 'vrati iz kopije',
     excel_import_bad_columns: 'fajl ne izgleda kao izvoz iz ove aplikacije (nedostaju kolone opis/iznos).',
     excel_import_no_items: 'nije pronađena nijedna validna stavka u fajlu.',
     excel_import_generic_error: 'greška pri čitanju Excel fajla.',
@@ -1366,6 +1372,9 @@ const I18N = {
     save: 'save',
     export_project_excel: 'export this project to Excel',
     import_excel: 'import from Excel',
+    xl_share: 'share Excel', xl_share2: 'Viber, WhatsApp, email, Drive…', xl_save: 'save Excel', xl_save2: 'to phone',
+    nat_saved: 'Saved: “{f}”.', save_err: 'saving failed:', nat_not: 'Not saved.', nat_safety: 'The previous state was saved in “{f}”.',
+    nat_move: 'Moving from Chrome?', nat_move2: 'Restore projects and expenses from a backup.', nat_move_btn: 'restore from backup',
     excel_import_bad_columns: 'this file doesn\'t look like an export from this app (missing description/amount columns).',
     excel_import_no_items: 'no valid items found in the file.',
     excel_import_generic_error: 'error reading the Excel file.',
@@ -1647,6 +1656,7 @@ function applyTheme(id){
   document.documentElement.setAttribute('data-theme', th.id);
   const meta = document.getElementById('metaThemeColor');
   if(meta) meta.setAttribute('content', th.bar);
+  if(window.TR_NATIVE) TR_NATIVE.traka(th.bar);
 }
 function setTheme(id){
   if(!THEMES.some(x=>x.id===id)) return;
@@ -2091,6 +2101,7 @@ function lastBackupDisplay(){
 }
 function todayISOFromDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function backupReminderHtml(){
+  if(window.TR_NATIVE && !hasAnyEntries()) return '';   /* v116: tek instalirana aplikacija — nema šta da se čuva */
   const last = getLastBackupDate();
   const interval = gdOn() ? Math.max(getBackupIntervalDays(), gdEvery()+2) : getBackupIntervalDays();   /* v102: dok Drive radi, traka samo kad kopija kasni */
   let msg = null;
@@ -2139,6 +2150,7 @@ async function loadAll(){
   render();
   scrollToLastEntry();
   sharedStart(); qRun();   /* v74 */
+  if(window.TR_NATIVE) TR_NATIVE.naPrijem(natPrijem);   /* v116: događaj čeka i ako je stigao pre učitavanja */
 }
 /* v34: lsSet vraća null kad upis ne uspe (pun prostor, zabrana) — ranije se to tiho gutalo: trošak se video na ekranu,
    a posle zatvaranja nestajao. Sada odmah crveno upozorenje (najviše jednom u 4 s). */
@@ -2161,7 +2173,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 115; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 116; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -2186,8 +2198,10 @@ function greskeRec(n){
   if(resolveAppLanguage()!=='sr-RS') return n===1 ? 'error' : 'errors';
   const d=n%10, s=n%100; if(d===1 && s!==11) return 'greška'; if(d>=2 && d<=4 && (s<12 || s>14)) return 'greške'; return 'grešaka';
 }
+/* v116: u Android aplikaciji uz verziju stoji i broj APK-a */
+let _apkTx = ''; if(window.TR_NATIVE) TR_NATIVE.apk().then(x=>{ _apkTx = ' · '+x; updateErrBadge(); }).catch(()=>{});
 function errBadgeHtml(){ const n = getErrLog().length; return n ? '<button class="err-count" id="errCount" onclick="openSettingsSub(\'errlog\')">'+n+' '+greskeRec(n)+'</button>' : ''; }
-function updateErrBadge(){ const v = document.getElementById('appVersionLabel'); if(v) v.innerHTML = t('version_label')+' '+APP_VERSION+errBadgeHtml(); }
+function updateErrBadge(){ const v = document.getElementById('appVersionLabel'); if(v) v.innerHTML = t('version_label')+' '+APP_VERSION+_apkTx+errBadgeHtml(); }
 function errTimeText(iso){ const d = new Date(iso), p = n=>String(n).padStart(2,'0'); return p(d.getDate())+'.'+p(d.getMonth()+1)+'. '+p(d.getHours())+':'+p(d.getMinutes()); }
 function errLogText(){ return getErrLog().map(x=> errTimeText(x.at)+' · v'+x.v+' · '+x.where+'\n'+x.msg).join('\n\n'); }
 function errLogBodyHtml(){
@@ -3337,6 +3351,18 @@ function sharedStart(){
   history.replaceState(history.state, '', location.pathname);
   if(m[1]==='1') shPitaj(); else showBanner(t('share_bad'));
 }
+/* v116: „Podeli“ → Troškovi u Android aplikaciji. Isti put kao u Chrome-u: fajlovi u bazu pod 'podeljeno', pa pitanje račun ili izvod.
+   Kad je nešto otvoreno, stranica se učita ponovo sa ?podeljeno=1 — tačno ono što Chrome uradi pri deljenju. */
+let _natPrijem = Promise.resolve();
+function natPrijem(){
+  _natPrijem = _natPrijem.then(async ()=>{
+    const r = await TR_NATIVE.prijem();
+    if(r.greske) showBanner(t('share_bad'));
+    if(!r.fajlovi.length) return;
+    await devKv('put', 'podeljeno', ((await devKv('get', 'podeljeno')) || []).concat(r.fajlovi));
+    if(overlayStack.length || selectedPhoto || isProcessing) location.replace('./index.html?podeljeno=1'); else await shPitaj();
+  }).catch(e=>{ logError('Podeli', String(e && e.message || e)); showBanner(t('share_bad')); });
+}
 async function handleIncomingItems(parseFn, srcText, photo){
   const payId = payActiveId(), pid = currentProjectId, day = todayISO();   /* izbor u trenutku slanja, ne kad AI odgovori */
   const giveBack = ()=>{ const mi = document.getElementById('manualInput'); if(photo && !selectedPhoto){ selectedPhoto = photo; render(); }
@@ -3976,6 +4002,11 @@ function groupBlockHtml(label, items, mode, dispCur, payMap, catMap, pg){
     '<tr class="total-row"><td>'+t('total')+'</td><td class="col-amt num">'+amtHtml(fmtAmt(groupTotal), dispCur.toLowerCase())+(groupMissing.length?('<span class="sub no-rate" onclick="event.stopPropagation(); openRateModal(\''+groupMissing[0]+'\')">'+missingText(groupMissing.length)+'</span>'):'')+'</td></tr>'+
     '</tbody></table></div>' };
 }
+/* v116: prvo otvaranje Android aplikacije — podaci iz Chrome-a dolaze samo preko kopije */
+function natMoveHtml(){
+  if(!window.TR_NATIVE || hasAnyEntries()) return '';
+  return '<div class="nat-mv">'+t('nat_move')+'<br>'+t('nat_move2')+'<button type="button" class="create-btn" onclick="document.getElementById(\'natFile\').click()">'+t('nat_move_btn')+'</button><input type="file" id="natFile" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="handleImportFile(this)"></div>';
+}
 function render(){
   const app = document.getElementById('app');
   const _mi = document.getElementById('manualInput'), _miText = _mi ? _mi.value : draftGet();
@@ -3998,7 +4029,7 @@ function render(){
   /* privremeni zbir pretrage: samo pronađene stavke, ništa se ne čuva */
   let foundCount = 0, foundTotal = 0; const foundMissing = [];
   if(groupKeys.length===0){
-    listHtml = '<div class="empty">'+t('empty_project')+'<br>'+(getApiKey() ? t('empty_project_hint')+'<br><button type="button" class="ih-m" onclick="ihOpen(\'add\')">'+t('ih_add')+'\u00a0›</button>' : t('ne_hint')+'<br><button type="button" class="ih-m" onclick="aiNeedKey(()=>render())">✨ '+t('ne_ai')+'\u00a0›</button>')+'</div>';
+    listHtml = '<div class="empty">'+natMoveHtml()+t('empty_project')+'<br>'+(getApiKey() ? t('empty_project_hint')+'<br><button type="button" class="ih-m" onclick="ihOpen(\'add\')">'+t('ih_add')+'\u00a0›</button>' : t('ne_hint')+'<br><button type="button" class="ih-m" onclick="aiNeedKey(()=>render())">✨ '+t('ne_ai')+'\u00a0›</button>')+'</div>';
   } else {
     listHtml = groupKeys.map(key=>{
       let items = groups[key];
@@ -4510,15 +4541,9 @@ function exportSelectedProjects(){
     };
   });
   const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'troskovi-izabrani-'+todayISO()+'.json';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url), 1000);
-  showBanner(t('exported_projects')+' '+ids.length+' '+t('projects_word')+'.', 'info');
+  saveBlob(blob, 'troskovi-izabrani-'+todayISO()+'.json').then(s=>{
+    if(!s) showBanner(t('nat_not')); else showBanner(t('exported_projects')+' '+ids.length+' '+t('projects_word')+'.', 'info');
+  }).catch(e=>{ logError(t('errlog_where_backup'), e && e.message ? e.message : e); showBanner(t('backup_failed')); });
 }
 function confirmDeleteSelectedProjects(){
   const n = selectedProjectIds.size;
@@ -4689,7 +4714,7 @@ requestPersistentStorage();
 const BACKUP_KEEP = 3;
 const BACKUP_NAME_RE = /^troskovi-backup-\d{4}-\d{2}-\d{2}\.json$/;
 let backupDirHandle = null;
-function backupDirSupported(){ return 'showDirectoryPicker' in window; }
+function backupDirSupported(){ return !window.TR_NATIVE && 'showDirectoryPicker' in window; }
 function devDb(){
   return new Promise((res, rej)=>{
     const r = indexedDB.open('troskovi-uredjaj', 1);
@@ -4765,6 +4790,12 @@ async function writeBackupToDir(dir, blob, fileName){
     names.sort().reverse();
     for(const old of names.slice(BACKUP_KEEP)) await dir.removeEntry(old);
   }catch(e){ console.error(e); }
+}
+/* v116: Chrome preuzima (uvek true); Android aplikacija pita gde („Sačuvaj kao“) → ime sačuvanog fajla ili false kad se odustane */
+async function saveBlob(blob, fileName){
+  if(!window.TR_NATIVE){ downloadBackup(blob, fileName); return true; }
+  const r = await TR_NATIVE.sacuvaj(blob, fileName);
+  return r && r.otkazano ? false : ((r && r.ime) || fileName);
 }
 function downloadBackup(blob, fileName){
   const url = URL.createObjectURL(blob);
@@ -4937,8 +4968,9 @@ async function exportBackup(){
       try{ await writeBackupToDir(backupDirHandle, blob, fileName); msg = t('bdir_written').replace('{f}', backupDirHandle.name); }
       catch(e){ console.error(e); logError(t('errlog_where_backup'), e && e.message ? e.message : e); downloadBackup(blob, fileName); msg = t('bdir_write_failed').replace('{f}', backupDirHandle.name); }
     }else{
-      downloadBackup(blob, fileName);
-      msg = backupDirHandle ? t('bdir_unavailable') : t('backup_downloaded');
+      const s = await saveBlob(blob, fileName);
+      if(!s){ showBanner(t('nat_not')); return; }   /* v116: odustao u „Sačuvaj kao“ → kopija se ne beleži */
+      msg = s!==true ? t('nat_saved').replace('{f}', s) : backupDirHandle ? t('bdir_unavailable') : t('backup_downloaded');
     }
     markBackupDone();
     render();
@@ -4999,8 +5031,9 @@ async function saveSafetyCopy(){
       return t('safety_in_dir').replace('{f}', backupDirHandle.name);
     }catch(e){ console.error(e); logError(t('errlog_where_backup'), e && e.message ? e.message : e); downloadBackup(blob, fileName); return t('safety_downloaded')+' '+t('bdir_reselect'); }
   }
-  downloadBackup(blob, fileName);
-  return t('safety_downloaded');
+  const s = await saveBlob(blob, fileName);
+  if(!s) throw new Error(t('nat_not'));   /* v116: bez kopije nema zamene */
+  return s!==true ? t('nat_safety').replace('{f}', s) : t('safety_downloaded');
 }
 async function importWithSafetyCopy(backup){
   let where = '';
@@ -5379,7 +5412,7 @@ function renderSettingsTiles(){
     settingsTile(ic('✨','sSpark'), t('tile_ai'), (getApiKey() ? t('key_status_set') : t('key_status_missing'))+' · '+aidnModel(aiModelId()).name, "openSettingsSub('ai')")+
     settingsTile(ic('♻️','sRestore'), t('tr_tile'), trashTileSub(), "openSettingsSub('trash')")+
     settingsTile(ic('📖','sBook'), t('guide_tile'), t('guide_sub'), "openSettingsSub('guide')")+
-    '<div class="settings-hint" id="appVersionLabel" style="text-align:center; padding-top:16px;">'+t('version_label')+' '+APP_VERSION+errBadgeHtml()+'</div>'+
+    '<div class="settings-hint" id="appVersionLabel" style="text-align:center; padding-top:16px;">'+t('version_label')+' '+APP_VERSION+_apkTx+errBadgeHtml()+'</div>'+
     '</div>';
   m.scrollTop = 0;
 }
@@ -5533,7 +5566,7 @@ const GUIDE = { 'sr-RS': [
   ]],
   ["Sigurnost i podešavanja", [
     ["backup", "Rezervna kopija", "Podaci su samo na ovom telefonu, u Chrome-u. Kad obrišeš podatke sajta troskovi.github.io, nestaju.", "Zato redovno čuvaj kopiju: Podešavanja → rezervna kopija.", "„podeli kopiju“ je šalje na Google Drive ili mejlom. Tako nije samo na telefonu.", "„izvezi“ je čuva na telefonu, a „uvezi“ vraća podatke iz nje.", "# Sama na Google Drive", "Kad jednom povežeš aplikaciju sa Drive-om, kopija ide sama jednom u 7 dana, ako se nešto promenilo. Broj dana upisuješ sam, od 1 do 365.", "Ode kad otvoriš aplikaciju posle tog roka, a „pošalji sada“ je šalje odmah.", "Za to treba mala skripta na tvom Google nalogu. Upišeš njenu adresu i lozinku i dodirneš „poveži i proveri“.", "Zeleno „stigla“ znači da je na Drive stigla cela. Ako nije, piše zašto, a aplikacija pokušava ponovo.", "Kopije su u fascikli „Kopije aplikacija“, pa „Troškovi“. Ostaju sve iz poslednjih mesec dana, a uvek najmanje 3.", "# Vraćanje sa Drive-a", "„vrati sa Drive-a“ pokaže sve kopije po datumu, a najnovija je već označena. Izaberi jednu i dodirni „vrati“.", "Vraćanje zamenjuje sve u aplikaciji. Ako ti treba i sadašnje stanje, prvo dodirni „pošalji sada“.", "Dok se kopija ne preuzme cela, ništa se ne menja.", "# Nov telefon", "Upiši istu adresu i lozinku, dodirni „poveži i proveri“, pa „vrati sa Drive-a“.", "# Fascikla i podsetnik", "„fascikla za izvoz“: izvoz ide pravo u nju i tu ostaju poslednje 3 kopije.", "Kad dugo nema kopije, gore se pojavi crvena traka. Broj dana biraš sam, a početno je 7.", "# Pogrešan uvoz", "Pre uvoza se trenutno stanje samo sačuva u fajl „troskovi-pre-uvoza“ sa datumom.", "Uvezi taj fajl i sve je kao pre.", "# Šta nije u kopiji", "Korpa, AI ključ i lozinka za Drive ne idu u kopiju. Beleške idu.", "Ako piše „NIJE SAČUVANO!“, telefon nije upisao podatke, najčešće zbog punog prostora."],
-    ["excel", "Excel", "Podešavanja → Excel čuva otvoren projekat kao tabelu ili uvozi tabelu.", "Tabela se uvozi u ovaj ili u nov projekat.", "Red čiji datum ne postoji ili nije prepoznat dobija današnji. Obaveštenje kaže koliko ih je."],
+    ["excel", "Excel", "Podešavanja → Excel čuva otvoren projekat kao tabelu ili uvozi tabelu.", "U Android aplikaciji „podeli Excel“ šalje tabelu na Viber, WhatsApp, mejl ili Drive.", "Tabela se uvozi u ovaj ili u nov projekat.", "Red čiji datum ne postoji ili nije prepoznat dobija današnji. Obaveštenje kaže koliko ih je."],
     ["look", "Jezik, tema i slova", "Jezik aplikacije je srpski ili engleski. Na njemu su i opisi troškova koje piše AI.", "Tema menja izgled. Ima ih pet, a promena se vidi odmah.", "Veličina fonta je obična, veća ili najveća. Pamti se posebno za svaku temu.", "Podaci o projektu i Excel važe samo za otvoren projekat. Ostala podešavanja važe za sve."],
     ["ver", "Nova verzija i greške", "Broj verzije piše na dnu Podešavanja.", "Nova verzija se preuzme sama i vidi se od sledećeg otvaranja.", "Ako se desi greška, ispod verzije piše crveno koliko ih je.", "Dodir otvara dnevnik grešaka, a „Kopiraj“ ga kopira da ga pošalješ."]
   ]]
@@ -5574,7 +5607,7 @@ const GUIDE = { 'sr-RS': [
   ]],
   ["Safety and settings", [
     ["backup", "Backup", "Your data is only on this phone, in Chrome. If you clear the site data of troskovi.github.io, it is gone.", "So save a backup regularly: Settings → backup.", "“share backup” sends it to Google Drive or by email. That way it is not only on the phone.", "“export” saves it on the phone, and “import” brings the data back from it.", "# Auto to Google Drive", "Once the app is connected to Drive, a backup goes by itself every 7 days, if something changed. You enter the number of days yourself, from 1 to 365.", "It goes when you open the app after that time, and “send now” sends it right away.", "It needs a small script on your Google account. Enter its address and password and tap “connect and check”.", "Green “arrived” means the whole backup is on Drive. If not, it says why, and the app tries again.", "Backups are in the folder “Kopije aplikacija”, then “Troškovi”. All from the last month stay, and always at least 3.", "# Restoring from Drive", "“restore from Drive” shows all backups by date, with the latest already selected. Choose one and tap “restore”.", "Restoring replaces everything in the app. If you also need the current state, tap “send now” first.", "Nothing changes until the whole backup is downloaded.", "# New phone", "Enter the same address and password, tap “connect and check”, then “restore from Drive”.", "# Folder and reminder", "“export folder”: export goes straight into it, and the last 3 backups stay there.", "When there is no backup for a long time, a red bar appears at the top. You choose the number of days; it starts at 7.", "# Wrong import", "Before an import the current state is saved by itself to a “troskovi-pre-uvoza” file with the date.", "Import that file and everything is as before.", "# What is not in the backup", "The trash, the AI key and the Drive password are not in the backup. Notes are.", "If it says “NOT SAVED!”, the phone did not write the data, usually because storage is full."],
-    ["excel", "Excel", "Settings → Excel saves the open project as a spreadsheet or imports one.", "A spreadsheet is imported into this project or a new one.", "A row whose date does not exist or is not recognized gets today’s date. The notice says how many there were."],
+    ["excel", "Excel", "Settings → Excel saves the open project as a spreadsheet or imports one.", "In the Android app, “share Excel” sends the spreadsheet to Viber, WhatsApp, email or Drive.", "A spreadsheet is imported into this project or a new one.", "A row whose date does not exist or is not recognized gets today’s date. The notice says how many there were."],
     ["look", "Language, theme and text", "The app language is Serbian or English. AI also writes the expense descriptions in it.", "The theme changes the look. There are five, and the change shows right away.", "Text size is normal, larger or largest. It is remembered separately for each theme.", "Project details and Excel apply only to the open project. Other settings apply to all."],
     ["ver", "New version and errors", "The version number is at the bottom of Settings.", "A new version downloads by itself and shows from the next opening.", "If an error happens, a red count appears below the version.", "Tapping it opens the error log, and “Copy” copies it so you can send it."]
   ]]
@@ -5625,7 +5658,10 @@ function openSettingsSub(which){
     title = t('tile_excel');
     body =
       '<div class="settings-card">'+
-      '<button class="settings-row" onclick="exportXlsx()"><span class="row-icon">'+ic('⬇','sDown')+'</span><span class="row-label">'+t('export_project_excel')+'</span><span class="chevron">›</span></button>'+
+      (window.TR_NATIVE ?   /* v116: Chrome ne deli .xlsx (MDN Navigator.share), Android aplikacija deli */
+        '<button class="settings-row" onclick="exportXlsx(true)"><span class="row-icon">'+ic('📤','sShare')+'</span><span class="row-label">'+t('xl_share')+'<small>'+t('xl_share2')+'</small></span><span class="chevron">›</span></button>'+
+        '<button class="settings-row" onclick="exportXlsx()"><span class="row-icon">'+ic('⬇','sDown')+'</span><span class="row-label">'+t('xl_save')+'<small>'+t('xl_save2')+'</small></span><span class="chevron">›</span></button>' :
+        '<button class="settings-row" onclick="exportXlsx()"><span class="row-icon">'+ic('⬇','sDown')+'</span><span class="row-label">'+t('export_project_excel')+'</span><span class="chevron">›</span></button>')+
       '<button class="settings-row" onclick="triggerImportExcel()"><span class="row-icon">'+ic('📥','sUp')+'</span><span class="row-label">'+t('import_excel')+'</span><span class="chevron">›</span></button>'+
       '</div>'+
       '<input type="file" id="excelImportInput" accept="*/*" style="display:none" onchange="handleExcelImportFile(this)">';
@@ -5738,7 +5774,7 @@ function aiLvl(stage){ _aiStk.push(_aiStage); _aiStage = stage; aiDraw(); pushOv
 function aiLvlDom(){ _aiStage = _aiStk.pop() || 'main'; aiDraw(); }
 /* AI je zatražen, a nema ključa: otvori baš taj ekran, bez pločica; nazad vraća tamo odakle je otvoren */
 function aiNeedKey(done){ openProjectSettings(); _aiFrom = done || (()=>{}); settingsSubOpen = true; openSettingsSub('ai'); }
-function aiGoStudio(){ if(_aiStage==='guide' || _aiStage==='back'){ _aiStage = 'back'; aiDraw(); } else aiLvl('back'); window.open(AI_STUDIO_URL, '_blank', 'noopener'); }
+function aiGoStudio(){ if(_aiStage==='guide' || _aiStage==='back'){ _aiStage = 'back'; aiDraw(); } else aiLvl('back'); if(window.TR_NATIVE) TR_NATIVE.otvori(AI_STUDIO_URL).catch(()=>{}); else window.open(AI_STUDIO_URL, '_blank', 'noopener'); }
 function aiSay(x, cls){ const e = document.getElementById('aiSt'); if(e){ e.textContent = x; e.className = 'settings-hint ai-st '+(cls||''); } }
 function aiKeyOk(v){ return !!v && !/\s/.test(v) && v.length>=20 && v.length<=300; }
 async function aiPing(key){
@@ -7158,10 +7194,12 @@ function ucitajXlsx(){
   }).catch(e=>{ _xlsxObecanje = null; throw e; });
   return _xlsxObecanje;
 }
-function exportXlsx(){
-  ucitajXlsx().then(exportXlsxSad).catch(e=>{ try{ logError('Excel', String(e && e.message || e)); }catch(x){} showBanner(t('excel_lib_error'), 'error'); });
+let _xlRadi = false;
+function exportXlsx(podeli){
+  if(_xlRadi) return; _xlRadi = true; setTimeout(()=>{ _xlRadi = false; }, 1500);   /* v116: dvostruki dodir */
+  ucitajXlsx().then(()=>exportXlsxSad(podeli)).catch(e=>{ try{ logError('Excel', String(e && e.message || e)); }catch(x){} showBanner(t('excel_lib_error'), 'error'); });
 }
-function exportXlsxSad(){
+async function exportXlsxSad(podeli){
   if(entries.length===0){ showBanner(t('no_items_to_export')); return; }
   const proj = currentProject();
   const dispCur = displayCurrency();
@@ -7301,6 +7339,17 @@ function exportXlsxSad(){
 
   const safeName = (proj.name||'troskovi').trim().replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,'_');
   const fname = safeName+'_'+todayISO()+'.xlsx';
+  if(window.TR_NATIVE){   /* v116 */
+    const file = new File([XLSX.write(wb, { type:'array', bookType:'xlsx' })], fname, { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    try{
+      if(podeli) await navigator.share({ files:[file], title: fname });
+      else { const s = await saveBlob(file, fname); showBanner(s ? t('nat_saved').replace('{f}', s) : t('nat_not'), s ? 'info' : 'error'); }
+    }catch(e){
+      if(e && e.name==='AbortError') return;   /* zatvoren meni nije greška */
+      logError('Excel', String(e && e.message || e)); showBanner((podeli ? t('share_failed') : t('save_err'))+' '+(e && e.message || e));
+    }
+    return;
+  }
   XLSX.writeFile(wb, fname);
   showBanner('Excel fajl "'+fname+'" '+t('excel_downloading'), 'info');
 }

@@ -1,0 +1,79 @@
+# Troškovi — Android aplikacija (APK), uzor Zakazivanje.
+# Aplikacija učitava stranicu sa https://troskovi.github.io/ (server.url), pa se APK pravi
+# SAMO kad se menja Android deo (android-app/**) ili ručno. Sa grane radna = samo provera da se APK pravi; sa main = izdanje.
+# Stalni link: https://github.com/troskovi/troskovi.github.io/releases/latest/download/Troskovi.apk
+# Potpis: šifrovan ključ android-app/tr.jks.enc + tajna TR_KEY_PASS (postavlja Zoran; ključ u smernicama sm/kljucevi/troskovi.jks).
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, radna]
+    paths: ['android-app/**', '.github/workflows/apk.yml']
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Paketi
+        run: npm ci
+      - name: Capacitor sync
+        run: npx cap sync android
+      - name: Kljuc za potpis
+        # Ključ je u repou ŠIFROVAN (android-app/tr.jks.enc, AES-256, PBKDF2 200.000); otključava ga tajna TR_KEY_PASS (24 znaka).
+        env:
+          KP: ${{ secrets.TR_KEY_PASS }}
+        run: |
+          if [ -n "$KP" ] && openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in tr.jks.enc -out $RUNNER_TEMP/tr.jks -pass env:KP; then
+            keytool -list -keystore $RUNNER_TEMP/tr.jks -storepass "$KP" -alias troskovi > /dev/null
+            echo "TR_KEYSTORE=$RUNNER_TEMP/tr.jks" >> $GITHUB_ENV
+            echo "TR_KEY_PASS=$KP" >> $GITHUB_ENV
+            echo "POTPIS=pravi" >> $GITHUB_ENV
+            echo "Ključ otključan (sha256 $(sha256sum $RUNNER_TEMP/tr.jks | cut -c1-16))" | tee "$GITHUB_WORKSPACE/tajne.txt"
+          elif [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            echo "GREŠKA: tajna TR_KEY_PASS fali ili ne otključava ključ — izdanje se ne pravi" | tee "$GITHUB_WORKSPACE/tajne.txt"; exit 1
+          else
+            echo "Nema ispravne TR_KEY_PASS: provera izrade sa privremenim ključem (APK se ne izdaje)" | tee "$GITHUB_WORKSPACE/tajne.txt"; echo "POTPIS=privremeni" >> $GITHUB_ENV
+          fi
+      - name: Gradle
+        run: |
+          set -o pipefail
+          cd android && chmod +x gradlew
+          ./gradlew assembleDebug --console=plain -PtrVersionCode=${{ github.run_number }} -PtrVersionName=1.${{ github.run_number }} 2>&1 | tee "$GITHUB_WORKSPACE/gradle.log"
+          cp app/build/outputs/apk/debug/app-debug.apk ../Troskovi.apk
+      - name: Provera APK-a
+        run: |
+          unzip -p Troskovi.apk assets/capacitor.config.json | tee /tmp/cfg.json
+          grep -q 'troskovi.github.io' /tmp/cfg.json
+          echo "APK u redu (potpis: $POTPIS)"
+      - name: Greska u granu dnevnik (za citanje)
+        if: failure()
+        working-directory: .
+        run: |
+          mkdir -p /tmp/d; cp "$GITHUB_WORKSPACE/gradle.log" /tmp/d/gradle.log 2>/dev/null || echo "nema gradle.log" > /tmp/d/gradle.log
+          cp "$GITHUB_WORKSPACE/tajne.txt" /tmp/d/ 2>/dev/null || true
+          cd /tmp/d && git init -q -b dnevnik && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "dnevnik ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dnevnik
+      - name: Izdanje
+        if: github.ref == 'refs/heads/main' && env.POTPIS == 'pravi'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-${{ github.run_number }}" Troskovi.apk \
+            --title "Troškovi 1.${{ github.run_number }}" \
+            --notes "Android aplikacija (učitava https://troskovi.github.io/)." --latest

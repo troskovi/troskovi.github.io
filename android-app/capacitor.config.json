@@ -1,0 +1,9 @@
+{
+  "appId": "troskovi.app",
+  "appName": "Troškovi",
+  "webDir": "www",
+  "server": {
+    "url": "https://troskovi.github.io/",
+    "androidScheme": "https"
+  }
+}

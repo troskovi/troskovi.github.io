@@ -5,14 +5,15 @@
    - Nema sačuvane kopije → mreža; nema mreže → sačuvana kopija.
    Nova verzija sw.js (novi CACHE_NAME) pri instalaciji uzima sveže fajlove mimo HTTP keša (cache:'reload'). */
 const PREFIKS = 'troskovi-cache-';
-const CACHE_NAME = PREFIKS + 'v115';
+const CACHE_NAME = PREFIKS + 'v116';
 const FILES_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './xlsx.min.js'   // v51: Excel biblioteka (učitava se tek na izvoz/uvoz)
+  './xlsx.min.js',   // v51: Excel biblioteka (učitava se tek na izvoz/uvoz)
+  './cap/capacitor.js', './cap/tr-native.js'   // v116: most ka telefonu (učitava ga samo Android aplikacija)
 ];
 const STRANA = './index.html';   // jedna sačuvana kopija aplikacije, bez obzira na adresu kojom je otvorena
 
