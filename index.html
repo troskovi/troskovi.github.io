@@ -2161,7 +2161,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 114; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 115; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -6319,6 +6319,14 @@ function izvIn(e, cur){ const v = e.valuta===cur ? Number(e.iznos) : convert(e.i
 const izvUz = (b, o)=>izC.find(c=>c!==o && c.k==='e' && c.r.b===b && (c.r.st==='' || c.r.st==='isto'));
 /* plaćanje ima svoju pločicu samo kad ga ne prikazuje nijedan trošak; „nije isto“ ga i dalje drži (v104, Zoran), „čeka se“ i „nema“ ga oslobode */
 const izvVid = c=>c.k!=='b' || !(izvUz(c.i) || izC.some(q=>q.k==='e' && q.r.st==='nije' && q.r.b===c.i));
+/* v115 (Zoran 31.12.): kraći naziv SAMO za prikaz: bez adrese posle „\“ i bez ponavljanja (AIK). U podacima ostaje pun naziv, po njemu se porede plaćanja */
+function izvKr(x){
+  const s = String(x||''), k = s.indexOf('\\'); let w = (k>2 ? s.slice(0, k) : s).trim().split(/\s+/);
+  const c = z=>foldDiacritics(z).toLowerCase().replace(/[^a-z0-9]/g, ''), jed = (a, b)=>a.every((z,i)=>c(z)===c(b[i]) || i===a.length-1 && c(z).length>2 && c(b[i]).startsWith(c(z))), ok = l=>l.length>1 || l.length===1 && c(l[0]).length>3;
+  for(let i=1; i<w.length; i++){ const o = w.slice(i); if(o.length<=i && ok(o) && jed(o, w)){ w = w.slice(0, i); break; } }
+  for(let n=Math.floor(w.length/2); n>0; n--){ const o = w.slice(-n); if(ok(o) && jed(o, w.slice(-2*n, -n))){ w = w.slice(0, -n); break; } }
+  const o = w.join(' ').replace(/,\s*[A-Z]{2}$/, '').replace(/[\s,;\\-]+$/, ''); return o || s;
+}
 function izvReci(x){ return foldDiacritics(String(x||'')).split(/[^a-z0-9]+/).filter(z=>z.length>3); }
 function izvRec(a, b){ return a.some(m=>b.some(n=>{ const k = Math.max(4, Math.min(m.length, n.length)-1); return m.slice(0,k)===n.slice(0,k); })) ? 1 : 0; }
 function izvPar(U, novo, sum){
@@ -6479,7 +6487,7 @@ function izvEl(key){ return [...document.querySelectorAll('#izScreen .iz-t')].fi
 function izvCrtaj(c){
   const el = izvEl(c.key); if(!el) return; el.hidden = !izvVid(c); const zak = c.k==='z' || c.k==='p'; el.className = 'iz-t '+(zak ? 'zak' : c.r.st);
   const red = (k, d, n, v, m, ed)=>'<div class="iz-r '+k+'"'+(ed ? ' data-e="'+escapeHtml(ed)+'"' : '')+'><small>'+d+'</small><span>'+n+'</span>'+(m||'')+'<b class="num'+(v===null ? ' z' : '')+'">'+(v===null ? '—' : fmtAmt(v))+'</b></div>';
-  const kv = (a, tx)=>'<button type="button" role="checkbox" aria-checked="'+(c.r.st===a)+'" data-z="'+a+'"><u>✓</u>'+tx+'</button>', i = x=>x ? ' <i>'+x+'</i>' : '', nz = s=>escapeHtml(s).replace(/([a-zšđčćž])([A-ZŠĐČĆŽ])/g, '$1<wbr>$2'), S = t('zk_s');
+  const kv = (a, tx)=>'<button type="button" role="checkbox" aria-checked="'+(c.r.st===a)+'" data-z="'+a+'"><u>✓</u>'+tx+'</button>', i = x=>x ? ' <i>'+x+'</i>' : '', nz = s=>escapeHtml(izvKr(s)).replace(/([a-zšđčćž])([A-ZŠĐČĆŽ])/g, '$1<wbr>$2'), S = t('zk_s');
   if(c.k==='p' || c.k==='b' && !c.o && c.r.st!=='dod'){   /* v109: plaćanje bez troška je kratak red; dodir na red otvara celu pločicu */
     const q = izB(c), pr = c.k==='p' || c.r.st==='pre'; el.className = 'iz-t kr'+(pr ? ' pre' : '');
     el.innerHTML = '<small>'+pgDm(q.d)+'</small><span>'+nz(q.n)+i(c.lici ? t('zk_lici')+' '+escapeHtml(c.lici) : '')+'</span><b class="num">'+fmtAmt(izBv(c))+'</b><button type="button" class="tx" data-z="'+(c.k==='p' ? 'otk' : pr ? 'vrati' : 'dod')+'">'+(pr ? t('zk_vrati') : '+ '+t('iz_add'))+'</button>'; return;
@@ -6571,7 +6579,7 @@ function izvPdf(){
   const st = (b, i)=>{ if(izOff.has(i)) return ZK+(izOff.get(i)===null ? t('zk_pre') : escapeHtml(izOff.get(i))); const c = izvUz(i); if(c) return (c.r.st==='isto' ? '✓ ' : '? ')+escapeHtml(c.e.opis); const x = izC.find(q=>q.k==='e' && q.r.st==='nije' && q.r.b===i); if(x) return '✕ '+t('zk_s').nije+': '+escapeHtml(x.e.opis); const q = izC.find(q=>q.k==='b' && q.i===i); return q && q.r.st==='dod' ? '✓ '+escapeHtml(q.r.u.opis) : q && q.r.st==='pre' ? t('zk_pre') : t('zk_nije'); };
   payModal(t('zk_pdf'), '<div class="iz-ok2">✓ '+t('zk_proc')+' '+tx.length+' '+t('iz_pays')+' · '+Object.keys(zb).map(c=>fmtAmt(zb[c])+' '+escapeHtml(c.toLowerCase())).join(' + ')+'<small>'+pgDay(izvGr(tx, izv.od, 0))+' – '+pgDay(izvGr(tx, izv.dok, 1))+(izv.str ? ' · '+t('zk_str')+' '+izv.str : '')+(izv.plus ? ' · '+t('iz_plus')+' '+izv.plus : '')+(izv.gem ? ' · Gemini. '+t(izv.sl ? 'iz_cmp_sl' : 'iz_cmp') : '')+'</small></div>'+
     (izv.sl ? '' : '<div class="iz-tb"><button type="button" aria-pressed="'+!izTab+'" onclick="izTab=0; izvPdf()">'+t('zk_sta')+'</button><button type="button" aria-pressed="'+!!izTab+'" onclick="izTab=1; izvPdf()">'+t('zk_ceo')+'</button></div>')+
-    (izTab ? '<small class="iz-p">'+t('zk_zum')+'</small><div class="iz-str" id="izStr"><div class="iz-pdf"><span class="spinner"></span></div></div>' : tx.sort((a,b)=>b.b.d.localeCompare(a.b.d) || a.i-b.i).map(x=>'<div class="iz-pl"><small>'+(x.b.ap ? '≈' : '')+pgDm(x.b.d)+'</small><span>'+escapeHtml(x.b.n)+(x.b.sl && !izv.sl ? ' 📷' : '')+'<small>'+st(x.b, x.i)+'</small></span><b class="num">'+fmtAmt(x.b.v)+'</b></div>').join(''))+
+    (izTab ? '<small class="iz-p">'+t('zk_zum')+'</small><div class="iz-str" id="izStr"><div class="iz-pdf"><span class="spinner"></span></div></div>' : tx.sort((a,b)=>b.b.d.localeCompare(a.b.d) || a.i-b.i).map(x=>'<div class="iz-pl"><small>'+(x.b.ap ? '≈' : '')+pgDm(x.b.d)+'</small><span>'+escapeHtml(izvKr(x.b.n))+(x.b.sl && !izv.sl ? ' 📷' : '')+'<small>'+st(x.b, x.i)+'</small></span><b class="num">'+fmtAmt(x.b.v)+'</b></div>').join(''))+
     '<button type="button" class="cancel-btn iz-sk" onclick="izvSkloni()">'+t('iz_hide')+'</button>');
   if(izTab) izvStrane(document.getElementById('izStr'));
 }
@@ -6862,7 +6870,7 @@ function openEditEntry(id, nov){   /* v83: nov = predlog troška iz izvoda (id '
     '<input class="mm" type="text" inputmode="numeric" id="eM" value="'+parseInt(m)+'" min="1" max="12">'+
     '<input class="yy" type="text" inputmode="numeric" id="eY" value="'+y+'" min="2000" max="2100"></div></div>'+
     '<div class="field"><label>'+t('label_description')+'</label><input type="text" id="editOpis" value="'+escapeHtml(e.opis)+'"></div>'+
-      (zk ? zakRow(e.zak ? id : '', fmtAmt(e.iznos)+' '+escapeHtml(e.valuta.toLowerCase()), escapeHtml(e.zak ? nV((payById(e.placanje)||{ name:'' }).name)+' · '+t('zk_zak') : t('iz_bank')+': '+izT({ k:'b', i:nov.izv }).n))+'<div style="display:none">' : '')+
+      (zk ? zakRow(e.zak ? id : '', fmtAmt(e.iznos)+' '+escapeHtml(e.valuta.toLowerCase()), escapeHtml(e.zak ? nV((payById(e.placanje)||{ name:'' }).name)+' · '+t('zk_zak') : t('iz_bank')+': '+izvKr(izT({ k:'b', i:nov.izv }).n)))+'<div style="display:none">' : '')+
     '<div class="field"><label>'+t('label_amount')+'</label><div class="ed-amt"><input type="text" inputmode="decimal" id="editIznos" value="'+amtToField(e.iznos)+'"><input type="hidden" id="editValuta" value="'+escapeHtml(e.valuta)+'"><button type="button" id="editCur" onclick="curOpen()" aria-label="'+t('label_currency')+'"></button></div></div>'+
       payFieldHtml(e.placanje)+(zk ? '</div>' : '')+
     '<div class="field ed-box"><input type="hidden" id="editKategorija" value="'+escapeHtml(catOf(e))+'"><div id="editCat">'+catFormHtml(catOf(e))+'</div></div>'+
