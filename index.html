@@ -2176,7 +2176,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 117; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 118; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -3014,7 +3014,7 @@ async function callGeminiForExpenses(contentPart, isAudio, isImage, jobName){
   const knownCats = knownCategories();
   const today = todayISO();
   const audioNote = isAudio ? ' Ovo je audio zapis - prvo ga transkribuj u sebi (bilo koji jezik), zatim izvuci troškove iz izgovorenog.' : '';
-  const imageNote = isImage ? ' Ovo je fotografija računa/priznanice. Pročitaj sve stavke sa slike (svaki artikal/uslugu kao posebnu stavku ako je jasno razdvojeno, ili ukupan iznos računa kao jednu stavku ako pojedinačne stavke nisu čitljive). Ako na računu piše naziv prodavnice, koristi ga kao deo opisa. Datum na računu koristi kao "datum" polje ako je čitljiv. U SVAKU stavku upiši i "racun_placeno": "kartica" ako na računu piše da je plaćeno karticom (npr. „Платна картица“, „carta“, „card“, „bankkártya“), "gotovina" ako piše da je plaćeno gotovinom („Готовина“, „contanti“, „cash“, „készpénz“), a "" ako ne piše, nije čitljivo ili je plaćeno na više načina. Ne nagađaj.' : '';
+  const imageNote = isImage ? ' Ovo je fotografija računa/priznanice. Pročitaj sve stavke sa slike (svaki artikal/uslugu kao posebnu stavku ako je jasno razdvojeno, ili ukupan iznos računa kao jednu stavku ako pojedinačne stavke nisu čitljive). Opis je uvek: naziv prodavnice, pa „ - “, pa artikal. Prodavnica je ono što kupac vidi na ulazu: na srpskom fiskalnom računu red „Место продаје“ (bez broja ispred), a NE firma iz reda „Предузеће“; na ostalim računima naziv istaknut na vrhu. Firmu (d.o.o., S.r.l., Kft. i slično) uzmi samo kad naziva prodavnice nema. Artikal piši kratko, bez šifre, boje i mere, a naziv i broj modela prepiši tačno sa računa. Datum na računu koristi kao "datum" polje ako je čitljiv. U SVAKU stavku upiši i "racun_placeno": "kartica" ako na računu piše da je plaćeno karticom (npr. „Платна картица“, „carta“, „card“, „bankkártya“), "gotovina" ako piše da je plaćeno gotovinom („Готовина“, „contanti“, „cash“, „készpénz“), a "" ako ne piše, nije čitljivo ili je plaćeno na više načina. Ne nagađaj.' : '';
   const appLang = resolveAppLanguage();
   const targetLangName = appLang==='sr-RS' ? 'srpski' : 'engleski';
   /* v69 (Zoran 25.12.): pre iznosa = opis, posle poslednjeg iznosa = napomena; slika računa po starom */
@@ -3099,7 +3099,7 @@ async function callGeminiForExpenses(contentPart, isAudio, isImage, jobName){
     opis: it.opis, iznos: parseFloat(it.iznos)||0,
     valuta: normCur(it.valuta||guessCur||'RSD'),
     kategorija: it.kategorija || 'ostalo',
-    napomena: it.napomena||'', datum: it.datum || null, placanje: it.placanje||'', racun: isImage && /^(kartica|gotovina)$/.test(it.racun_placeno) ? it.racun_placeno : ''
+    napomena: it.napomena||'', datum: it.datum || null, placanje: it.placanje||'', slika: !!isImage, racun: isImage && /^(kartica|gotovina)$/.test(it.racun_placeno) ? it.racun_placeno : ''
   }));
 }
 
@@ -3180,6 +3180,8 @@ async function parseImageWithAI(dataUrl, caption){
   return callGeminiForExpenses(parts, false, true, t('aidn_job_photo')+(caption && caption.trim() ? ': '+caption.trim().slice(0,50) : ''));
 }
 
+/* v118 (Zoran 31.12.): isti račun AI ne nazove uvek isto (Mi Store / PC Centar) → za stavku sa slike dovoljni su datum, iznos i valuta;
+   kucanje i glas i dalje traže i isti naziv (dve kafe istog dana nisu greška) */
 function findDuplicateEntry(item){
   const proj = currentProject();
   const datum = validIsoOrNull(item.datum) || todayISO();
@@ -3188,7 +3190,7 @@ function findDuplicateEntry(item){
     e.datum === datum &&
     e.valuta === item.valuta &&
     Math.abs(e.iznos - item.iznos) < 0.005 &&
-    e.opis.trim().toLowerCase() === opisNorm
+    (item.slika || e.opis.trim().toLowerCase() === opisNorm)
   );
 }
 /* ---------- v74: RED ČEKANJA (Zoran 27.12.) ----------

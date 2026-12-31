@@ -34,6 +34,16 @@
   /* podeljeni fajlovi od prošlog puta: primalac ih čita i posle povratka u aplikaciju, zato se brišu tek pri sledećem otvaranju */
   try{ Filesystem.rmdir({ path: 'deli', directory: 'CACHE', recursive: true }).catch(function(){}); }catch(e){}
 
+  /* v118: „Slikaj“ ostavlja sliku u fascikli aplikacije (Capacitor BridgeWebChromeClient.createImageFile: Pictures/JPEG_*.jpg) i niko je
+     ne briše. Stranica je do tada već učitala sliku, pa se pri otvaranju brišu one starije od jednog sata. */
+  (async function(){
+    var l; try{ l = (await Filesystem.readdir({ path: 'Pictures', directory: 'EXTERNAL' })).files || []; }catch(e){ return; }   /* fascikle još nema */
+    for(const f of l){
+      if(f.type !== 'file' || !/^JPEG_\d{8}_\d{6}_.*\.jpg$/.test(f.name) || !(f.mtime < Date.now() - 3600000)) continue;
+      try{ await Filesystem.deleteFile({ path: 'Pictures/' + f.name, directory: 'EXTERNAL' }); }catch(e){ console.error('tr-native slike', e); }
+    }
+  })();
+
   window.TR_NATIVE = {
     sacuvaj: async function(blob, ime){
       var fn = bezbedno(ime), putanja = 'izvoz/' + Date.now() + '/' + fn;
