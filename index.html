@@ -1195,6 +1195,7 @@ const I18N = {
     export_project_excel: 'izvezi ovaj projekat u Excel',
     import_excel: 'uvezi iz Excela',
     xl_share: 'podeli Excel', xl_share2: 'Viber, WhatsApp, mejl, Drive…', xl_save: 'sačuvaj Excel', xl_save2: 'na telefon',
+    rd_1: 'Datum sa računa nije pročitan, upisan je današnji. Dodirni da ga promeniš.', rd_n: 'Datum sa računa nije pročitan, svim stavkama je upisan današnji.',
     pq_t: 'Čime je plaćeno?', pq_k: 'Na računu piše kartica, a izabrano je „{x}“. Dodirni karticu.', pq_g: 'Na računu piše gotovina, a izabrano je „{x}“. Dodirni čime je plaćeno.', pq_ost: 'ostavi {x}', pq_ok: 'Plaćanje: {x}',
     nat_saved: 'Sačuvano: „{f}“.', save_err: 'čuvanje nije uspelo:', nat_not: 'Nije sačuvano.', nat_safety: 'Prethodno stanje je sačuvano u „{f}“.',
     nat_move: 'Prelaziš iz Chrome-a?', nat_move2: 'Vrati projekte i troškove iz kopije.', nat_move_btn: 'vrati iz kopije',
@@ -1375,6 +1376,7 @@ const I18N = {
     export_project_excel: 'export this project to Excel',
     import_excel: 'import from Excel',
     xl_share: 'share Excel', xl_share2: 'Viber, WhatsApp, email, Drive…', xl_save: 'save Excel', xl_save2: 'to phone',
+    rd_1: 'The receipt date could not be read, so today’s was entered. Tap to change it.', rd_n: 'The receipt date could not be read, so all items got today’s date.',
     pq_t: 'How was it paid?', pq_k: 'The receipt says card, but “{x}” is selected. Tap the card.', pq_g: 'The receipt says cash, but “{x}” is selected. Tap how it was paid.', pq_ost: 'keep {x}', pq_ok: 'Payment: {x}',
     nat_saved: 'Saved: “{f}”.', save_err: 'saving failed:', nat_not: 'Not saved.', nat_safety: 'The previous state was saved in “{f}”.',
     nat_move: 'Moving from Chrome?', nat_move2: 'Restore projects and expenses from a backup.', nat_move_btn: 'restore from backup',
@@ -2176,7 +2178,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 118; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 119; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -2409,7 +2411,7 @@ document.addEventListener('pointercancel', _notePtrUp, true);
 function showNote(msg, opt){
   opt = opt || {};
   if(!opt.warn && typeof saveFailActive==='function' && saveFailActive()) return;   /* ne prekrivati „NIJE SAČUVANO!“ */
-  _note = { text: String(msg), warn: !!opt.warn };
+  _note = { text: String(msg), warn: !!opt.warn, tap: opt.tap };
   clearTimeout(_noteTimer); _noteWait = false;
   _noteTimer = setTimeout(noteTimeUp, opt.ms || (opt.warn ? 6000 : 4000));
   renderNote();
@@ -2435,7 +2437,7 @@ function renderNote(){
       + '</span><span class="note-tx"></span>';
     bar.querySelector('.note-tx').textContent = _note.text;
     bar.addEventListener('mousedown', e=>e.preventDefault());   /* fokus (tastatura) ostaje gde je bio */
-    bar.addEventListener('click', e=>{ e.stopPropagation(); if(bar._swiped) return; hideNote(); });   /* dodir zatvara, ne prolazi ispod */
+    bar.addEventListener('click', e=>{ e.stopPropagation(); if(bar._swiped) return; const f = _note && _note.tap; hideNote(); if(f) f(); });   /* dodir zatvara, ne prolazi ispod */
     /* v3 (Zoran 7.12.2026): gurnuto nagore — obaveštenje prati prst i odlazi; malo pomeranje ili nadole — vraća se */
     let y0 = null, dy = 0;
     bar.addEventListener('pointerdown', e=>{ y0 = e.clientY; dy = 0; bar._swiped = false; bar.style.transition = 'none'; try{ bar.setPointerCapture(e.pointerId); }catch(x){} });
@@ -3014,7 +3016,7 @@ async function callGeminiForExpenses(contentPart, isAudio, isImage, jobName){
   const knownCats = knownCategories();
   const today = todayISO();
   const audioNote = isAudio ? ' Ovo je audio zapis - prvo ga transkribuj u sebi (bilo koji jezik), zatim izvuci troškove iz izgovorenog.' : '';
-  const imageNote = isImage ? ' Ovo je fotografija računa/priznanice. Pročitaj sve stavke sa slike (svaki artikal/uslugu kao posebnu stavku ako je jasno razdvojeno, ili ukupan iznos računa kao jednu stavku ako pojedinačne stavke nisu čitljive). Opis je uvek: naziv prodavnice, pa „ - “, pa artikal. Prodavnica je ono što kupac vidi na ulazu: na srpskom fiskalnom računu red „Место продаје“ (bez broja ispred), a NE firma iz reda „Предузеће“; na ostalim računima naziv istaknut na vrhu. Firmu (d.o.o., S.r.l., Kft. i slično) uzmi samo kad naziva prodavnice nema. Artikal piši kratko, bez šifre, boje i mere, a naziv i broj modela prepiši tačno sa računa. Datum na računu koristi kao "datum" polje ako je čitljiv. U SVAKU stavku upiši i "racun_placeno": "kartica" ako na računu piše da je plaćeno karticom (npr. „Платна картица“, „carta“, „card“, „bankkártya“), "gotovina" ako piše da je plaćeno gotovinom („Готовина“, „contanti“, „cash“, „készpénz“), a "" ako ne piše, nije čitljivo ili je plaćeno na više načina. Ne nagađaj.' : '';
+  const imageNote = isImage ? ' Ovo je fotografija računa/priznanice. Pročitaj sve stavke sa slike (svaki artikal/uslugu kao posebnu stavku ako je jasno razdvojeno, ili ukupan iznos računa kao jednu stavku ako pojedinačne stavke nisu čitljive). Opis je uvek: naziv prodavnice, pa „ - “, pa artikal. Prodavnica je ono što kupac vidi na ulazu: na srpskom fiskalnom računu red „Место продаје“ (bez broja ispred), a NE firma iz reda „Предузеће“; na ostalim računima naziv istaknut na vrhu. Firmu (d.o.o., S.r.l., Kft. i slično) uzmi samo kad naziva prodavnice nema. Artikal piši kratko, bez šifre, boje i mere, a naziv i broj modela prepiši tačno sa računa. U SVAKU stavku upiši "racun_datum": datum kupovine sa računa kao GGGG-MM-DD (na srpskom fiskalnom računu red „ПФР време“ pri dnu, npr. „30.12.2026. 20:57:58“ = 2026-12-30). Potraži ga na celom računu, i pri dnu iznad QR koda. Ako ga na slici nema ili nije čitljiv, upiši "" i NIKAD ne upisuj današnji datum umesto njega. U SVAKU stavku upiši i "racun_placeno": "kartica" ako na računu piše da je plaćeno karticom (npr. „Платна картица“, „carta“, „card“, „bankkártya“), "gotovina" ako piše da je plaćeno gotovinom („Готовина“, „contanti“, „cash“, „készpénz“), a "" ako ne piše, nije čitljivo ili je plaćeno na više načina. Ne nagađaj.' : '';
   const appLang = resolveAppLanguage();
   const targetLangName = appLang==='sr-RS' ? 'srpski' : 'engleski';
   /* v69 (Zoran 25.12.): pre iznosa = opis, posle poslednjeg iznosa = napomena; slika računa po starom */
@@ -3045,7 +3047,11 @@ async function callGeminiForExpenses(contentPart, isAudio, isImage, jobName){
       required:['opis','iznos','valuta','kategorija']
     }
   };
-  if(isImage) schema.items.properties.racun_placeno = { type:'string', description:'kartica, gotovina ili prazno; samo ako piše na računu' };
+  if(isImage){   /* v119: oba podatka obavezna — kad su smela da izostanu, AI je umeo da preskoči datum, a aplikacija je ćutke upisivala današnji */
+    schema.items.properties.racun_placeno = { type:'string', description:'kartica, gotovina ili prazno; samo ako piše na računu' };
+    schema.items.properties.racun_datum = { type:'string', description:'GGGG-MM-DD sa računa ili prazno ako nije čitljiv' };
+    schema.items.required.push('racun_datum', 'racun_placeno');
+  }
   const attempts = [
     { mode:'format', gc:{ responseFormat:{ text:{ mimeType:'APPLICATION_JSON', schema: schema } }, maxOutputTokens: 8000 } },
     { mode:'jsonSchema', gc:{ responseMimeType:'application/json', responseJsonSchema: schema, maxOutputTokens: 8000 } },
@@ -3095,11 +3101,13 @@ async function callGeminiForExpenses(contentPart, isAudio, isImage, jobName){
   let items;
   try{ items = JSON.parse(raw); }catch(e){ throw new Error('Ne mogu da protumačim odgovor kao JSON: ' + raw.slice(0,200)); }
   if(!Array.isArray(items)) items = [items];
+  /* v119: datum sa računa; današnji u polju „datum“ bez datuma sa računa = nije pročitan. Budući datum = pogrešno pročitan */
+  const danas = todayISO(), sDat = it=>{ const a = validIsoOrNull(it.racun_datum), b = validIsoOrNull(it.datum); return a && a<=danas ? a : b && b<danas ? b : null; };
   return items.filter(it=>it && it.opis).map(it=>({
     opis: it.opis, iznos: parseFloat(it.iznos)||0,
     valuta: normCur(it.valuta||guessCur||'RSD'),
     kategorija: it.kategorija || 'ostalo',
-    napomena: it.napomena||'', datum: it.datum || null, placanje: it.placanje||'', slika: !!isImage, racun: isImage && /^(kartica|gotovina)$/.test(it.racun_placeno) ? it.racun_placeno : ''
+    napomena: it.napomena||'', datum: isImage ? sDat(it) : it.datum || null, placanje: it.placanje||'', slika: !!isImage, bezDat: isImage && !sDat(it), racun: isImage && /^(kartica|gotovina)$/.test(it.racun_placeno) ? it.racun_placeno : ''
   }));
 }
 
@@ -3186,12 +3194,11 @@ function findDuplicateEntry(item){
   const proj = currentProject();
   const datum = validIsoOrNull(item.datum) || todayISO();
   const opisNorm = (item.opis||'').trim().toLowerCase();
-  return entries.find(e =>
-    e.datum === datum &&
-    e.valuta === item.valuta &&
-    Math.abs(e.iznos - item.iznos) < 0.005 &&
-    (item.slika || e.opis.trim().toLowerCase() === opisNorm)
-  );
+  const naziv = e=>e.opis.trim().toLowerCase() === opisNorm, isto = entries.filter(e=>e.valuta === item.valuta && Math.abs(e.iznos - item.iznos) < 0.005);
+  const tacan = isto.find(e=>e.datum === datum && (item.slika || naziv(e))); if(tacan || !item.slika) return tacan;
+  /* v119: datum nije pročitan → isti iznos i valuta u poslednjih mesec dana; današnji datum → još i isti naziv */
+  const od = new Date(datum+'T12:00:00'); od.setDate(od.getDate()-31); const odISO = todayISOFromDate(od);
+  return isto.find(e=>e.datum >= odISO && e.datum <= datum && (item.bezDat || (datum === todayISO() && naziv(e))));
 }
 /* ---------- v74: RED ČEKANJA (Zoran 27.12.) ----------
    Trošak se upiše u red PRE slanja, a briše tek kad je upisan u projekat: bez mreže, kad AI ne odgovara ili se aplikacija
@@ -3307,6 +3314,7 @@ async function qRun(manual){
     _qWait = 60000; const w = document.getElementById('qBody'); if(w && !getQueue().length) closeModal();
     render(); if(lastId && entries.some(e=>e.id===lastId)) scrollToEntry(lastId);
     showNote(t('q_done')+' '+done+' '+itemsWord(done), { ms:5000 });
+    { const b = pita.find(x=>x[2]===currentProjectId && x[0].some(it=>it.bezDat)); if(b) datObav(b[0], b[1]); }
     afterBack(()=>pita.forEach(x=>payPitaj(...x)));   /* v117 */
   }
   if(again){ _qTimer = setTimeout(()=>{ if(!document.hidden) qRun(); }, _qWait); _qWait = Math.min(_qWait*2, 900000); }
@@ -3369,6 +3377,12 @@ function natPrijem(){
     await devKv('put', 'podeljeno', ((await devKv('get', 'podeljeno')) || []).concat(r.fajlovi));
     if(overlayStack.length || selectedPhoto || isProcessing) location.replace('./index.html?podeljeno=1'); else await shPitaj();
   }).catch(e=>{ logError('Podeli', String(e && e.message || e)); showBanner(t('share_bad')); });
+}
+/* v119: datum sa računa nije pročitan → reci to; dodir otvara izmenu tog troška */
+function datObav(items, ids){
+  const k = items.findIndex(it=>it.bezDat); if(k<0) return false; const id = ids[k];
+  showNote(t(items.length===1 ? 'rd_1' : 'rd_n'), { warn:true, ms:12000, tap: items.length===1 ? ()=>{ if(document.getElementById('pqBack')) pqZatvori(); afterBack(()=>{ if(!overlayStack.length && entries.some(e=>e.id===id)) openEditEntry(id); }); } : null });
+  return true;
 }
 async function handleIncomingItems(parseFn, srcText, photo){
   const payId = payActiveId(), pid = currentProjectId, day = todayISO();   /* izbor u trenutku slanja, ne kad AI odgovori */
@@ -3469,6 +3483,7 @@ function saveRecognized(items){
   scrollToEntry(newIds[newIds.length-1]);
   const saved = entries.find(e=>e.id===newIds[0]);
   showNote(items.length===1 && saved ? (t('note_saved')+' '+entryLabel(saved)) : (t('note_saved_n')+' '+items.length+' '+itemsWord(items.length)), { ms:5000 });
+  datObav(items, newIds);
   { const pid = currentProjectId; afterBack(()=>payPitaj(items, newIds, pid)); }   /* v117 */
 }
 function refocusInput(){
@@ -5587,7 +5602,7 @@ const GUIDE = { 'sr-RS': [
   ["Upisivanje troškova", [
     ["add", "Kucanje i glas", "Dodirni „+ Ukucaj ili izgovori“, upiši trošak i dodirni strelicu.", "@p1", "Možeš i da ga izgovoriš preko mikrofona na tastaturi, npr. „kafa 300 dinara“.", "AI sam izdvaja opis, iznos i valutu, a kategoriju bira sam. Trošak se odmah čuva.", "Datum je današnji, osim kad kažeš drugi, npr. „juče“ ili „10. oktobra“.", "# Bez AI ključa", "Umesto polja otvara se kartica „nov trošak“. Upiši naziv i iznos, pa „sačuvaj“.", "# Više troškova odjednom", "Samo ih nabroj: „gorivo 6200 i parking 900“.", "Kad diktiraš, reč „dalje“ počinje sledeći trošak.", "@p2", "# Napomena", "Što kažeš posle poslednjeg iznosa ide u napomenu: „voda 2 evra Olja i Zoran aerodrom“.", "Reč „napomena“ daje napomenu svakom trošku: „kafa 200 napomena kod Miće dalje parking 100 napomena kod stanice“.", "Ako u napomeni ima broj, uvek reci „napomena“: „hotel 48 evra napomena soba 12“.", "Plaćanje i datum izgovori pre reči „napomena“.", "# Dobro je znati", "Ako isti trošak već postoji, aplikacija prvo pita da li da ga doda ponovo.", "Tekst koji nisi poslao ostaje u polju i kad zatvoriš aplikaciju.", "Dodir van polja ili korak nazad zatvara unos."],
     ["payadd", "Plaćanje pri unosu", "Iznad tastature su tvoje kartice i keš. Dodirni čime plaćaš.", "Izbor važi za svaki sledeći trošak, dok ga ne promeniš.", "Možeš i da ga izgovoriš: „gorivo 500 dinarskom“.", "# Različite kartice u istom tekstu", "Kad u polju već ima teksta, dodir na karticu ubacuje njeno ime na mesto kursora.", "Tako svaki trošak može da ima svoju karticu.", "# Kad se račun ne slaže", "Ako na slici računa piše kartica, a izabran je keš, ili obrnuto, aplikacija pita čime je plaćeno. Dodir na karticu to ispravlja.", "Keš prepoznaje po nazivu: keš ili gotovina."],
-    ["rec", "Slika računa", "Kvadrat „Račun“ nudi kameru, galeriju ili dokument (slika ili PDF).", "Izabrana slika stoji iznad polja. Možeš da dopišeš napomenu, pa dodirni strelicu.", "AI čita stavke i datum sa računa. Kad stavke nisu čitljive, uzima ukupan iznos.", "# Iz druge aplikacije", "U mejlu, Viberu ili galeriji dodirni „Podeli“, pa „Troškovi“, i izaberi „račun“.", "Radi kad je aplikacija instalirana na početni ekran. Račun ide u otvoren projekat."],
+    ["rec", "Slika računa", "Kvadrat „Račun“ nudi kameru, galeriju ili dokument (slika ili PDF).", "Izabrana slika stoji iznad polja. Možeš da dopišeš napomenu, pa dodirni strelicu.", "AI čita stavke i datum sa računa. Kad stavke nisu čitljive, uzima ukupan iznos.", "Ako datum nije pročitan, upisuje se današnji i obaveštenje to kaže. Dodir na njega otvara izmenu.", "# Iz druge aplikacije", "U mejlu, Viberu ili galeriji dodirni „Podeli“, pa „Troškovi“, i izaberi „račun“.", "Radi kad je aplikacija instalirana na početni ekran. Račun ide u otvoren projekat."],
     ["off", "Bez interneta", "Bez interneta se trošak ne gubi. Čuva se na telefonu, a iznad polja piše npr. „2 čekaju obradu ›“.", "Kad se mreža vrati, a aplikacija je otvorena, obradi se sam.", "Zadržava datum i projekat u kom si ga uneo.", "# Dodir na „čekaju obradu“", "„pokušaj sada“ šalje ih odmah.", "„vrati u polje“ vraća tekst da ga ispraviš.", "„izbriši“ ga uklanja.", "Isto važi i kad AI trenutno ne odgovara."]
   ]],
   ["Ispravljanje", [
@@ -5628,7 +5643,7 @@ const GUIDE = { 'sr-RS': [
   ["Adding expenses", [
     ["add", "Typing and voice", "Tap “+ Type or dictate”, enter the expense and tap the arrow.", "@p1", "You can also say it with the keyboard microphone, e.g. “coffee 3 euros”.", "AI picks out the description, amount, currency and category. The expense is saved right away.", "The date is today, unless you say another, e.g. “yesterday” or “October 10”.", "# Without an AI key", "Instead of the field, a “new expense” card opens. Enter the name and amount, then “save”.", "# Several expenses at once", "Just list them: “fuel 60 and parking 9”.", "When dictating, the word “next” starts the next expense.", "@p2", "# Note", "What you say after the last amount goes into the note: “water 2 euros at the airport”.", "The word “note” gives each expense its own note: “coffee 3 note at Joe’s next parking 2 note at the station”.", "If the note contains a number, always say “note”: “hotel 48 euros note room 12”.", "Say the payment and the date before the word “note”.", "# Good to know", "If the same expense already exists, the app first asks whether to add it again.", "Text you have not sent stays in the field even when you close the app.", "A tap outside the field or going back closes the entry."],
     ["payadd", "Payment while adding", "Above the keyboard are your cards and cash. Tap the one you pay with.", "It applies to every next expense, until you change it.", "You can also say it: “fuel 50 cash”.", "# Different cards in one text", "When the field already has text, tapping a card inserts its name at the cursor.", "That way each expense can have its own card.", "# When the receipt does not match", "If the receipt photo says card but cash is selected, or the other way round, the app asks how it was paid. Tapping the card fixes it.", "It knows cash by its name: keš, gotovina or cash."],
-    ["rec", "Receipt photo", "The “Receipt” square offers the camera, the gallery or a file (image or PDF).", "The chosen image is shown above the field. You can add a note, then tap the arrow.", "AI reads the items and the date. When the items are not readable, it takes the total.", "# From another app", "In mail, Viber or the gallery tap “Share”, then “Troškovi”, and choose “receipt”.", "It works when the app is installed on the home screen. The receipt goes into the open project."],
+    ["rec", "Receipt photo", "The “Receipt” square offers the camera, the gallery or a file (image or PDF).", "The chosen image is shown above the field. You can add a note, then tap the arrow.", "AI reads the items and the date. When the items are not readable, it takes the total.", "If the date is not read, today’s is entered and the notice says so. Tapping it opens editing.", "# From another app", "In mail, Viber or the gallery tap “Share”, then “Troškovi”, and choose “receipt”.", "It works when the app is installed on the home screen. The receipt goes into the open project."],
     ["off", "Without internet", "Without internet an expense is not lost. It is kept on the phone, and above the field it says e.g. “2 waiting ›”.", "When the network is back and the app is open, it is processed by itself.", "It keeps the date and project in which you entered it.", "# Tapping “waiting”", "“try now” sends them at once.", "“back to field” returns the text so you can correct it.", "“delete” removes it.", "The same applies when AI is not answering."]
   ]],
   ["Corrections", [
