@@ -59,6 +59,20 @@
       await uKes(blob, putanja);
       return await SacuvajKao.uFasciklu({ putanja: putanja, uri: uri, ime: fn, mime: 'application/json', zadrzi: zadrzi });
     },
+    /* v122: čitanje fascikle za „vrati sa telefona“ (APK 6+); stariji APK nema radnju → false, pa se vraća iz fajla */
+    imaCitanje: function(){ return SacuvajKao.spisakFascikle({ uri: '' }).then(function(){ return true; }, function(){ return false; }); },
+    spisakFascikle: function(uri){ return SacuvajKao.spisakFascikle({ uri: uri }); },
+    citajIzFascikle: async function(uri, ime){
+      var delovi = [], od = 0;
+      for(;;){
+        var d = await SacuvajKao.citajIzFascikle({ uri: uri, ime: ime, od: od }), s = atob(d.podaci || ''), b = new Uint8Array(s.length);
+        for(var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+        delovi.push(b); od += s.length;
+        if(d.kraj) break;
+        if(!s.length) throw new Error('fajl je kraći');
+      }
+      return await new Blob(delovi).text();
+    },
     otvori: function(url){ return Spoljno.otvori({ url: url }); },
     traka: function(boja){ try{ Trake.boja({ boja: boja }).catch(function(){}); }catch(e){} },
     apk: function(){ return App.getInfo().then(function(i){ return 'APK ' + ((i && i.build) || '?'); }); },

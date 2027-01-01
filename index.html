@@ -990,8 +990,14 @@ html:is([data-theme="crna"], [data-theme="ponoc"]) .iz-top .pg-top [data-z="nov"
 .gd-k[aria-checked="true"]{ border-color:var(--hd-acc, var(--blue-deep)); background:color-mix(in srgb, var(--hd-acc, var(--blue-deep)) 10%, var(--bg-card)); } .gd-k[aria-checked="true"] i{ border:7px solid var(--hd-acc, var(--blue-deep)); }
 .gd-u{ margin:10px 2px 14px; color:var(--text); font-size:calc(13.5px * var(--fs,1)); line-height:1.45; } #gdVrBack .modal-actions{ position:sticky; bottom:calc(-20px - env(safe-area-inset-bottom)); margin:0 -18px calc(-20px - env(safe-area-inset-bottom)); padding:8px 18px calc(16px + env(safe-area-inset-bottom)); background:inherit; } #gdVrGo:disabled{ opacity:.75; }
 .gd-sp{ display:inline-block; width:17px; height:17px; margin-right:9px; box-sizing:border-box; vertical-align:-3px; border:2.5px solid currentColor; border-right-color:transparent; border-radius:50%; animation:sendSpin .8s linear infinite; }
-.gd-pr{ margin-bottom:14px; } .gd-pr button{ display:flex; align-items:center; gap:14px; width:100%; min-height:60px; box-sizing:border-box; padding:12px 16px; border:0; background:none; color:var(--text); font-family:var(--font-ui); text-align:left; cursor:pointer; } .gd-pr b{ flex:1; font-size:calc(16px * var(--fs,1)); font-weight:600; } .gd-pr i{ flex:none; position:relative; width:54px; height:32px; box-sizing:border-box; border:2px solid var(--text-dim); border-radius:16px; } .gd-pr i::after{ content:''; position:absolute; left:4px; top:4px; width:20px; height:20px; border-radius:50%; background:var(--text-dim); } .gd-pr [aria-checked="true"] i{ border-color:var(--hd-acc, var(--blue-deep)); background:var(--hd-acc, var(--blue-deep)); } .gd-pr [aria-checked="true"] i::after{ left:26px; background:var(--bg); }
-.gd-st{ padding:15px 16px; } .gd-st b{ font-size:calc(17px * var(--fs,1)); } .gd-st small{ display:block; margin-top:6px; color:var(--text-dim); font-size:calc(12.5px * var(--fs,1)); line-height:1.5; }
+.kop-okv{ --kop:var(--accent); --kop-t:var(--on-accent); margin:0 0 14px; border:1.5px solid var(--kop); border-radius:16px; overflow:hidden; background:var(--bg-card); }
+.kop-okv h3, .kop-gde{ display:flex; align-items:center; gap:10px; margin:0; padding:9px 14px; background:var(--accent); color:var(--on-accent); font:700 calc(16px * var(--fs,1))/1.3 var(--font-ui); } .kop-gde{ margin:2px 0 10px; border-radius:12px; font-size:calc(15px * var(--fs,1)); } [data-theme="ponoc"] .kop-okv h3, [data-theme="ponoc"] .kop-gde{ background:var(--g-grad); }
+.kop-okv h3 .row-icon, .kop-gde .row-icon{ flex:none; width:22px; text-align:center; } html .kop-okv h3 .row-icon svg, html .kop-gde .row-icon svg{ color:var(--on-accent); }
+.kop-okv .settings-row{ box-sizing:border-box; min-height:54px; padding:9px 14px; gap:12px; border-bottom:0; border-top:1px solid var(--line); } .kop-okv .settings-row.kop-st{ border-top:0; padding:12px 14px; } .kop-okv .kop-rad, .kop-okv .kop-st{ cursor:default; } .kop-okv .kop-rad:active, .kop-okv .kop-st:active{ background:none; } .kop-okv .row-label{ min-width:0; line-height:1.3; } .kop-okv .row-label small{ line-height:1.4; }
+.kop-zn{ flex:none; display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--bg-elevated); color:var(--text); font:700 17px sans-serif; } .kop-zn.ok{ background:var(--gd-ok); color:var(--bg-card); } .kop-zn.warn{ background:var(--gold); color:var(--on-gold); } .kop-zn.err{ background:var(--coral); color:#fff; } .kop-zn .gd-sp{ margin:0; }
+.kop-dug{ flex:none; min-width:84px; min-height:42px; padding:0 12px; border:0; border-radius:12px; font:700 calc(13.5px * var(--fs,1)) var(--font-ui); cursor:pointer; } .kop-dug:disabled{ opacity:.45; }
+.kop-sw{ flex:none; position:relative; width:50px; height:30px; box-sizing:border-box; border:2px solid var(--text-dim); border-radius:15px; } .kop-sw::after{ content:''; position:absolute; left:4px; top:4px; width:18px; height:18px; border-radius:50%; background:var(--text-dim); } [aria-checked="true"] > .kop-sw{ border-color:var(--accent); background:var(--accent); } [aria-checked="true"] > .kop-sw::after{ left:24px; background:var(--on-accent); }
+.kop-okv .gd-dn small{ display:block; margin-top:9px; color:var(--text-dim); font-size:calc(12.5px * var(--fs,1)); line-height:1.4; } .kop-okv .gd-dn label{ font-size:calc(14px * var(--fs,1)); color:var(--text); margin-bottom:8px; } .kop-fajl{ width:100%; min-height:46px; margin:0 0 10px; border:1.5px dashed var(--line); border-radius:12px; background:none; color:var(--text); font:600 calc(14px * var(--fs,1)) var(--font-ui); cursor:pointer; }
 .ai-on{ padding:13px 14px; } .ai-on b{ color:var(--hd-acc, var(--blue-deep)); font-size:calc(17px * var(--fs,1)); } .ai-on small{ display:block; margin-top:3px; color:var(--text-dim); font-size:calc(13.5px * var(--fs,1)); }
 .ai-big{ width:100%; min-height:58px; border-radius:14px; border:none; font-family:inherit; font-size:calc(17px * var(--fs,1)); font-weight:600; cursor:pointer; }
 .ai-pg{ display:flex; flex-direction:column; height:calc(100dvh - 100px); min-height:360px; } .ai-pg-trk{ flex:1; min-height:0; display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; } .ai-pg-trk::-webkit-scrollbar{ display:none; }
@@ -1196,7 +1202,8 @@ const I18N = {
     import_excel: 'uvezi iz Excela',
     xl_share: 'podeli Excel', xl_share2: 'Viber, WhatsApp, mejl, Drive…', xl_save: 'sačuvaj Excel', xl_save2: 'na telefon',
     rd_1: 'Datum sa računa nije pročitan, upisan je današnji. Dodirni da ga promeniš.', rd_n: 'Datum sa računa nije pročitan, svim stavkama je upisan današnji.',
-    tel_title: 'sama na telefon', tel_hint: 'Kopija se pravi kad otvoriš aplikaciju posle upisanog roka, ako se nešto promenilo.', tel_uv: 'Izaberi fasciklu na telefonu. Kopija se odmah napravi, a posle ide sama. Google Drive i dalje radi odvojeno.', tel_go: 'izaberi fasciklu', tel_on: 'uključeno', tel_ok: 'sačuvana', tel_no: 'nije sačuvana na telefon', tel_e: 'Fascikla nije dostupna ili nema mesta. Izaberi je ponovo.', tel_busy: 'čuvam…', tel_none: 'još nije napravljena', tel_f: 'fascikla na telefonu', tel_now: 'sačuvaj sada', tel_ch: 'promeni fasciklu', tel_sent: 'Kopija je sačuvana na telefon.', tel_chg: 'Upiši koliko ti odgovara, od 1 do 365. Kopija se pravi kad otvoriš aplikaciju posle tog roka. Bez izmena se ne pravi. Čuvaju se poslednje 3.', tel_rem: 'Dok se kopija pravi sama, crvena traka se pojavi samo ako kasni.',
+    kop_zaj: 'Zajedničko: telefon i Drive', kop_kol: 'Koliko često', kop_rem: 'Podsetnik', kop_nova: 'nova kopija na svakih', kop_pod: 'podseti me na svakih', kop_v2: 'Važi i za telefon i za Google Drive.', kop_vt: 'Važi samo za telefon. Slanje na Google Drive je isključeno.', kop_vt0: 'Važi samo za telefon. Google Drive nije povezan.', kop_vd: 'Važi samo za Google Drive. Na telefonu se ne pravi sama.', kop_vd0: 'Važi za Google Drive.', kop_v0: 'Ništa se ne pravi samo. Ako nema kopije toliko dana, pojavi se crvena traka.', kop_ev_rem: 'Sačuvano: podsetnik', kop_tel: 'Na telefonu', kop_dr: 'Na Google Drive-u', kop_on: 'uključeno', kop_sl: 'Sledeća sama od', kop_sl0: 'Sledeća kad otvoriš aplikaciju, ako ima izmena.', kop_rad: 'Možeš slobodno da nastaviš rad.', kop_t0: 'na telefonu se ne pravi sama', kop_t0s: 'Izaberi fasciklu i kopija će se praviti sama.', kop_t1: 'fascikla je izabrana', kop_tp: 'na telefonu je isključeno', kop_tpam: 'Fascikla i rok su sačuvani.', kop_tok: 'kopija je na telefonu', kop_sac: 'Sačuvana', kop_tsw: 'pravi sama na telefonu', kop_f0: 'nije izabrana', kop_tnow: 'napravi sada na telefonu', kop_tnow1: 'jedan fajl, u istu fasciklu', kop_tnow2: 'jedan fajl, telefon pita gde', kop_tnow3: 'jedan fajl', kop_napr: 'napravi', kop_deli: 'pošalji kopiju nekome', kop_deli1: 'mejl, Viber…', kop_deliD: 'podeli', kop_tvr: 'vrati sa telefona', kop_kt: 'Kopije na telefonu', kop_citt: 'čitam fasciklu…', kop_l0t: 'U izabranoj fascikli još nema kopije.', kop_fajl: 'vrati iz drugog fajla', kop_d0: 'Google Drive nije povezan', kop_d0s: 'Ako se telefon izgubi, gubi se i kopija na njemu.', kop_pov: 'poveži Google Drive', kop_pov1: 'čuva podatke i ako se telefon izgubi', kop_povez: 'Google Drive je povezan.', kop_dp: 'slanje na Drive je isključeno', kop_dpam: 'Adresa, lozinka i rok su sačuvani.', kop_dok: 'kopija je na Google Drive-u', kop_pos: 'Poslata', kop_cela: 'cela', kop_dsw: 'šalji sama na Drive', kop_dnow: 'pošalji sada na Drive', kop_dnow1: 'svi projekti', kop_pslj: 'pošalji', kop_prov: 'proveri kopiju na Drive‑u', kop_prov0: 'preuzme je i uporedi, ništa ne menja', kop_provD: 'proveri', kop_prov_r: 'proveravam…', kop_prov_ok: 'kopija je ispravna', kop_prov_no: 'kopija nije ispravna', kop_prov_po: 'Dodirni „pošalji“ i poslaće se nova.', kop_prov_x: 'nije provereno do kraja', kop_prov_k: 'provereno', kop_dvr: 'vrati sa Google Drive‑a', kop_kd: 'Kopije na Google Drive-u', kop_adrl: 'adresa i lozinka za Drive', kop_adr: 'Google Drive je povezan. Ovo popuni samo ako menjaš adresu ili lozinku.', gd_e_telf: 'fascikla ne može da se pročita, izaberi je ponovo',
+    tel_no: 'nije sačuvana na telefon', tel_e: 'Fascikla nije dostupna ili nema mesta. Izaberi je ponovo.', tel_busy: 'čuvam…', tel_none: 'još nije napravljena', tel_f: 'fascikla na telefonu', tel_sent: 'Kopija je sačuvana na telefon.', 
     ver_nova: 'Nova verzija {n}. Dodirni da osvežiš.', ver_ok: 'Osveženo: verzija {n}.',
     pq_t: 'Čime je plaćeno?', pq_k: 'Na računu piše kartica, a izabrano je „{x}“. Dodirni karticu.', pq_g: 'Na računu piše gotovina, a izabrano je „{x}“. Dodirni čime je plaćeno.', pq_ost: 'ostavi {x}', pq_ok: 'Plaćanje: {x}',
     nat_saved: 'Sačuvano: „{f}“.', save_err: 'čuvanje nije uspelo:', nat_not: 'Nije sačuvano.', nat_safety: 'Prethodno stanje je sačuvano u „{f}“.',
@@ -1213,10 +1220,10 @@ const I18N = {
     excel_import_as_new: 'novi projekat',
     excel_import_done: 'stavki uvezeno.',
     excel_import_new_project_name: 'uvezen projekat',
-    backup_export: 'izvezi (svi projekti)', backup_share: 'podeli kopiju (Google Drive, mejl…)', backup_shared: 'rezervna kopija je podeljena.', share_failed: 'deljenje nije uspelo:', save_failed: 'NIJE SAČUVANO! Memorija telefona je puna ili nedostupna. Odmah napravi rezervnu kopiju i oslobodi prostor.', persist_ok: 'Chrome čuva podatke ove aplikacije trajno (ne briše ih sam kad ponestane mesta).', persist_no: 'Chrome nije odobrio trajno čuvanje — redovno pravi rezervnu kopiju.',
-    backup_import: 'uvezi',
-    backup_interval_label: 'podseti me na svakih (dana)',
-    backup_interval_hint: 'Crvena traka se pojavi samo ako kopije nema toliko dana.',
+    backup_shared: 'rezervna kopija je podeljena.', share_failed: 'deljenje nije uspelo:', save_failed: 'NIJE SAČUVANO! Memorija telefona je puna ili nedostupna. Odmah napravi rezervnu kopiju i oslobodi prostor.', persist_ok: 'Chrome čuva podatke ove aplikacije trajno (ne briše ih sam kad ponestane mesta).', persist_no: 'Chrome nije odobrio trajno čuvanje — redovno pravi rezervnu kopiju.',
+    
+    
+    
     last_backup_label: 'poslednja rezervna kopija',
     last_backup_never: 'nikad',
     backup_reminder_never: 'Nikad nisi napravio rezervnu kopiju podataka.',
@@ -1342,7 +1349,7 @@ const I18N = {
     ai_action_confirm: 'potvrdi',
     ai_action_cancel: 'odbaci',
     ai_action_applied: 'gotovo - izmene su sačuvane.',
-    guide_tile: 'uputstvo', guide_sub: 'kako se koristi aplikacija', ih_a: 'kratko uputstvo', ne_t: 'nov trošak', ne_btn: 'Nov trošak', ne_ai: 'Uključi AI, pa troškove samo izgovori', ne_hint: 'dodirni „+ Nov trošak“ ispod.', ne_name: 'Upiši naziv troška.', ne_dup: 'Isti trošak već postoji. Dodati ga ponovo?', ne_yes: 'dodaj ipak', key_rec: 'Za čitanje računa treba besplatan AI ključ. Trošak možeš i sam da upišeš.', key_chat: 'Za razgovor o troškovima treba besplatan AI ključ.', key_go: 'uključi AI', key_miss: 'AI ključ nije unet. Otvori Podešavanja → AI obrada.', gd_grp: 'sama', bk_man: 'ručno', bk_rem: 'podsetnik', gd_title: 'sama na Google Drive', gd_hint: 'Kopija sama ode na tvoj Drive {x}, ako se nešto promenilo.', gd_every: 'pravi kopiju', gd_na: 'na svakih', gd_d1: 'dan', gd_dan: 'dan', gd_dana: 'dana', gd_ev_bad: 'Upiši broj od 1 do 365.', gd_ev_ok: 'Sačuvano: kopija', gd_za: 'za', gd_vr: 'vrati sa Drive-a', gd_vr_s: 'izaberi kopiju po datumu', gd_stop_s: 'kopije na Drive-u ostaju', gd_iz: 'Izaberi kopiju za vraćanje', gd_cit: 'čitam Google Drive…', gd_l0: 'Na Drive-u još nema kopije.', gd_naj: 'najnovija', gd_p1: 'projekat', gd_p2: 'projekta', gd_vr_u: 'Zamenjuje sve što je sada u aplikaciji. Ako ti treba i sadašnje stanje, prvo dodirni „pošalji sada“.', gd_vr_u0: 'Vraća sve projekte, troškove i beleške iz te kopije.', gd_vr_go: 'vrati', gd_vr_r: 'vraćam…', gd_vr_ok: 'Vraćena je kopija:', gd_vr_no: 'Nije vraćeno', gd_vr_n: 'Ništa nije promenjeno.', gd_ceka: 'Sačekaj da se završi slanje ili obrada, pa ponovo.', gd_e_gone: 'te kopije više nema na Drive-u', gd_e_los: 'kopija ne može da se pročita, izaberi drugu', gd_e_upis: 'nema dovoljno mesta na telefonu', gd_day: 'jednom dnevno', gd_days: 'na {n}', gd_next: 'sledeća', gd_chg: 'Upiši koliko ti odgovara, od 1 do 365. Ode kad otvoriš aplikaciju posle tog roka. Bez izmena se ne šalje.', gd_rem: 'Dok je Drive povezan, crvena traka se pojavi samo ako kopija kasni.', gd_off: 'nije uključeno', gd_busy: 'šaljem…', gd_ok: 'stigla', gd_no: 'nije stigla', gd_first: 'čeka prvi trošak', gd_today: 'danas', gd_at: 'u', gd_url: 'adresa skripte', gd_pass: 'lozinka', gd_paste: 'nalepi', gd_once: 'Upisuje se jednom. Ostaje samo na ovom telefonu i ne ide u kopiju.', gd_go: 'poveži i proveri', gd_con: 'povezano', gd_last: 'poslednja kopija', gd_none: 'još nije poslata', gd_whole: 'stigla cela', gd_where: 'na Drive-u: fascikla „Kopije aplikacija › Troškovi“', gd_now: 'pošalji sada', gd_ch: 'promeni adresu ili lozinku', gd_sw: 'pravi kopiju sama', gd_pauza: 'isključeno', gd_pam: 'adresa, lozinka i rok su sačuvani', gd_stop: 'zaboravi adresu i lozinku', gd_sent: 'Kopija je stigla na Drive.', gd_empty: 'Nema troškova, pa nema šta da se pošalje.', gd_bad_url: 'Adresa nije dobra. Počinje sa https://script.google.com/ i završava se sa /exec.', gd_bad_pass: 'Nalepi lozinku.', gd_off_q: 'Obrisati adresu i lozinku sa ovog telefona? Kopije na Drive-u ostaju. Za ponovno povezivanje moraš opet da ih upišeš. Ako samo ne želiš da kopija ide sama, koristi prekidač.', gd_off_yes: 'zaboravi', gd_e_net: 'nema interneta ili odgovora', gd_e_adr: 'na toj adresi nije skripta', gd_e_pass: 'pogrešna lozinka', gd_e_big: 'kopija je prevelika', gd_e_scr: 'Drive je javio grešku', gd_e_cut: 'nije stigla cela', ih_add: 'kako se upisuje trošak', ih_pic: 'Više troškova odjednom i ostalo', ih_more: 'Više u uputstvu', guide_ph: 'pretraži uputstvo...', guide_none: 'Nijedno poglavlje ne sadrži te reči.',
+    guide_tile: 'uputstvo', guide_sub: 'kako se koristi aplikacija', ih_a: 'kratko uputstvo', ne_t: 'nov trošak', ne_btn: 'Nov trošak', ne_ai: 'Uključi AI, pa troškove samo izgovori', ne_hint: 'dodirni „+ Nov trošak“ ispod.', ne_name: 'Upiši naziv troška.', ne_dup: 'Isti trošak već postoji. Dodati ga ponovo?', ne_yes: 'dodaj ipak', key_rec: 'Za čitanje računa treba besplatan AI ključ. Trošak možeš i sam da upišeš.', key_chat: 'Za razgovor o troškovima treba besplatan AI ključ.', key_go: 'uključi AI', key_miss: 'AI ključ nije unet. Otvori Podešavanja → AI obrada.', gd_d1: 'dan', gd_dan: 'dan', gd_dana: 'dana', gd_ev_bad: 'Upiši broj od 1 do 365.', gd_ev_ok: 'Sačuvano: kopija', gd_za: 'za', gd_stop_s: 'kopije na Drive-u ostaju', gd_cit: 'čitam Google Drive…', gd_l0: 'Na Drive-u još nema kopije.', gd_naj: 'najnovija', gd_p1: 'projekat', gd_p2: 'projekta', gd_vr_u: 'Zamenjuje sve što je sada u aplikaciji.', gd_vr_u0: 'Vraća sve projekte, troškove i beleške iz te kopije.', gd_vr_go: 'vrati', gd_vr_r: 'vraćam…', gd_vr_ok: 'Vraćena je kopija:', gd_vr_no: 'Nije vraćeno', gd_vr_n: 'Ništa nije promenjeno.', gd_ceka: 'Sačekaj da se završi slanje ili obrada, pa ponovo.', gd_e_gone: 'te kopije više nema na Drive-u', gd_e_los: 'kopija ne može da se pročita, izaberi drugu', gd_e_upis: 'nema dovoljno mesta na telefonu', gd_day: 'jednom dnevno', gd_days: 'na {n}', gd_busy: 'šaljem…', gd_no: 'nije stigla', gd_first: 'čeka prvi trošak', gd_today: 'danas', gd_at: 'u', gd_url: 'adresa skripte', gd_pass: 'lozinka', gd_once: 'Upisuje se jednom. Ostaje samo na ovom telefonu i ne ide u kopiju.', gd_go: 'poveži i proveri', gd_con: 'povezano', gd_last: 'poslednja kopija', gd_none: 'još nije poslata', gd_pauza: 'isključeno', gd_stop: 'zaboravi adresu i lozinku', gd_sent: 'Kopija je stigla na Drive.', gd_empty: 'Nema troškova, pa nema šta da se pošalje.', gd_bad_url: 'Adresa nije dobra. Počinje sa https://script.google.com/ i završava se sa /exec.', gd_bad_pass: 'Nalepi lozinku.', gd_off_q: 'Obrisati adresu i lozinku sa ovog telefona? Kopije na Drive-u ostaju. Za ponovno povezivanje moraš opet da ih upišeš. Ako samo ne želiš da kopija ide sama, koristi prekidač.', gd_off_yes: 'zaboravi', gd_e_net: 'nema interneta ili odgovora', gd_e_adr: 'na toj adresi nije skripta', gd_e_pass: 'pogrešna lozinka', gd_e_big: 'kopija je prevelika', gd_e_scr: 'Drive je javio grešku', gd_e_cut: 'nije stigla cela', ih_add: 'kako se upisuje trošak', ih_pic: 'Više troškova odjednom i ostalo', ih_more: 'Više u uputstvu', guide_ph: 'pretraži uputstvo...', guide_none: 'Nijedno poglavlje ne sadrži te reči.',
     settings_title: 'podešavanja', grp_project: 'ovaj projekat', grp_app: 'aplikacija · svi projekti',
     excel_bad_dates: 'Stavke sa neispravnim datumom ({n}) dobile su današnji datum.',
     hd_since: 'od', date_invalid: 'Uneti datum ne postoji', proj_date: 'datum projekta', note_proj_edited: 'Izmenjeno:',
@@ -1379,7 +1386,8 @@ const I18N = {
     import_excel: 'import from Excel',
     xl_share: 'share Excel', xl_share2: 'Viber, WhatsApp, email, Drive…', xl_save: 'save Excel', xl_save2: 'to phone',
     rd_1: 'The receipt date could not be read, so today’s was entered. Tap to change it.', rd_n: 'The receipt date could not be read, so all items got today’s date.',
-    tel_title: 'auto to phone', tel_hint: 'A backup is made when you open the app after the days you entered, if something changed.', tel_uv: 'Choose a folder on the phone. A backup is made right away, and later by itself. Google Drive still works separately.', tel_go: 'choose folder', tel_on: 'turned on', tel_ok: 'saved', tel_no: 'not saved to phone', tel_e: 'The folder is not available or there is no space. Choose it again.', tel_busy: 'saving…', tel_none: 'not made yet', tel_f: 'folder on the phone', tel_now: 'save now', tel_ch: 'change folder', tel_sent: 'The backup is saved to the phone.', tel_chg: 'Enter what suits you, from 1 to 365. A backup is made when you open the app after that time. Without changes nothing is made. The last 3 are kept.', tel_rem: 'While backups are made by themselves, the red bar appears only if one is late.',
+    kop_zaj: 'Shared: phone and Drive', kop_kol: 'How often', kop_rem: 'Reminder', kop_nova: 'new backup every', kop_pod: 'remind me every', kop_v2: 'Applies to both the phone and Google Drive.', kop_vt: 'Applies to the phone only. Sending to Google Drive is off.', kop_vt0: 'Applies to the phone only. Google Drive is not connected.', kop_vd: 'Applies to Google Drive only. On the phone it is not automatic.', kop_vd0: 'Applies to Google Drive.', kop_v0: 'Nothing is made automatically. If there is no backup for that many days, a red bar appears.', kop_ev_rem: 'Saved: reminder', kop_tel: 'On the phone', kop_dr: 'On Google Drive', kop_on: 'turned on', kop_sl: 'The next one from', kop_sl0: 'The next one when you open the app, if something changed.', kop_rad: 'You can keep working.', kop_t0: 'not automatic on the phone', kop_t0s: 'Choose a folder and backups will be made automatically.', kop_t1: 'the folder is chosen', kop_tp: 'turned off on the phone', kop_tpam: 'The folder and days are kept.', kop_tok: 'the backup is on the phone', kop_sac: 'Saved', kop_tsw: 'automatic on the phone', kop_f0: 'not chosen', kop_tnow: 'back up now on the phone', kop_tnow1: 'one file, in the same folder', kop_tnow2: 'one file, the phone asks where', kop_tnow3: 'one file', kop_napr: 'back up', kop_deli: 'send the backup to someone', kop_deli1: 'email, Viber…', kop_deliD: 'share', kop_tvr: 'restore from the phone', kop_kt: 'Backups on the phone', kop_citt: 'reading the folder…', kop_l0t: 'There is no backup in the chosen folder yet.', kop_fajl: 'restore from another file', kop_d0: 'Google Drive is not connected', kop_d0s: 'If you lose the phone, you lose the backup on it too.', kop_pov: 'connect Google Drive', kop_pov1: 'keeps your data even if you lose the phone', kop_povez: 'Google Drive is connected.', kop_dp: 'sending to Drive is off', kop_dpam: 'The address, password and days are kept.', kop_dok: 'the backup is on Google Drive', kop_pos: 'Sent', kop_cela: 'complete', kop_dsw: 'automatic to Drive', kop_dnow: 'send now to Drive', kop_dnow1: 'all projects', kop_pslj: 'send', kop_prov: 'check the backup on Drive', kop_prov0: 'downloads and compares it, changes nothing', kop_provD: 'check', kop_prov_r: 'checking…', kop_prov_ok: 'the backup is fine', kop_prov_no: 'the backup is not fine', kop_prov_po: 'Tap “send” to send a new one.', kop_prov_x: 'not fully checked', kop_prov_k: 'checked', kop_dvr: 'restore from Google Drive', kop_kd: 'Backups on Google Drive', kop_adrl: 'address and password for Drive', kop_adr: 'Google Drive is connected. Fill this in only to change the address or password.', gd_e_telf: 'the folder cannot be read, choose it again',
+    tel_no: 'not saved to phone', tel_e: 'The folder is not available or there is no space. Choose it again.', tel_busy: 'saving…', tel_none: 'not made yet', tel_f: 'folder on the phone', tel_sent: 'The backup is saved to the phone.', 
     ver_nova: 'New version {n}. Tap to refresh.', ver_ok: 'Updated: version {n}.',
     pq_t: 'How was it paid?', pq_k: 'The receipt says card, but “{x}” is selected. Tap the card.', pq_g: 'The receipt says cash, but “{x}” is selected. Tap how it was paid.', pq_ost: 'keep {x}', pq_ok: 'Payment: {x}',
     nat_saved: 'Saved: “{f}”.', save_err: 'saving failed:', nat_not: 'Not saved.', nat_safety: 'The previous state was saved in “{f}”.',
@@ -1396,10 +1404,10 @@ const I18N = {
     excel_import_as_new: 'new project',
     excel_import_done: 'items imported.',
     excel_import_new_project_name: 'imported project',
-    backup_export: 'export (all projects)', backup_share: 'share backup (Google Drive, email…)', backup_shared: 'backup shared.', share_failed: 'sharing failed:', save_failed: 'NOT SAVED! Phone storage is full or unavailable. Make a backup right away and free up space.', persist_ok: 'Chrome keeps this app’s data permanently (it won’t clear it on its own when space runs low).', persist_no: 'Chrome did not grant permanent storage — make backups regularly.',
-    backup_import: 'import',
-    backup_interval_label: 'remind me every (days)',
-    backup_interval_hint: 'The red bar appears only if there is no backup for that many days.',
+    backup_shared: 'backup shared.', share_failed: 'sharing failed:', save_failed: 'NOT SAVED! Phone storage is full or unavailable. Make a backup right away and free up space.', persist_ok: 'Chrome keeps this app’s data permanently (it won’t clear it on its own when space runs low).', persist_no: 'Chrome did not grant permanent storage — make backups regularly.',
+    
+    
+    
     last_backup_label: 'last backup',
     last_backup_never: 'never',
     backup_reminder_never: 'You have never made a backup of your data.',
@@ -1525,7 +1533,7 @@ const I18N = {
     ai_action_confirm: 'confirm',
     ai_action_cancel: 'dismiss',
     ai_action_applied: 'done - changes saved.',
-    guide_tile: 'user guide', guide_sub: 'how to use the app', ih_a: 'short guide', ne_t: 'new expense', ne_btn: 'New expense', ne_ai: 'Turn on AI and just say your expenses', ne_hint: 'tap “+ New expense” below.', ne_name: 'Enter the name of the expense.', ne_dup: 'The same expense already exists. Add it again?', ne_yes: 'add anyway', key_rec: 'Reading receipts needs a free AI key. You can also enter the expense yourself.', key_chat: 'The chat about expenses needs a free AI key.', key_go: 'turn on AI', key_miss: 'The AI key is not set. Open Settings → AI processing.', gd_grp: 'automatic', bk_man: 'manual', bk_rem: 'reminder', gd_title: 'auto to Google Drive', gd_hint: 'A backup goes to your Drive by itself {x}, if something changed.', gd_every: 'make a backup', gd_na: 'every', gd_d1: 'day', gd_dan: 'days', gd_dana: 'days', gd_ev_bad: 'Enter a number from 1 to 365.', gd_ev_ok: 'Saved: backup', gd_za: 'in', gd_vr: 'restore from Drive', gd_vr_s: 'choose a backup by date', gd_stop_s: 'backups on Drive stay', gd_iz: 'Choose a backup to restore', gd_cit: 'reading Google Drive…', gd_l0: 'There is no backup on Drive yet.', gd_naj: 'latest', gd_p1: 'project', gd_p2: 'projects', gd_vr_u: 'Replaces everything in the app now. If you also need the current state, tap “send now” first.', gd_vr_u0: 'Restores all projects, expenses and notes from that backup.', gd_vr_go: 'restore', gd_vr_r: 'restoring…', gd_vr_ok: 'Backup restored:', gd_vr_no: 'Not restored', gd_vr_n: 'Nothing was changed.', gd_ceka: 'Wait for sending or processing to finish, then try again.', gd_e_gone: 'that backup is no longer on Drive', gd_e_los: 'the backup cannot be read, choose another', gd_e_upis: 'not enough space on the phone', gd_day: 'once a day', gd_days: 'every {n}', gd_next: 'next', gd_chg: 'Enter what suits you, from 1 to 365. It goes when you open the app after that time. Without changes nothing is sent.', gd_rem: 'While Drive is connected, the red bar appears only if a backup is late.', gd_off: 'not turned on', gd_busy: 'sending…', gd_ok: 'arrived', gd_no: 'not sent', gd_first: 'waiting for the first expense', gd_today: 'today', gd_at: 'at', gd_url: 'script address', gd_pass: 'password', gd_paste: 'paste', gd_once: 'Entered once. It stays only on this phone and is not in the backup.', gd_go: 'connect and check', gd_con: 'connected', gd_last: 'last backup', gd_none: 'not sent yet', gd_whole: 'arrived complete', gd_where: 'on Drive: folder “Kopije aplikacija › Troškovi”', gd_now: 'send now', gd_ch: 'change address or password', gd_sw: 'back up by itself', gd_pauza: 'turned off', gd_pam: 'address, password and days are kept', gd_stop: 'forget address and password', gd_sent: 'The backup is on Drive.', gd_empty: 'There are no expenses, so there is nothing to send.', gd_bad_url: 'The address is not right. It starts with https://script.google.com/ and ends with /exec.', gd_bad_pass: 'Paste the password.', gd_off_q: 'Delete the address and password from this phone? Backups on Drive stay. To connect again you must enter them again. If you only want to stop automatic backups, use the switch.', gd_off_yes: 'forget', gd_e_net: 'no internet or no answer', gd_e_adr: 'there is no script at that address', gd_e_pass: 'wrong password', gd_e_big: 'the backup is too big', gd_e_scr: 'Drive reported an error', gd_e_cut: 'did not arrive complete', ih_add: 'how to enter an expense', ih_pic: 'Several expenses and more', ih_more: 'More in the guide', guide_ph: 'search the guide...', guide_none: 'No chapter contains these words.',
+    guide_tile: 'user guide', guide_sub: 'how to use the app', ih_a: 'short guide', ne_t: 'new expense', ne_btn: 'New expense', ne_ai: 'Turn on AI and just say your expenses', ne_hint: 'tap “+ New expense” below.', ne_name: 'Enter the name of the expense.', ne_dup: 'The same expense already exists. Add it again?', ne_yes: 'add anyway', key_rec: 'Reading receipts needs a free AI key. You can also enter the expense yourself.', key_chat: 'The chat about expenses needs a free AI key.', key_go: 'turn on AI', key_miss: 'The AI key is not set. Open Settings → AI processing.', gd_d1: 'day', gd_dan: 'days', gd_dana: 'days', gd_ev_bad: 'Enter a number from 1 to 365.', gd_ev_ok: 'Saved: backup', gd_za: 'in', gd_stop_s: 'backups on Drive stay', gd_cit: 'reading Google Drive…', gd_l0: 'There is no backup on Drive yet.', gd_naj: 'latest', gd_p1: 'project', gd_p2: 'projects', gd_vr_u: 'Replaces everything in the app now.', gd_vr_u0: 'Restores all projects, expenses and notes from that backup.', gd_vr_go: 'restore', gd_vr_r: 'restoring…', gd_vr_ok: 'Backup restored:', gd_vr_no: 'Not restored', gd_vr_n: 'Nothing was changed.', gd_ceka: 'Wait for sending or processing to finish, then try again.', gd_e_gone: 'that backup is no longer on Drive', gd_e_los: 'the backup cannot be read, choose another', gd_e_upis: 'not enough space on the phone', gd_day: 'once a day', gd_days: 'every {n}', gd_busy: 'sending…', gd_no: 'not sent', gd_first: 'waiting for the first expense', gd_today: 'today', gd_at: 'at', gd_url: 'script address', gd_pass: 'password', gd_once: 'Entered once. It stays only on this phone and is not in the backup.', gd_go: 'connect and check', gd_con: 'connected', gd_last: 'last backup', gd_none: 'not sent yet', gd_pauza: 'turned off', gd_stop: 'forget address and password', gd_sent: 'The backup is on Drive.', gd_empty: 'There are no expenses, so there is nothing to send.', gd_bad_url: 'The address is not right. It starts with https://script.google.com/ and ends with /exec.', gd_bad_pass: 'Paste the password.', gd_off_q: 'Delete the address and password from this phone? Backups on Drive stay. To connect again you must enter them again. If you only want to stop automatic backups, use the switch.', gd_off_yes: 'forget', gd_e_net: 'no internet or no answer', gd_e_adr: 'there is no script at that address', gd_e_pass: 'wrong password', gd_e_big: 'the backup is too big', gd_e_scr: 'Drive reported an error', gd_e_cut: 'did not arrive complete', ih_add: 'how to enter an expense', ih_pic: 'Several expenses and more', ih_more: 'More in the guide', guide_ph: 'search the guide...', guide_none: 'No chapter contains these words.',
     settings_title: 'settings', grp_project: 'this project', grp_app: 'app · all projects',
     excel_bad_dates: 'Items with an invalid date ({n}) got today’s date.',
     hd_since: 'since', date_invalid: 'The entered date does not exist', proj_date: 'project date', note_proj_edited: 'Edited:',
@@ -1723,6 +1731,11 @@ const ICONS = {
   sPlug:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></svg>',
   sRestore:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8 8.2 8.2 0 00-5.7 2.4L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>',
   sBook:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5a2 2 0 012 2V20H7a2 2 0 01-2-2z"/><path d="M5 18a2 2 0 012-2h11.5"/></svg>',
+  sCal:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',
+  sPhone:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>',
+  sCloud:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4 4 0 01-.6-7.95A5.5 5.5 0 0117 9.2a4.7 4.7 0 01.3 9.3z"/></svg>',
+  sSearch:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>',
+  sSync:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 11A7.6 7.6 0 006 7L4 9M4 4.5V9h4.5M4.5 13A7.6 7.6 0 0018 17l2-2M20 19.5V15h-4.5"/></svg>',
   sTrash:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5M14 11v5"/></svg>',
   sShare:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M5 12v7.5h14V12"/></svg>',
   sDown:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>',
@@ -2112,7 +2125,7 @@ function todayISOFromDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).
 function backupReminderHtml(){
   if(window.TR_NATIVE && !hasAnyEntries()) return '';   /* v116: tek instalirana aplikacija — nema šta da se čuva */
   const last = getLastBackupDate();
-  const rok = [gdSama() && gdEvery()+2, telSama() && telEvery()+2].filter(Boolean), interval = rok.length ? Math.max(getBackupIntervalDays(), Math.min(...rok)) : getBackupIntervalDays();   /* v102: dok Drive radi, traka samo kad kopija kasni */
+  const interval = kopEvery()+(gdSama() || telSama() ? 2 : 0);   /* v102: dok Drive radi, traka samo kad kopija kasni */
   let msg = null;
   if(!last){
     msg = t('backup_reminder_never');
@@ -2125,11 +2138,6 @@ function backupReminderHtml(){
     '<span>'+escapeHtml(msg)+'</span>'+
     (canShareBackup() ? '<button onclick="shareBackup()">'+t('backup_reminder_share')+'</button>' : '<button onclick="exportBackup()">'+t('backup_reminder_btn')+'</button>')+   /* v34: deljenje kad telefon ume */
     '</div>';
-}
-function saveBackupInterval(val){
-  const n = parseInt(val) || 7;
-  setBackupIntervalDays(n);
-  render();
 }
 function lsDelete(key){ try{ localStorage.removeItem(key); const o = lsOldKey(key); if(o && o!=='app:apiKey') localStorage.removeItem(o); }catch(e){} }
 
@@ -2182,7 +2190,7 @@ function loadProjectData(pid){
 }
 function persistEntries(){ return persistChecked('troskovi:entries:'+currentProjectId, JSON.stringify(entries)); }
 function persistRates(){ persistChecked('troskovi:rates:'+currentProjectId, JSON.stringify(rates)); }
-const APP_VERSION = 121; /* svaka objava: +1, i isti broj u linku ?v=N */
+const APP_VERSION = 122; /* svaka objava: +1, i isti broj u linku ?v=N */
 /* MODUL dnevnik-gresaka v1 — prilagođeno: ključ troskovi:errlog, tekstovi kroz t() (sr/en), značka uz #appVersionLabel,
    ekran openSettingsSub('errlog'), potvrda showConfirmModal. Ne ide u rezervnu kopiju. */
 const ERRLOG_KEY = 'troskovi:errlog', ERRLOG_MAX = 20;
@@ -4739,8 +4747,7 @@ function shareBackup(){
   try{ file = backupShareFile(name); }catch(e){ showBanner(t('share_failed')+' '+(e && e.message ? e.message : e)); return; }
   navigator.share({ files:[file], title: name }).then(()=>{
     markBackupDone(); render();
-    const hintEl = document.getElementById('lastBackupHint');
-    if(hintEl) hintEl.textContent = t('last_backup_label')+': '+lastBackupDisplay();
+    kopShow();
     showBanner(t('backup_shared'), 'info');
   }).catch(err=>{
     if(err && err.name==='AbortError') return;   /* korisnik zatvorio meni — nije greška */
@@ -4861,25 +4868,31 @@ function downloadBackup(blob, fileName){
 }
 let _backupBusy = false;
 /* v102 (Zoran 29.12.): kopija sama na Google Drive preko skripte na NJEGOVOM nalogu (smernice: alati/troskovi-drive/Kod.gs). Automatska kopija u
-   fasciklu (v101) je izbačena: Chrome na Androidu ne zadržava dozvolu. Šalje se na gdEvery() dana (podrazumevano 7; „posle svake izmene“ je Zoran odbio kao preterano), kad se aplikacija
+   fasciklu (v101) je izbačena: Chrome na Androidu ne zadržava dozvolu. Šalje se na kopEvery() dana (podrazumevano 7; „posle svake izmene“ je Zoran odbio kao preterano), kad se aplikacija
    otvori i samo ako ima izmena; do roka se gleda samo datum, baza se ne čita. Važi tek kad skripta vrati tačan broj bajtova. Adresa i lozinka: samo ovaj telefon, NIKAD u kopiju ni u dnevnik; adresa sme biti samo
    script.google.com. Prazna aplikacija ne šalje kopiju (pregazila bi današnju na Drive-u), nego samo probu. text/plain: bez CORS predupita.
    v108 (Zoran 30–31.12.): zajednički način svih aplikacija (skripta alati/kopija-drive): svaka kopija je poseban fajl spisak-<vreme>-<stavki>-<projekata>.json u „Kopije aplikacija › Troškovi“,
    pa može i da se vrati. Čuvaju se sve iz poslednjih 31 dan, a najmanje 3. troskovi:gdFmt = 2 → prva kopija na nov način je otišla. */
 const GD_RE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
-let _gdBusy = false, _gdLvl = false, _gdForm = false;
+let _gdBusy = false, _gdLvl = false, _kopY = 0;
 ['autoAt','autoSig'].forEach(k=>lsDelete('troskovi:'+k));
 function gdGet(k){ const v = lsGet('troskovi:gd'+k); return v ? v.value : ''; }
 function gdOn(){ return !!(gdGet('Url') && gdGet('Pass')); }   /* upisana adresa i lozinka */
 function gdSama(){ return gdOn() && !gdGet('Pauza'); }   /* v117: i kopija ide sama; prekidač ne briše ništa */
 function gdPrekidac(){
   if(gdSama()){ if(!persistChecked('troskovi:gdPauza', '1')) return; } else lsDelete('troskovi:gdPauza');
-  gdDraw(); render(); if(gdSama()) gdSend();
+  kopDraw(); render(); if(gdSama()) gdSend();
 }
 function gdSig(b){ const x = JSON.stringify([b.projects, b.data, b.settings.payMethods]); let h = 5381; for(let i=0;i<x.length;i++) h = ((h*33)^x.charCodeAt(i))>>>0; return x.length+'.'+h; }
 const GD_IME = /^spisak-(\d+)-(\d+)-(\d+)\.json$/;
-function gdEvery(){ const n = +gdGet('Every'); return Number.isInteger(n) && n>=1 && n<=365 ? n : 7; }
-function gdNext(){ const v = gdGet('At'); if(!v) return null; const d = new Date(v); return new Date(d.getFullYear(), d.getMonth(), d.getDate()+gdEvery()); }   /* po danima u kalendaru, ne po satima */
+/* v122 (Zoran 1.1.2027., kao Zakazivanje v132): JEDAN rok za telefon i Drive (troskovi:kopEvery). Dok se ne upiše nov, važi manji od dva stara (gdEvery, telEvery); bez ijedne kopije sama = broj dana podsetnika. */
+function kopBroj(v){ const n = +v; return Number.isInteger(n) && n>=1 && n<=365 ? n : 0; }
+function kopEvery(){
+  const k = lsGet('troskovi:kopEvery'), n = k && kopBroj(k.value); if(n) return n;
+  const s = []; if(gdOn()) s.push(kopBroj(gdGet('Every')) || 7); if(telGet('Uri')) s.push(kopBroj(telGet('Every')) || 7);
+  return s.length ? Math.min(...s) : Math.min(365, getBackupIntervalDays());
+}
+function gdNext(){ const v = gdGet('At'); if(!v) return null; const d = new Date(v); return new Date(d.getFullYear(), d.getMonth(), d.getDate()+kopEvery()); }   /* po danima u kalendaru, ne po satima */
 function gdDue(){ const n = gdNext(); return !n || gdGet('Fmt')!=='2' || !!gdGet('Err') || Date.now()>=n.getTime(); }
 function gdFresh(){ return gdOn() && !!gdGet('Sig') && gdGet('Sig')===gdSig(buildBackup()); }
 /* jedna poruka skripti; greška = šifra gd_e_… */
@@ -4899,11 +4912,11 @@ function gdIzB64(p){ const x = atob(p), b = new Uint8Array(x.length); for(let i 
 async function gdPost(url, pass, b, proba){
   try{
     if(proba) return (await gdZovi({ radnja:'proba' }, url, pass)).skripta==='kopije-aplikacija' ? '' : 'adr';
-    const k = gdB64(JSON.stringify(b)), ime = 'spisak-'+Date.now()+'-'+b.projects.reduce((n, p)=>n+b.data[p.id].entries.length, 0)+'-'+b.projects.length+'.json';
+    const k = gdB64(JSON.stringify(b)), ime = 'spisak-'+Date.now()+'-'+gdStavki(b)+'-'+b.projects.length+'.json';
     return (await gdZovi({ radnja:'upisi', ime, tip:'application/json', podaci:k.p }, url, pass)).velicina===k.n ? '' : 'cut';
   }catch(e){ if(!e.gd) console.error(e); return e.gd || 'scr'; }
 }
-async function gdSpisak(){ return ((await gdZovi({ radnja:'spisak' })).fajlovi || []).map(x=>{ const m = GD_IME.exec(x[0]); return m && x[1]>0 ? { ime:x[0], ts:+m[1], n:+m[2], p:+m[3] } : null; }).filter(Boolean).sort((a,b)=>b.ts-a.ts); }
+async function gdSpisak(){ return ((await gdZovi({ radnja:'spisak' })).fajlovi || []).map(x=>{ const m = GD_IME.exec(x[0]); return m && x[1]>0 ? { ime:x[0], v:x[1], ts:+m[1], n:+m[2], p:+m[3] } : null; }).filter(Boolean).sort((a,b)=>b.ts-a.ts); }
 /* u pozadini, posle uspešnog slanja; greška ne kvari kopiju, sledeći put se ponavlja */
 let _gdCis = null;
 function gdOcisti(){ _gdCis = gdSpisak().then(l=>{ const x = l.filter((k, i)=>i>=3 && Date.now()-k.ts>31*86400000).map(k=>k.ime); return x.length ? gdZovi({ radnja:'obrisi', imena:x }) : 0; }).catch(e=>console.error('Drive: čišćenje', e)).then(()=>{ _gdCis = null; }); }
@@ -4913,65 +4926,118 @@ async function gdSend(force){
   if(!hasAnyEntries()){ if(force) showBanner(t('gd_empty')); return; }
   if(!force && gdGet('Err')==='pass') return;   /* pogrešna lozinka: ne ponavljaj, čeka ispravku */
   const b = buildBackup(), sig = gdSig(b); if(!force && sig===gdGet('Sig') && !gdGet('Err') && gdGet('Fmt')==='2') return;
-  const url = gdGet('Url'), pass = gdGet('Pass'), od = Date.now(); _gdBusy = true; gdShow();
+  const url = gdGet('Url'), pass = gdGet('Pass'), od = Date.now(); _gdBusy = true; kopShow();
   let er = 'scr'; try{ er = await gdPost(url, pass, b); }catch(e){ console.error(e); }
   _gdBusy = false;
   if(gdGet('Url')===url && gdGet('Pass')===pass){ if(er) lsSet('troskovi:gdErr', er); else{ gdDone(sig, od); gdOcisti(); } }   /* u međuvremenu isključeno ili promenjeno: ne važi */
-  gdShow(); if(force) showBanner(er ? t('gd_no')+': '+t('gd_e_'+er) : t('gd_sent'), er ? undefined : 'info');
+  kopShow(); if(force) showBanner(er ? t('gd_no')+': '+t('gd_e_'+er) : t('gd_sent'), er ? undefined : 'info');
 }
 setTimeout(()=>gdSend(), 5000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) gdSend(); });
 window.addEventListener('online', ()=>gdSend());
 /* ---- ekran ---- */
 function gdWhen(){ const v = gdGet('At'); if(!v) return ''; const d = new Date(v), p2 = n=>String(n).padStart(2,'0'), iso = todayISOFromDate(d); return (iso===todayISO() ? t('gd_today') : dmyFromISO(iso))+' '+t('gd_at')+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
-function gdRowHtml(){
-  if(!gdOn()) return t('gd_off'); if(!gdSama() && !_gdBusy) return t('gd_pauza'); if(_gdBusy) return t('gd_busy'); const e = gdGet('Err');
-  if(e) return '<span class="gd-bad">'+t('gd_no')+': '+t('gd_e_'+e)+'</span>';
-  return gdGet('At') ? '<span class="gd-ok">✓ '+t('gd_ok')+' '+gdWhen()+'</span>' : t('gd_first');
-}
-function gdBodyHtml(){
-  if(!gdOn() || _gdForm) return '<div class="settings-card">'+
-    '<div class="settings-field"><label for="gdUrl">'+t('gd_url')+'</label><input type="text" inputmode="url" id="gdUrl" placeholder="https://script.google.com/…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
-    '<div class="settings-field"><label for="gdPass">'+t('gd_pass')+'</label><input type="password" id="gdPass" placeholder="'+t('gd_paste')+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div></div>'+
+function gdBodyHtml(){   /* adresa i lozinka: svoj ekran */
+  return (gdOn() ? '<div class="settings-hint" style="margin:0 0 12px">'+t('kop_adr')+'</div>' : '')+'<div class="settings-card">'+
+    '<div class="settings-field"><label for="gdUrl">'+t('gd_url')+'</label><input type="text" inputmode="url" id="gdUrl" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>'+
+    '<div class="settings-field"><label for="gdPass">'+t('gd_pass')+'</label><input type="password" id="gdPass" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div></div>'+
     '<div class="settings-hint">'+t('gd_once')+'</div><div class="settings-hint ai-st" id="gdSt"></div>'+
-    '<div class="modal-actions"><button type="button" class="create-btn" id="gdGo" onclick="gdConnect()">'+t('gd_go')+'</button></div>';
-  const red = (fn, em, ik, tx, sub)=>'<button class="settings-row" onclick="'+fn+'"><span class="row-icon">'+ic(em, ik)+'</span><span class="row-label">'+tx+(sub ? '<small>'+sub+'</small>' : '')+'</span><span class="chevron">›</span></button>';
-  return '<div class="settings-card gd-pr"><button type="button" role="switch" id="gdSw" aria-checked="'+gdSama()+'" onclick="gdPrekidac()"><b>'+t('gd_sw')+'</b><i></i></button></div>'+
-    '<div id="gdStat">'+gdStatHtml()+'</div>'+
-    '<div class="settings-card" style="margin-top:14px;"><div class="settings-field gd-dn"><label for="gdEv">'+t('gd_every')+'</label><div><span>'+t('gd_na')+'</span><input type="text" inputmode="numeric" id="gdEv" maxlength="3" enterkeyhint="done" value="'+gdEvery()+'" oninput="gdEvIn()" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); gdSetEvery(); }" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span id="gdEvD">'+gdDana(gdEvery())+'</span><button type="button" class="create-btn" id="gdEvGo" onclick="gdSetEvery()" disabled>'+t('save')+'</button></div></div></div>'+
-    '<div class="settings-hint">'+t('gd_chg')+'</div>'+
-    '<div class="settings-card" style="margin-top:14px;">'+red('gdSend(true)', '🔄', 'sUp', t('gd_now'))+red('gdLista()', '↩️', 'sRestore', t('gd_vr'), t('gd_vr_s'))+red('gdEdit()', '🔑', 'sKey', t('gd_ch'))+red('gdZaboravi()', '🗑', 'sTrash', t('gd_stop'), t('gd_stop_s'))+'</div>';
+    '<div class="modal-actions"><button type="button" class="create-btn" id="gdGo" onclick="gdConnect()">'+t('gd_go')+'</button></div>'+
+    (gdOn() ? '<div class="settings-card" style="margin-top:22px">'+kopUlaz('gdZaboravi()', '🗑', 'sTrash', t('gd_stop'), t('gd_stop_s'))+'</div>' : '');
 }
+/* ================= EKRAN REZERVNA KOPIJA: okviri po mestu (v122, uzor Zakazivanje v132) =================
+   Okvir = mesto (zajednički rok | na telefonu | na Google Drive-u), svaki red kaže na šta se odnosi. Boje SAMO iz teme (Zoran 1.1.2027.).
+   Strelica › = ulaziš dalje; ono što odmah radi ima svoje dugme, a dodir na ostatak reda ne radi ništa. */
+function kopStat(c, zn, b, sm){ return '<span class="kop-zn '+c+'" aria-hidden="true">'+(zn || '<span class="gd-sp"></span>')+'</span><span class="row-label">'+b+(sm ? '<small>'+sm+'</small>' : '')+'</span>'; }
+function kopSled(d, due){ return due ? t('kop_sl0') : t('kop_sl')+' '+dmyFromISO(todayISOFromDate(d))+'.'; }
 function gdStatHtml(){
-  const e = gdGet('Err'), tr = gdGet('Traj');
-  if(!gdSama()) return '<div class="settings-card gd-st"><b>'+t('gd_pauza')+'</b><small>'+(_gdBusy ? t('gd_busy')+'<br>' : '')+t('gd_last')+': '+(gdGet('At') ? gdWhen()+', '+t('gd_whole') : t('gd_none'))+'<br>'+t('gd_pam')+'</small></div>';
-  return '<div class="settings-card gd-st"><b class="'+(e ? 'gd-bad' : 'gd-ok')+'">'+(e ? '! '+t('gd_no') : '✓ '+t('gd_con'))+'</b><small>'+
-    (_gdBusy ? t('gd_busy') : e ? t('gd_e_'+e) : '')+(_gdBusy || e ? '<br>' : '')+t('gd_last')+': '+(gdGet('At') ? gdWhen()+', '+t('gd_whole')+(tr ? ' '+t('gd_za')+'\u00a0'+tr+'\u00a0s' : '') : t('gd_none'))+(!e && gdGet('At') && !gdDue() ? '<br>'+t('gd_next')+': '+dmyFromISO(todayISOFromDate(gdNext())) : '')+'<br>'+t('gd_where')+'</small></div>';
+  if(_gdBusy) return kopStat('', '', t('gd_busy'), t('kop_rad'));
+  if(!gdOn()) return kopStat('warn', '!', t('kop_d0'), t('kop_d0s'));
+  const e = gdGet('Err'), at = gdGet('At'), tr = gdGet('Traj'), po = at ? t('gd_last')+': '+gdWhen()+'.' : t('gd_last')+': '+t('gd_none')+'.';
+  if(!gdSama()) return kopStat('warn', '❚❚', t('kop_dp'), po+' '+t('kop_dpam'));
+  if(e) return kopStat('err', '!', t('gd_no'), nV(t('gd_e_'+e))+'. '+po);
+  if(!at) return kopStat('warn', '!', t('gd_con'), nV(t('gd_first'))+'.');
+  return kopStat('ok', '✓', t('kop_dok'), t('kop_pos')+' '+gdWhen()+', '+t('kop_cela')+(tr ? ', '+t('gd_za')+'\u00a0'+tr+'\u00a0s' : '')+'. '+kopSled(gdNext(), gdDue()));
+}
+function kopRed(fn, em, ik, tx, subH, dug, id, dis){ return '<div class="settings-row kop-rad"><span class="row-icon">'+ic(em, ik)+'</span><span class="row-label">'+tx+(subH ? '<small'+(id ? ' id="'+id+'Tx"' : '')+'>'+subH+'</small>' : '')+'</span><button type="button" class="create-btn kop-dug"'+(id ? ' id="'+id+'"' : '')+' onclick="'+fn+'"'+(dis ? ' disabled' : '')+'>'+dug+'</button></div>'; }
+function kopUlaz(fn, em, ik, tx, sub, id){ return '<button type="button" class="settings-row" onclick="'+fn+'"><span class="row-icon">'+ic(em, ik)+'</span><span class="row-label">'+tx+(sub ? '<small'+(id ? ' id="'+id+'"' : '')+'>'+sub+'</small>' : '')+'</span><span class="chevron">›</span></button>'; }
+function kopSw(id, fn, tx, on){ return '<button type="button" class="settings-row" role="switch" id="'+id+'" aria-checked="'+on+'" onclick="'+fn+'"><span class="row-icon">'+ic('🔄', 'sSync')+'</span><span class="row-label">'+tx+'<small>'+t(on ? 'kop_on' : 'gd_pauza')+'</small></span><i class="kop-sw"></i></button>'; }
+function kopOkvir(k, em, ik, naslov, h){ return '<section class="kop-okv" id="kop_'+k+'"><h3><span class="row-icon">'+ic(em, ik)+'</span>'+naslov+'</h3>'+h+'</section>'; }
+function kopVazi(){ const a = telSama(), b = gdSama(); return t(a && b ? 'kop_v2' : a ? (gdOn() ? 'kop_vt' : 'kop_vt0') : b ? (_telIma ? 'kop_vd' : 'kop_vd0') : 'kop_v0'); }
+function kopTelHtml(){
+  const st = '<div class="settings-row kop-st" id="telStat">'+telStatHtml()+'</div>', on = telOn();
+  let h = _telIma ? (on ? kopSw('telSw', 'telPrekidac()', t('kop_tsw'), telSama()) : '')+kopUlaz('telIzaberi()', '📁', 'sFolder', t('tel_f'), on ? escapeHtml(telGet('Ime').trim() || '?') : t('kop_f0')) : '';
+  if(backupDirSupported()) h += kopUlaz('chooseBackupDir()', '📁', 'sFolder', t('bdir_title'), escapeHtml(backupDirHandle ? backupDirHandle.name : t('bdir_none')), 'backupDirName')+
+    '<button type="button" class="settings-row" id="backupDirForget" onclick="forgetBackupDir()"'+(backupDirHandle ? '' : ' style="display:none"')+'><span class="row-icon">'+ic('↩️', 'sRestore')+'</span><span class="row-label">'+t('bdir_forget')+'</span><span class="chevron">›</span></button>';
+  h += kopRed(on ? 'telSend(true)' : 'exportBackup()', '💾', 'sDown', t('kop_tnow'), t(on ? 'kop_tnow1' : window.TR_NATIVE ? 'kop_tnow2' : 'kop_tnow3'), t('kop_napr'), 'telSada', _telBusy);
+  if(canShareBackup()) h += kopRed('shareBackup()', '📤', 'sShare', t('kop_deli'), t('kop_deli1'), t('kop_deliD'));
+  return st+h+kopUlaz('telVrati()', '📂', 'sRestore', t('kop_tvr'));
+}
+function kopDriveHtml(){
+  const st = '<div class="settings-row kop-st" id="gdStat">'+gdStatHtml()+'</div>';
+  if(!gdOn()) return st+kopUlaz('gdOpen()', '🔗', 'sCloud', t('kop_pov'), t('kop_pov1'));
+  return st+kopSw('gdSw', 'gdPrekidac()', t('kop_dsw'), gdSama())+
+    kopRed('gdSend(true)', '☁️', 'sCloud', t('kop_dnow'), t('kop_dnow1'), t('kop_pslj'), 'gdSada', _gdBusy)+
+    kopRed('gdProveri()', '🔎', 'sSearch', t('kop_prov'), gdProvHtml(), t('kop_provD'), 'gdProv', _gdPv)+
+    kopUlaz('gdLista()', '📂', 'sRestore', t('kop_dvr'))+kopUlaz('gdOpen()', '🔑', 'sKey', t('kop_adrl'));
+}
+function kopBodyHtml(){
+  const a = telOn(), b = gdOn(), sam = telSama() || gdSama(), n = kopEvery();
+  return '<div id="kopScr">'+kopOkvir('zaj', '📅', 'sCal', t(a && b ? 'kop_zaj' : sam ? 'kop_kol' : 'kop_rem'),
+      '<div class="settings-field gd-dn"><label for="kopEv">'+t(sam ? 'kop_nova' : 'kop_pod')+'</label><div><input type="text" inputmode="numeric" id="kopEv" maxlength="3" enterkeyhint="done" value="'+n+'" oninput="kopEvIn()" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); kopSetEvery(); }" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span id="kopEvD">'+gdDana(n)+'</span><button type="button" class="create-btn" id="kopEvGo" onclick="kopSetEvery()" disabled>'+t('save')+'</button></div><small id="kopVazi">'+kopVazi()+'</small></div>')+
+    kopOkvir('tel', '📱', 'sPhone', t('kop_tel'), kopTelHtml())+kopOkvir('dr', '☁️', 'sCloud', t('kop_dr'), kopDriveHtml())+
+    '<input type="file" id="backupFileInput" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="handleImportFile(this)"><div class="settings-hint" id="persistHint">'+persistHintHtml()+'</div></div>';
+}
+function kopDraw(){ const s = document.getElementById('kopScr'); if(!s) return; const m = document.getElementById('settingsModal'), y = m.scrollTop; s.outerHTML = kopBodyHtml(); m.scrollTop = y; }
+function kopShow(){   /* samo stanje; polje za rok se ne dira dok se kuca */
+  const s = (id, h)=>{ const e = document.getElementById(id); if(e) e.innerHTML = h; }, d = (id, x)=>{ const e = document.getElementById(id); if(e) e.disabled = !!x; };
+  s('gdStat', gdStatHtml()); s('telStat', telStatHtml()); s('gdProvTx', gdProvHtml()); d('gdSada', _gdBusy); d('telSada', _telBusy); d('gdProv', _gdPv);
 }
 function gdDana(n){ return n===1 ? t('gd_d1') : n%10===1 && n%100!==11 ? t('gd_dan') : t('gd_dana'); }
-function gdEvVal(){ const v = document.getElementById('gdEv').value.trim(), n = +v; return /^\d{1,3}$/.test(v) && n>=1 && n<=365 ? n : 0; }
-function gdEvIn(){ const n = gdEvVal(); document.getElementById('gdEvGo').disabled = n===gdEvery() || !document.getElementById('gdEv').value.trim(); if(n) document.getElementById('gdEvD').textContent = gdDana(n); }
+function kopEvVal(){ const v = document.getElementById('kopEv').value.trim(); return /^\d{1,3}$/.test(v) ? kopBroj(v) : 0; }
+function kopEvIn(){ const n = kopEvVal(); document.getElementById('kopEvGo').disabled = n===kopEvery() || !document.getElementById('kopEv').value.trim(); if(n) document.getElementById('kopEvD').textContent = gdDana(n); }
 function gdEvTx(n){ return n===1 ? t('gd_day') : t('gd_days').replace('{n}', n+' '+gdDana(n)); }
-function gdSetEvery(){
-  const n = gdEvVal(); if(!n){ showBanner(t('gd_ev_bad')); return; } if(n===gdEvery()){ document.activeElement.blur(); return; }
-  if(!persistChecked('troskovi:gdEvery', String(n))) return; document.activeElement.blur(); gdDraw(); showBanner(t('gd_ev_ok')+' '+gdEvTx(n), 'info'); gdSend();
+function kopSetEvery(){
+  const n = kopEvVal(); if(!n){ showBanner(t('gd_ev_bad')); return; } if(n===kopEvery()){ document.activeElement.blur(); return; }
+  if(!persistChecked('troskovi:kopEvery', String(n))) return;
+  document.activeElement.blur(); kopDraw(); render(); showBanner(t(gdSama() || telSama() ? 'gd_ev_ok' : 'kop_ev_rem')+' '+gdEvTx(n), 'info'); gdSend(); telSend();
 }
+/* „proveri kopiju na Drive-u“: preuzme najnoviju i uporedi veličinu, broj stavki i projekata sa onim što je poslato. Podatke u aplikaciji NE menja; ishod ostaje na ekranu. */
+let _gdPv = false, _gdPvEr = '';
+function gdProvHtml(){
+  if(_gdPv) return t('kop_prov_r'); if(_gdPvEr) return '<span class="gd-bad">! '+t('kop_prov_x')+'</span><br>'+nV(t('gd_e_'+_gdPvEr));
+  let r = null; try{ r = JSON.parse(gdGet('Prov') || 'null'); }catch(e){} if(!r) return t('kop_prov0');
+  if(r.nema) return '<span class="gd-bad">! '+t('gd_l0')+'</span>'; if(!r.ok) return '<span class="gd-bad">! '+t('kop_prov_no')+'</span><br>'+t('kop_prov_po');
+  return '<span class="gd-ok">✓ '+t('kop_prov_ok')+'</span><br>'+r.n+' '+itemsWord(r.n)+' · '+gdProj(r.p)+'<br>'+t('kop_prov_k')+' '+gdKad(r.d)+'<br>'+t('gd_za')+' '+r.s+' s';
+}
+async function gdProveri(){
+  if(_gdPv || !gdOn()) return; _gdPv = true; _gdPvEr = ''; kopShow(); const od = Date.now(), url = gdGet('Url'); let r = null;
+  try{
+    if(_gdCis) await _gdCis; const k = (await gdSpisak())[0]; r = { d:od, nema:1 };
+    if(k){
+      const p = (await gdZovi({ radnja:'citaj', ime:k.ime })).podaci; let b = null, vel = -1; try{ vel = atob(p).length; b = JSON.parse(gdIzB64(p)); }catch(e){}
+      const ok = gdDobra(b) && vel===k.v && b.projects.length===k.p && gdStavki(b)===k.n;
+      r = { d:Date.now(), ok:ok ? 1 : 0, n:k.n, p:k.p, s:Math.max(1, Math.round((Date.now()-od)/1000)) }; if(!ok){ lsDelete('troskovi:gdSig'); logError(t('errlog_where_backup'), 'Drive, provera: '+k.ime); }
+    }
+  }catch(e){ if(!e.gd) console.error(e); _gdPvEr = e.gd || 'scr'; r = null; }
+  _gdPv = false; if(r && gdGet('Url')===url) lsSet('troskovi:gdProv', JSON.stringify(r)); kopShow();
+}
+function gdStavki(b){ return b.projects.reduce((n, p)=>n+b.data[p.id].entries.length, 0); }
 /* ---- v120 (Zoran 31.12.): kopija sama u fasciklu na telefonu, samo Android aplikacija od APK-a 4 (dodatak SacuvajKao: izaberiFasciklu, uFasciklu).
-   Isti ekran i pravila kao Drive, ali nezavisna od njega: troskovi:tel{Uri,Ime,Every,At,Sig,Err,Pauza}; ne ide u kopiju. Čuva poslednje 3. ---- */
+   Ista pravila i isti rok (v122) kao Drive, ali svoj prekidač: troskovi:tel{Uri,Ime,At,Sig,Err,Pauza}; ne ide u kopiju. Čuva poslednje 3. ---- */
 const TEL_CUVA = 3;
-let _telIma = false, _telBusy = false;
+let _telIma = false, _telCita = false, _telBusy = false;   /* _telCita (v122): APK 6+ ume da pročita fasciklu → spisak za vraćanje */
 function telGet(k){ const v = lsGet('troskovi:tel'+k); return v ? v.value : ''; }
 function telOn(){ return _telIma && !!telGet('Uri'); }
 function telSama(){ return telOn() && !telGet('Pauza'); }
-function telEvery(){ const n = +telGet('Every'); return Number.isInteger(n) && n>=1 && n<=365 ? n : 7; }
-function telNext(){ const v = telGet('At'); if(!v) return null; const d = new Date(v); return new Date(d.getFullYear(), d.getMonth(), d.getDate()+telEvery()); }
+function telNext(){ const v = telGet('At'); if(!v) return null; const d = new Date(v); return new Date(d.getFullYear(), d.getMonth(), d.getDate()+kopEvery()); }
 function telDue(){ const n = telNext(); return !n || !!telGet('Err') || Date.now()>=n.getTime(); }
 function telFresh(){ return telOn() && !!telGet('Sig') && telGet('Sig')===gdSig(buildBackup()); }
 async function telSend(force){
   if(_telBusy || _gdVr || !telOn() || (!force && (!telSama() || !telDue()))) return;
   if(!hasAnyEntries()){ if(force) showBanner(t('gd_empty')); return; }
   const b = buildBackup(), sig = gdSig(b), uri = telGet('Uri'); if(!force && sig===telGet('Sig') && !telGet('Err')) return;
-  _telBusy = true; telShow(); let er = '';
+  _telBusy = true; kopShow(); let er = '';
   try{ await TR_NATIVE.uFasciklu(new Blob([JSON.stringify(b, null, 2)], { type:'application/json' }), 'troskovi-kopija-'+todayISO()+'.json', uri, TEL_CUVA); }
   catch(e){ console.error(e); er = '1'; logError(t('errlog_where_backup'), 'telefon: '+(e && e.message || e)); }
   _telBusy = false;
@@ -4979,75 +5045,75 @@ async function telSend(force){
     if(er) lsSet('troskovi:telErr', er);
     else{ lsSet('troskovi:telSig', sig); lsSet('troskovi:telAt', new Date().toISOString()); lsDelete('troskovi:telErr'); markBackupDone(); document.querySelectorAll('.backup-reminder-row').forEach(e=>e.remove()); }
   }
-  telShow(); if(force || er) showBanner(er ? t('tel_no')+'. '+t('tel_e') : t('tel_sent'), er ? undefined : 'info');
+  kopShow(); if(force || er) showBanner(er ? t('tel_no')+'. '+t('tel_e') : t('tel_sent'), er ? undefined : 'info');
 }
 async function telIzaberi(){
   if(_telBusy) return; let r; try{ r = await TR_NATIVE.izaberiFasciklu(); }catch(e){ logError(t('errlog_where_backup'), 'telefon: '+(e && e.message || e)); showBanner(t('tel_e')); return; }
   if(!r || r.otkazano || !r.uri) return; const stara = telGet('Uri');
   if(!persistChecked('troskovi:telUri', r.uri)) return; lsSet('troskovi:telIme', String(r.ime || '').trim());
   if(stara && stara!==r.uri) TR_NATIVE.otpustiFasciklu(stara).catch(()=>{});
-  if(!stara) lsDelete('troskovi:telPauza'); ['At','Sig','Err'].forEach(k=>lsDelete('troskovi:tel'+k)); telDraw(); telSend(true);
+  if(!stara) lsDelete('troskovi:telPauza'); ['At','Sig','Err'].forEach(k=>lsDelete('troskovi:tel'+k)); kopDraw(); telSend(true);
 }
 function telPrekidac(){
   if(telSama()){ if(!persistChecked('troskovi:telPauza', '1')) return; } else lsDelete('troskovi:telPauza');
-  telDraw(); render(); if(telSama()) telSend();
+  kopDraw(); render(); if(telSama()) telSend();
 }
 function telWhen(){ const d = new Date(telGet('At')), p2 = n=>String(n).padStart(2,'0'), iso = todayISOFromDate(d); return (iso===todayISO() ? t('gd_today') : dmyFromISO(iso))+' '+t('gd_at')+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
-function telRowHtml(){
-  if(!telOn()) return t('gd_off'); if(_telBusy) return t('tel_busy'); if(!telSama()) return t('gd_pauza');
-  if(telGet('Err')) return '<span class="gd-bad">'+t('tel_no')+'</span>'; return telGet('At') ? '<span class="gd-ok">✓ '+t('tel_ok')+' '+telWhen()+'</span>' : t('gd_first');
-}
 function telStatHtml(){
-  const e = telGet('Err'), on = telSama();
-  return '<div class="settings-card gd-st"><b class="'+(!on ? '' : e ? 'gd-bad' : 'gd-ok')+'">'+(!on ? t('gd_pauza') : e ? '! '+t('tel_no') : '✓ '+t('tel_on'))+'</b><small>'+(_telBusy ? t('tel_busy')+'<br>' : e ? t('tel_e')+'<br>' : '')+
-    t('gd_last')+': '+(telGet('At') ? telWhen() : t('tel_none'))+(on && !e && telGet('At') && !telDue() ? '<br>'+t('gd_next')+': '+dmyFromISO(todayISOFromDate(telNext())) : '')+'<br>'+t('tel_f')+': „'+escapeHtml(telGet('Ime').trim() || '?')+'“</small></div>';
+  if(_telBusy) return kopStat('', '', t('tel_busy'));
+  const e = telGet('Err'), at = telGet('At');
+  if(!telOn()) return kopStat('warn', '!', t('kop_t0'), (_telIma ? t('kop_t0s')+' ' : '')+nV(t('last_backup_label'))+': '+lastBackupDisplay()+'.');
+  const po = t('gd_last')+': '+(at ? telWhen() : t('tel_none'))+'.';
+  if(!telSama()) return kopStat('warn', '❚❚', t('kop_tp'), po+' '+t('kop_tpam'));
+  if(e) return kopStat('err', '!', t('tel_no'), t('tel_e')+' '+po);
+  return at ? kopStat('ok', '✓', t('kop_tok'), t('kop_sac')+' '+telWhen()+'. '+kopSled(telNext(), telDue())) : kopStat('warn', '!', t('kop_t1'), nV(t('gd_first'))+'.');
 }
-function telBodyHtml(){
-  const red = (fn, em, ik, tx, sub)=>'<button class="settings-row" onclick="'+fn+'"><span class="row-icon">'+ic(em, ik)+'</span><span class="row-label">'+tx+(sub ? '<small>'+sub+'</small>' : '')+'</span><span class="chevron">›</span></button>';
-  if(!telOn()) return '<div class="settings-hint" style="margin-top:0">'+t('tel_uv')+'</div><div class="modal-actions"><button type="button" class="create-btn" id="telGo" onclick="telIzaberi()">'+t('tel_go')+'</button></div>';
-  return '<div class="settings-card gd-pr"><button type="button" role="switch" id="telSw" aria-checked="'+telSama()+'" onclick="telPrekidac()"><b>'+t('gd_sw')+'</b><i></i></button></div><div id="telStat">'+telStatHtml()+'</div>'+
-    '<div class="settings-card" style="margin-top:14px;"><div class="settings-field gd-dn"><label for="telEv">'+t('gd_every')+'</label><div><span>'+t('gd_na')+'</span><input type="text" inputmode="numeric" id="telEv" maxlength="3" enterkeyhint="done" value="'+telEvery()+'" oninput="telEvIn()" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); telSetEvery(); }" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span id="telEvD">'+gdDana(telEvery())+'</span><button type="button" class="create-btn" id="telEvGo" onclick="telSetEvery()" disabled>'+t('save')+'</button></div></div></div>'+
-    '<div class="settings-hint">'+t('tel_chg')+'</div><div class="settings-card" style="margin-top:14px;">'+red('telSend(true)', '🔄', 'sDown', t('tel_now'))+red('telIzaberi()', '📁', 'sFolder', t('tel_ch'), escapeHtml(telGet('Ime')))+'</div>';
+/* kopije iz fascikle: svaka se pročita, pa se broj stavki i datum zna PRE vraćanja; nečitljiva se ne nudi */
+async function telSpisak(){
+  const uri = telGet('Uri'), l = []; let f;
+  try{ f = await TR_NATIVE.spisakFascikle(uri); }catch(e){ console.error(e); f = null; }
+  if(!f || f.nemaPrava){ const e = new Error('tel'); e.gd = 'telf'; throw e; }
+  for(const x of f.fajlovi || []){
+    try{ const b = JSON.parse(await TR_NATIVE.citajIzFascikle(uri, x.ime)), d = Date.parse(b.exportedAt); if(!gdDobra(b) || isNaN(d)) throw new Error('oblik'); l.push({ ime:x.ime, ts:d, n:gdStavki(b), p:b.projects.length }); }
+    catch(e){ logError(t('errlog_where_backup'), 'telefon, '+x.ime+': '+(e && e.message || e)); }
+  }
+  return l.sort((a, b)=>b.ts-a.ts);
 }
-function telEvVal(){ const v = document.getElementById('telEv').value.trim(), n = +v; return /^\d{1,3}$/.test(v) && n>=1 && n<=365 ? n : 0; }
-function telEvIn(){ const n = telEvVal(); document.getElementById('telEvGo').disabled = n===telEvery() || !document.getElementById('telEv').value.trim(); if(n) document.getElementById('telEvD').textContent = gdDana(n); }
-function telSetEvery(){
-  const n = telEvVal(); if(!n){ showBanner(t('gd_ev_bad')); return; } if(n===telEvery()){ document.activeElement.blur(); return; }
-  if(!persistChecked('troskovi:telEvery', String(n))) return; document.activeElement.blur(); telDraw(); showBanner(t('gd_ev_ok')+' '+gdEvTx(n), 'info'); telSend();
-}
-function telShow(){ const r = document.getElementById('telRowSt'), s = document.getElementById('telStat'); if(r) r.innerHTML = telRowHtml(); if(s) s.innerHTML = telStatHtml(); }
-function telDraw(){ const b = document.getElementById('telBody'); if(b) b.innerHTML = telBodyHtml(); }
-function telOpen(){ _gdForm = false; _gdLvl = true; openSettingsSub('tel'); pushOverlayEntry(gdLvlDom); }
-if(window.TR_NATIVE) TR_NATIVE.imaFasciklu().then(x=>{ _telIma = !!x; if(!x) return; if(telOn()) render(); setTimeout(()=>telSend(), 6000); document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) telSend(); }); });
+function telVrati(){ if(telOn() && _telCita) gdLista('tel'); else triggerImportBackup(); }
+function telIzFajla(){ triggerImportBackup(); gdVrZatvori(); }
+if(window.TR_NATIVE) TR_NATIVE.imaFasciklu().then(x=>{ _telIma = !!x; if(!x) return; TR_NATIVE.imaCitanje().then(c=>{ _telCita = !!c; }); if(telOn()) render(); kopDraw(); setTimeout(()=>telSend(), 6000); document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) telSend(); }); });
 /* ---- vraćanje: jedan prozor kao u Spisku i Arhivi; vraćanje SAMO vraća (Zoran 30.12.), rok se ne menja ---- */
-let _gdVr = false;
+let _gdVr = false, _gdIz = 'drive';
 function gdVrDom(){ const b = document.getElementById('gdVrBack'); if(b) b.remove(); releaseScrollLockIfNoModals(); }
 function gdVrZatvori(){ gdVrDom(); popOverlayEntry(gdVrDom); }
 function gdKad(ts){ const d = new Date(ts), p2 = n=>String(n).padStart(2,'0'), iso = todayISOFromDate(d); return (iso===todayISO() ? t('gd_today') : dmyFromISO(iso))+' '+t('gd_at')+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
 function gdProj(n){ return n+' '+(n%10===1 && n%100!==11 ? t('gd_p1') : t('gd_p2')); }
-async function gdLista(){
-  if(_gdVr || document.getElementById('gdVrBack')) return;
+async function gdLista(iz){
+  if(_gdVr || document.getElementById('gdVrBack')) return; _gdIz = iz || 'drive'; const tel = _gdIz==='tel';
   const b = document.createElement('div'); b.className = 'modal-backdrop small-modal'; b.id = 'gdVrBack';
-  b.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="gdVrZatvori()">✕</button><h2>'+t('gd_iz')+'</h2><div id="gdL"><p class="gd-u"><span class="gd-sp"></span>'+t('gd_cit')+'</p></div></div>';
+  b.innerHTML = '<div class="modal"><button class="modal-close-x" onclick="gdVrZatvori()">✕</button><h2>'+t(tel ? 'kop_tvr' : 'kop_dvr')+'</h2><div class="kop-gde"><span class="row-icon">'+(tel ? ic('📱', 'sPhone') : ic('☁️', 'sCloud'))+'</span>'+t(tel ? 'kop_kt' : 'kop_kd')+'</div><div id="gdL"><p class="gd-u"><span class="gd-sp"></span>'+t(tel ? 'kop_citt' : 'gd_cit')+'</p></div></div>';
   anchorUnderHeader(b); document.body.appendChild(b); document.body.style.overflow = 'hidden'; pushOverlayEntry(gdVrDom); b.addEventListener('click', e=>{ if(e.target===b) gdVrZatvori(); });
-  const pok = h=>{ const e = b.isConnected && b.querySelector('#gdL'); if(e) e.innerHTML = h; };
+  const pok = h=>{ const e = b.isConnected && b.querySelector('#gdL'); if(e) e.innerHTML = h; }, fajl = tel ? '<button type="button" class="kop-fajl" onclick="telIzFajla()">'+t('kop_fajl')+'</button>' : '';
   try{
-    const l = await gdSpisak();
-    pok(!l.length ? '<p class="gd-u">'+t('gd_l0')+'</p>' : '<div role="radiogroup">'+l.map((x, i)=>'<button type="button" class="gd-k" role="radio" aria-checked="'+(i===0)+'" data-ime="'+x.ime+'" onclick="gdIzaberi(this)"><i></i><span><b>'+gdKad(x.ts)+(i===0 ? ' <em>'+t('gd_naj')+'</em>' : '')+'</b><small>'+x.n+' '+itemsWord(x.n)+' · '+gdProj(x.p)+'</small></span></button>').join('')+'</div>'+
-      '<p class="gd-u">'+t(hasAnyEntries() ? 'gd_vr_u' : 'gd_vr_u0')+'</p><div class="modal-actions"><button type="button" class="cancel-btn" onclick="gdVrZatvori()">'+t('cancel')+'</button><button type="button" class="create-btn" id="gdVrGo" onclick="gdVrati()">'+t('gd_vr_go')+'</button></div>');
-  }catch(e){ if(!e.gd) console.error(e); pok('<p class="gd-u">'+t('gd_e_'+(e.gd || 'scr'))+'</p>'); }
+    const l = await (tel ? telSpisak() : gdSpisak());
+    pok(!l.length ? '<p class="gd-u">'+t(tel ? 'kop_l0t' : 'gd_l0')+'</p>'+fajl : '<div role="radiogroup">'+l.map((x, i)=>'<button type="button" class="gd-k" role="radio" aria-checked="'+(i===0)+'" data-ime="'+x.ime+'" onclick="gdIzaberi(this)"><i></i><span><b>'+gdKad(x.ts)+(i===0 ? ' <em>'+t('gd_naj')+'</em>' : '')+'</b><small>'+x.n+' '+itemsWord(x.n)+' · '+gdProj(x.p)+'</small></span></button>').join('')+'</div>'+
+      '<p class="gd-u">'+t(hasAnyEntries() ? 'gd_vr_u' : 'gd_vr_u0')+'</p>'+fajl+'<div class="modal-actions"><button type="button" class="cancel-btn" onclick="gdVrZatvori()">'+t('cancel')+'</button><button type="button" class="create-btn" id="gdVrGo" onclick="gdVrati()">'+t('gd_vr_go')+'</button></div>');
+  }catch(e){ if(!e.gd) console.error(e); pok('<p class="gd-u">'+t('gd_e_'+(e.gd || 'scr'))+'</p>'+fajl); }
 }
 function gdIzaberi(el){ document.querySelectorAll('#gdVrBack .gd-k').forEach(x=>x.setAttribute('aria-checked', String(x===el))); }
 /* prvo se kopija preuzme i proveri cela, pa se tek onda menja; ako upis ne uspe, vraća se ono što je bilo */
 function gdDobra(b){ return !!b && typeof b==='object' && Array.isArray(b.projects) && b.projects.length>0 && !!b.data && typeof b.data==='object' && b.projects.every(p=>p && p.id && b.data[p.id] && Array.isArray(b.data[p.id].entries)); }
 async function gdVrati(){
   const x = document.querySelector('#gdVrBack [aria-checked="true"]'); if(!x || _gdVr) return;
-  if(_gdBusy || isProcessing){ showBanner(t('gd_ceka')); return; }
+  if(_gdBusy || _telBusy || isProcessing){ showBanner(t('gd_ceka')); return; }
+  const tel = _gdIz==='tel';
   const ime = x.dataset.ime, go = document.getElementById('gdVrGo'); _gdVr = true; go.disabled = true; go.innerHTML = '<span class="gd-sp"></span>'+t('gd_vr_r');
   let er = '';
   try{
     if(_gdCis) await _gdCis;
-    let b = null; const d = (await gdZovi({ radnja:'citaj', ime })).podaci; try{ b = JSON.parse(gdIzB64(d)); }catch(e){}
+    let b = null;
+    if(tel){ try{ b = JSON.parse(await TR_NATIVE.citajIzFascikle(telGet('Uri'), ime)); }catch(e){ console.error(e); } }
+    else{ const d = (await gdZovi({ radnja:'citaj', ime })).podaci; try{ b = JSON.parse(gdIzB64(d)); }catch(e){} }
     if(!gdDobra(b)) er = 'los'; else if(!go.isConnected) return;   /* zatvorio prozor dok se preuzima: odustao */
     else{
       const pre = buildBackup(); let ok = false; try{ ok = applyBackup(b, '', true); }catch(e){ console.error(e); }
@@ -5055,18 +5121,11 @@ async function gdVrati(){
     }
   }catch(e){ if(!e.gd) console.error(e); er = e.gd || 'scr'; }
   finally{ _gdVr = false; if(go.isConnected){ go.disabled = false; go.textContent = t('gd_vr_go'); } }
-  if(er){ logError(t('errlog_where_backup'), 'Drive, '+t('gd_vr')+': '+er); showBanner(t('gd_vr_no')+': '+t('gd_e_'+er)+'. '+t('gd_vr_n')); return; }
+  if(er){ logError(t('errlog_where_backup'), (tel ? 'telefon' : 'Drive')+', '+t('gd_vr_go')+': '+er); showBanner(t('gd_vr_no')+': '+t('gd_e_'+er)+'. '+t('gd_vr_n')); return; }
   showBanner(t('gd_vr_ok')+' '+x.querySelector('b').firstChild.textContent.trim(), 'info');
 }
-function gdShow(){
-  const r = document.getElementById('gdRowSt'); if(r) r.innerHTML = gdRowHtml();
-  const b = document.getElementById('gdBody'); if(!b || document.getElementById('gdGo')) return; const q = document.getElementById('gdStat'); if(q) q.innerHTML = gdStatHtml(); else b.innerHTML = gdBodyHtml();   /* polje za rok se ne dira dok se kuca */
-}
-function gdOpen(){ _gdForm = false; _gdLvl = true; openSettingsSub('drive'); pushOverlayEntry(gdLvlDom); }
-function gdLvlDom(){ _gdLvl = false; openSettingsSub('backup'); }
-function gdDraw(){ const b = document.getElementById('gdBody'); if(b) b.innerHTML = gdBodyHtml(); }
-function gdEdit(){ _gdForm = true; gdDraw(); pushOverlayEntry(gdEditDom); }
-function gdEditDom(){ _gdForm = false; gdDraw(); }
+function gdOpen(){ const m = document.getElementById('settingsModal'); _kopY = m ? m.scrollTop : 0; _gdLvl = true; openSettingsSub('drive'); pushOverlayEntry(gdLvlDom); }
+function gdLvlDom(){ _gdLvl = false; openSettingsSub('backup'); const m = document.getElementById('settingsModal'); if(m) m.scrollTop = _kopY; }
 async function gdConnect(){
   const u = document.getElementById('gdUrl'), p = document.getElementById('gdPass'), st = document.getElementById('gdSt'), go = document.getElementById('gdGo'); if(!u || go.disabled) return;
   const url = u.value.trim(), pass = p.value.trim(), say = (x, c)=>{ st.textContent = x; st.className = 'settings-hint ai-st '+(c||''); };
@@ -5079,9 +5138,9 @@ async function gdConnect(){
   if(!persistChecked('troskovi:gdUrl', url) || !persistChecked('troskovi:gdPass', pass)){ go.disabled = false; say(''); return; }
   lsDelete('troskovi:gdPauza');
   if(proba){ lsDelete('troskovi:gdErr'); lsDelete('troskovi:gdSig'); } else{ gdDone(gdSig(b), od); gdOcisti(); }
-  if(_gdForm){ gdEditDom(); popOverlayEntry(gdEditDom); } else gdDraw();
+  ['Prov'].forEach(k=>lsDelete('troskovi:gd'+k)); _gdPvEr = ''; gdLvlDom(); popOverlayEntry(gdLvlDom); render(); showBanner(t(proba ? 'kop_povez' : 'gd_sent'), 'info');
 }
-function gdZaboravi(){ showConfirmModal(t('gd_off_q'), ()=>{ ['Pauza','Url','Pass','At','Sig','Err','Every','Fmt','Traj'].forEach(k=>lsDelete('troskovi:gd'+k)); gdDraw(); }, t('gd_off_yes')); }
+function gdZaboravi(){ showConfirmModal(t('gd_off_q'), ()=>{ ['Pauza','Url','Pass','At','Sig','Err','Every','Fmt','Traj','Prov'].forEach(k=>lsDelete('troskovi:gd'+k)); _gdPvEr = ''; gdLvlDom(); popOverlayEntry(gdLvlDom); render(); }, t('gd_off_yes')); }
 async function exportBackup(){
   if(_backupBusy) return;
   _backupBusy = true;
@@ -5100,8 +5159,7 @@ async function exportBackup(){
     }
     markBackupDone();
     render();
-    const hintEl = document.getElementById('lastBackupHint');
-    if(hintEl) hintEl.textContent = t('last_backup_label')+': '+lastBackupDisplay();
+    kopShow();
     showBanner(msg, 'info');
   }catch(e){
     console.error(e); logError(t('errlog_where_backup'), e && e.message ? e.message : e); showBanner(t('backup_failed'));
@@ -5522,7 +5580,7 @@ function openProjectSettings(){
 }
 function renderSettingsTiles(){
   const m = document.getElementById('settingsModal');
-  if(!m) return; _aiFrom = null; _setDirect = false; _gdLvl = _gdForm = false;
+  if(!m) return; _aiFrom = null; _setDirect = false; _gdLvl = false;
   const proj = currentProject() || {name:'', language:'auto'};
   const langObj = LANGS.find(l=>l.code===getAppLanguageSetting());
   /* v16: dve grupe — šta važi samo za otvoreni projekat, a šta za celu aplikaciju */
@@ -5549,7 +5607,7 @@ function renderSettingsTiles(){
    otvara poglavlje IH_CH[ključ] iz GUIDE preko svega; nazad vraća tačno ovde. Red „Naziv — opis“ = podebljan naziv; „@x“ = t('x').
    Nov prozor ili ekran = ihB u zaglavlju + red ovde (sr i en).
    ===================================================================== */
-const IH_CH = {"cur": "rate", "rate": "rate", "base": "base", "sort": "sort", "rec": "rec", "newp": "proj", "proj": "proj", "projd": "proj", "set": "look", "lang": "look", "theme": "look", "font": "look", "trash": "trash", "excel": "excel", "xli": "excel", "backup": "backup", "drive": "backup", "tel": "backup", "ai": "key", "err": "ver", "note": "note", "noted": "note", "edit": "edit", "cat": "cat", "cated": "cat", "pay": "pays", "payed": "pays", "paym": "pays", "queue": "off", "ov": "ov", "ovl": "ov", "chk": "chk", "bank": "bank", "chat": "chat", "kpc": "cat", "kpp": "pays", "many": "many", "edpay": "pays", "edcat": "cat", "newe": "add"};
+const IH_CH = {"cur": "rate", "rate": "rate", "base": "base", "sort": "sort", "rec": "rec", "newp": "proj", "proj": "proj", "projd": "proj", "set": "look", "lang": "look", "theme": "look", "font": "look", "trash": "trash", "excel": "excel", "xli": "excel", "backup": "backup", "drive": "backup", "ai": "key", "err": "ver", "note": "note", "noted": "note", "edit": "edit", "cat": "cat", "cated": "cat", "pay": "pays", "payed": "pays", "paym": "pays", "queue": "off", "ov": "ov", "ovl": "ov", "chk": "chk", "bank": "bank", "chat": "chat", "kpc": "cat", "kpp": "pays", "many": "many", "edpay": "pays", "edcat": "cat", "newe": "add"};
 const IH = { 'sr-RS': {
   cur: ["Obračun u — valuta u kojoj su svi zbirovi.", "Kurs — jedan za ceo projekat. Dodir na njega ga menja.", "uzmi › — nudi srednji kurs NBS za dan poslednjeg troška.", "Zlatni okvir — toj valuti nedostaje kurs."],
   rate: ["Upiši samo broj, npr. 118. Važi za ceo projekat.", "Ispod se vidi tvoja poslednja stavka po tom kursu.", "srednji kurs NBS — dodir ga upisuje u polje, a važi tek kad sačuvaš."],
@@ -5566,9 +5624,8 @@ const IH = { 'sr-RS': {
   trash: ["@tr_hint", "Dodirni stavku, pa „Vrati“ ili „Obriši trajno“."],
   excel: ["Izvoz pravi tabelu od otvorenog projekta.", "Pri uvozu biraš da li stavke idu u ovaj ili u nov projekat."],
   xli: ["Ovde biraš gde idu stavke iz tabele.", "Ništa se ne upisuje dok ne izabereš."],
-  tel: ["Kopija se čuva u fasciklu na ovom telefonu, u jednom fajlu po danu. Čuvaju se poslednje 3.", "Ostale fajlove u fascikli aplikacija ne dira.", "Prekidač samo zaustavlja kopiju. Fascikla i rok ostaju.", "Vraćaš je preko „uvezi“ na ekranu rezervna kopija."],
-  drive: ["Kopija ide na tvoj Google Drive preko male skripte na tvom nalogu.", "poveži i proveri — odmah šalje pravu kopiju. Povezano je tek kad stigne cela.", "pravi kopiju — ode sama kad prođe upisani broj dana i otvoriš aplikaciju, ako ima izmena. Bez interneta čeka.", "vrati sa Drive-a — izabereš kopiju po datumu i ona zameni sve u aplikaciji.", "Prekidač samo zaustavlja kopiju. Adresa i lozinka ostaju.", "Na novom telefonu poveži istom adresom i lozinkom, pa vrati kopiju."],
-  backup: ["Kopija čuva sve projekte i beleške u jednom fajlu.", "sama na Google Drive — najsigurnije, ne moraš da misliš o njoj.", "podeli kopiju — šalje je van telefona.", "izvezi — čuva je na telefonu.", "uvezi — vraća podatke. Trenutno stanje se pre toga samo sačuva.", "fascikla za izvoz — izvoz ide pravo u nju. Čuvaju se poslednje 3."],
+  drive: ["Kopija ide na tvoj Google Drive preko male skripte na tvom nalogu.", "poveži i proveri — odmah šalje pravu kopiju. Povezano je tek kad stigne cela.", "zaboravi adresu i lozinku — briše ih sa telefona. Kopije na Drive-u ostaju.", "Na novom telefonu poveži istom adresom i lozinkom, pa vrati kopiju."],
+  backup: ["Kopija čuva sve projekte i beleške u jednom fajlu. Može da bude na telefonu, na Google Drive-u ili na oba mesta.", "Broj dana gore važi za oba mesta. Kopija se napravi kad otvoriš aplikaciju posle tog roka, ako ima izmena.", "Prekidač samo zaustavlja kopiju. Fascikla, adresa i lozinka ostaju.", "napravi, podeli, pošalji, proveri — rade odmah.", "proveri kopiju na Drive‑u — preuzme je i uporedi. Podatke ne menja.", "vrati — izabereš kopiju po datumu i ona zameni sve u aplikaciji.", "Na telefonu se čuvaju poslednje 3, na Drive-u sve iz poslednjih mesec dana."],
   ai: ["AI čita troškove, račune i odgovara na pitanja preko tvog besplatnog Google ključa.", "model — radi sve AI poslove. Flash-Lite je brži, Flash je jači.", "trošak — koliko bi koštalo na plaćenom nivou."],
   err: ["Ovde se beleže greške koje su se desile na ovom telefonu.", "Kopiraj — kopira dnevnik da ga pošalješ."],
   note: ["Beleške pripadaju samo ovom projektu.", "Dodir — otvara belešku.", "Prevlačenje ulevo — briše je u korpu."],
@@ -5607,9 +5664,8 @@ const IH = { 'sr-RS': {
   trash: ["@tr_hint", "Tap an item, then “Restore” or “Delete forever”."],
   excel: ["Export makes a spreadsheet of the open project.", "When importing, you choose whether the items go into this project or a new one."],
   xli: ["Here you choose where the items from the spreadsheet go.", "Nothing is saved until you choose."],
-  tel: ["The backup is saved in a folder on this phone, one file per day. The last 3 are kept.", "The app does not touch other files in the folder.", "The switch only stops the backup. The folder and days stay.", "Restore it with “import” on the backup screen."],
-  drive: ["The backup goes to your Google Drive through a small script on your account.", "connect and check — sends a real backup right away. It is connected only when it arrives complete.", "make a backup — it goes by itself when that many days have passed and you open the app, if something changed. Without internet it waits.", "restore from Drive — choose a backup by date and it replaces everything in the app.", "The switch only stops the backup. The address and password stay.", "On a new phone connect with the same address and password, then restore a backup."],
-  backup: ["The backup keeps all projects and notes in one file.", "auto to Google Drive — the safest, you need not think about it.", "share backup — sends it off the phone.", "export — saves it on the phone.", "import — brings the data back. The current state is saved first by itself.", "export folder — export goes straight into it. The last 3 are kept."],
+  drive: ["The backup goes to your Google Drive through a small script on your account.", "connect and check — sends a real backup right away. It is connected only when it arrives complete.", "forget address and password — deletes them from the phone. Backups on Drive stay.", "On a new phone connect with the same address and password, then restore a backup."],
+  backup: ["The backup keeps all projects and notes in one file. It can be on the phone, on Google Drive or in both places.", "The number of days at the top applies to both places. A backup is made when you open the app after that time, if something changed.", "The switch only stops the backup. The folder, address and password stay.", "back up, share, send, check — work right away.", "check the backup on Drive — downloads and compares it. It does not change your data.", "restore — choose a backup by date and it replaces everything in the app.", "The last 3 are kept on the phone, and all from the last month on Drive."],
   ai: ["AI reads expenses and receipts and answers questions with your own free Google key.", "model — does all AI work. Flash-Lite is faster, Flash is stronger.", "cost — what it would cost on the paid tier."],
   err: ["Errors that happened on this phone are recorded here.", "Copy — copies the log so you can send it."],
   note: ["Notes belong only to this project.", "Tap — opens the note.", "Swipe left — moves it to the trash."],
@@ -5695,7 +5751,7 @@ const GUIDE = { 'sr-RS': [
     ["key", "AI ključ i trošak", "AI radi preko tvog besplatnog Google ključa. Bez njega trošak upisuješ sam, a čitanje računa i razgovor ne rade.", "Otvori Podešavanja → AI obrada. Uputstvo sa slikama te vodi kroz tri koraka.", "Ključ ostaje samo na ovom telefonu i ne ide u rezervnu kopiju.", "# Model", "Gemini 3.5 Flash-Lite je brz i jeftin. Gemini 3.8 Flash je jači i sporiji.", "Ako izabrani model ne odgovori, uskače drugi.", "# Trošak", "Na istom ekranu piše broj obrada i koliko bi koštale na plaćenom nivou.", "Na besplatnom nivou obrada ništa ne košta."]
   ]],
   ["Sigurnost i podešavanja", [
-    ["backup", "Rezervna kopija", "Podaci su samo na ovom telefonu. U Chrome-u nestaju kad obrišeš podatke sajta troskovi.github.io, a u Android aplikaciji kad nju obrišeš.", "Zato redovno čuvaj kopiju: Podešavanja → rezervna kopija.", "„podeli kopiju“ je šalje na Google Drive ili mejlom. Tako nije samo na telefonu.", "„izvezi“ je čuva na telefonu, a „uvezi“ vraća podatke iz nje.", "# Sama na Google Drive", "Kad jednom povežeš aplikaciju sa Drive-om, kopija ide sama jednom u 7 dana, ako se nešto promenilo. Broj dana upisuješ sam, od 1 do 365.", "Ode kad otvoriš aplikaciju posle tog roka, a „pošalji sada“ je šalje odmah.", "Za to treba mala skripta na tvom Google nalogu. Upišeš njenu adresu i lozinku i dodirneš „poveži i proveri“.", "Zeleno „stigla“ znači da je na Drive stigla cela. Ako nije, piše zašto, a aplikacija pokušava ponovo.", "Kopije su u fascikli „Kopije aplikacija“, pa „Troškovi“. Ostaju sve iz poslednjih mesec dana, a uvek najmanje 3.", "Prekidač „pravi kopiju sama“ je zaustavlja i ponovo pokreće. Adresa, lozinka i broj dana ostaju. Briše ih samo „zaboravi adresu i lozinku“.", "# Sama na telefon", "U Android aplikaciji „sama na telefon“ čuva kopiju u fasciklu koju izabereš. Vraćaš je preko „uvezi“.", "Kopija na telefonu ne pomaže ako telefon izgubiš, zato neka i Drive ostane uključen.", "# Vraćanje sa Drive-a", "„vrati sa Drive-a“ pokaže sve kopije po datumu, a najnovija je već označena. Izaberi jednu i dodirni „vrati“.", "Vraćanje zamenjuje sve u aplikaciji. Ako ti treba i sadašnje stanje, prvo dodirni „pošalji sada“.", "Dok se kopija ne preuzme cela, ništa se ne menja.", "# Nov telefon", "Upiši istu adresu i lozinku, dodirni „poveži i proveri“, pa „vrati sa Drive-a“.", "# Fascikla i podsetnik", "„fascikla za izvoz“: izvoz ide pravo u nju i tu ostaju poslednje 3 kopije.", "Kad dugo nema kopije, gore se pojavi crvena traka. Broj dana biraš sam, a početno je 7.", "# Pogrešan uvoz", "Pre uvoza se trenutno stanje samo sačuva u fajl „troskovi-pre-uvoza“ sa datumom.", "Uvezi taj fajl i sve je kao pre.", "# Šta nije u kopiji", "Korpa, AI ključ i lozinka za Drive ne idu u kopiju. Beleške idu.", "Ako piše „NIJE SAČUVANO!“, telefon nije upisao podatke, najčešće zbog punog prostora."],
+    ["backup", "Rezervna kopija", "Podaci su samo na ovom telefonu. U Chrome-u nestaju kad obrišeš podatke sajta troskovi.github.io, a u Android aplikaciji kad nju obrišeš.", "Zato redovno čuvaj kopiju: Podešavanja → rezervna kopija. Na tom ekranu svako mesto ima svoj okvir.", "# Koliko često", "Upiši broj dana, od 1 do 365, i dodirni „sačuvaj“. Važi i za telefon i za Google Drive.", "Kopija se napravi sama kad otvoriš aplikaciju posle tog roka, ako se nešto promenilo.", "Ako se ništa ne pravi samo, posle toliko dana bez kopije gore se pojavi crvena traka.", "# Na telefonu", "U Android aplikaciji izaberi fasciklu i kopija se pravi sama u nju. Ostaju poslednje 3.", "„napravi sada na telefonu“ je napravi odmah, a „pošalji kopiju nekome“ je šalje mejlom ili porukom.", "Kopija na telefonu ne pomaže ako telefon izgubiš, zato neka i Drive ostane uključen.", "# Na Google Drive-u", "Za to treba mala skripta na tvom Google nalogu. Dodirni „poveži Google Drive“, upiši njenu adresu i lozinku, pa „poveži i proveri“.", "„pošalji sada na Drive“ šalje kopiju odmah. Zelena kvačica znači da je stigla cela. Ako nije, piše zašto, a aplikacija pokušava ponovo.", "„proveri kopiju na Drive‑u“ preuzme poslednju kopiju i uporedi je. Podatke u aplikaciji ne menja.", "Kopije su u fascikli „Kopije aplikacija“, pa „Troškovi“. Ostaju sve iz poslednjih mesec dana, a uvek najmanje 3.", "# Prekidači", "„pravi sama na telefonu“ i „šalji sama na Drive“ zaustavljaju i ponovo pokreću kopiju, svaki za svoje mesto. Ništa ne brišu.", "Adresu i lozinku briše samo „zaboravi adresu i lozinku“.", "# Vraćanje", "„vrati sa telefona“ i „vrati sa Google Drive‑a“ pokažu kopije po datumu, a najnovija je već označena. Izaberi jednu i dodirni „vrati“.", "Vraćanje zamenjuje sve u aplikaciji. Ako ti treba i sadašnje stanje, prvo napravi novu kopiju.", "Dok se kopija ne pročita cela, ništa se ne menja.", "# Iz fajla", "„vrati iz drugog fajla“ vraća kopiju koju ti je neko poslao. U Chrome-u „vrati sa telefona“ odmah traži fajl.", "Pre toga se trenutno stanje samo sačuva u fajl „troskovi-pre-uvoza“ sa datumom. Ako je bio pogrešan fajl, vrati taj.", "# Nov telefon", "Upiši istu adresu i lozinku, dodirni „poveži i proveri“, pa „vrati sa Google Drive‑a“.", "# Šta nije u kopiji", "Korpa, AI ključ i lozinka za Drive ne idu u kopiju. Beleške idu.", "Ako piše „NIJE SAČUVANO!“, telefon nije upisao podatke, najčešće zbog punog prostora."],
     ["excel", "Excel", "Podešavanja → Excel čuva otvoren projekat kao tabelu ili uvozi tabelu.", "U Android aplikaciji „podeli Excel“ šalje tabelu na Viber, WhatsApp, mejl ili Drive.", "Tabela se uvozi u ovaj ili u nov projekat.", "Red čiji datum ne postoji ili nije prepoznat dobija današnji. Obaveštenje kaže koliko ih je."],
     ["look", "Jezik, tema i slova", "Jezik aplikacije je srpski ili engleski. Na njemu su i opisi troškova koje piše AI.", "Tema menja izgled. Ima ih pet, a promena se vidi odmah.", "Veličina fonta je obična, veća ili najveća. Pamti se posebno za svaku temu.", "Podaci o projektu i Excel važe samo za otvoren projekat. Ostala podešavanja važe za sve."],
     ["ver", "Nova verzija i greške", "Broj verzije piše na dnu Podešavanja.", "Nova verzija se preuzme sama kad otvoriš aplikaciju ili joj se vratiš, i ekran se osveži.", "Ako tada nešto radiš, ne prekida te. Obaveštenje kaže da je stigla, a dodir na njega osvežava.", "Ako se desi greška, ispod verzije piše crveno koliko ih je.", "Dodir otvara dnevnik grešaka, a „Kopiraj“ ga kopira da ga pošalješ."]
@@ -5736,7 +5792,7 @@ const GUIDE = { 'sr-RS': [
     ["key", "AI key and cost", "AI works with your own free Google key. Without it you enter expenses yourself, and receipt reading and the chat do not work.", "Open Settings → AI processing. A picture guide takes you through three steps.", "The key stays only on this phone and is not in the backup.", "# Model", "Gemini 3.5 Flash-Lite is fast and cheap. Gemini 3.8 Flash is stronger and slower.", "If the chosen model does not answer, the other one steps in.", "# Cost", "The same screen shows the number of jobs and what they would cost on the paid tier.", "On the free tier processing costs nothing."]
   ]],
   ["Safety and settings", [
-    ["backup", "Backup", "Your data is only on this phone. In Chrome it is gone if you clear the site data of troskovi.github.io, and in the Android app if you uninstall it.", "So save a backup regularly: Settings → backup.", "“share backup” sends it to Google Drive or by email. That way it is not only on the phone.", "“export” saves it on the phone, and “import” brings the data back from it.", "# Auto to Google Drive", "Once the app is connected to Drive, a backup goes by itself every 7 days, if something changed. You enter the number of days yourself, from 1 to 365.", "It goes when you open the app after that time, and “send now” sends it right away.", "It needs a small script on your Google account. Enter its address and password and tap “connect and check”.", "Green “arrived” means the whole backup is on Drive. If not, it says why, and the app tries again.", "Backups are in the folder “Kopije aplikacija”, then “Troškovi”. All from the last month stay, and always at least 3.", "The switch “back up by itself” stops it and starts it again. The address, password and days stay. Only “forget address and password” deletes them.", "# Auto to phone", "In the Android app, “auto to phone” saves a backup in a folder you choose. Restore it with “import”.", "A backup on the phone does not help if you lose the phone, so keep Drive on too.", "# Restoring from Drive", "“restore from Drive” shows all backups by date, with the latest already selected. Choose one and tap “restore”.", "Restoring replaces everything in the app. If you also need the current state, tap “send now” first.", "Nothing changes until the whole backup is downloaded.", "# New phone", "Enter the same address and password, tap “connect and check”, then “restore from Drive”.", "# Folder and reminder", "“export folder”: export goes straight into it, and the last 3 backups stay there.", "When there is no backup for a long time, a red bar appears at the top. You choose the number of days; it starts at 7.", "# Wrong import", "Before an import the current state is saved by itself to a “troskovi-pre-uvoza” file with the date.", "Import that file and everything is as before.", "# What is not in the backup", "The trash, the AI key and the Drive password are not in the backup. Notes are.", "If it says “NOT SAVED!”, the phone did not write the data, usually because storage is full."],
+    ["backup", "Backup", "Your data is only on this phone. In Chrome it is gone if you clear the site data of troskovi.github.io, and in the Android app if you uninstall it.", "So save a backup regularly: Settings → backup. On that screen each place has its own frame.", "# How often", "Enter the number of days, from 1 to 365, and tap “save”. It applies to both the phone and Google Drive.", "A backup is made by itself when you open the app after that time, if something changed.", "If nothing is automatic, a red bar appears at the top after that many days without a backup.", "# On the phone", "In the Android app choose a folder and backups are made in it automatically. The last 3 stay.", "“back up now on the phone” makes one right away, and “send the backup to someone” sends it by email or message.", "A backup on the phone does not help if you lose the phone, so keep Drive on too.", "# On Google Drive", "It needs a small script on your Google account. Tap “connect Google Drive”, enter its address and password, then “connect and check”.", "“send now to Drive” sends a backup right away. A green check means it arrived complete. If not, it says why, and the app tries again.", "“check the backup on Drive” downloads the last backup and compares it. It does not change the data in the app.", "Backups are in the folder “Kopije aplikacija”, then “Troškovi”. All from the last month stay, and always at least 3.", "# Switches", "“automatic on the phone” and “automatic to Drive” stop and restart the backup, each for its own place. They delete nothing.", "Only “forget address and password” deletes the address and password.", "# Restoring", "“restore from the phone” and “restore from Google Drive” show backups by date, with the latest already selected. Choose one and tap “restore”.", "Restoring replaces everything in the app. If you also need the current state, make a new backup first.", "Nothing changes until the whole backup is read.", "# From a file", "“restore from another file” restores a backup someone sent you. In Chrome “restore from the phone” asks for a file right away.", "Before that the current state is saved by itself to a “troskovi-pre-uvoza” file with the date. If it was the wrong file, restore that one.", "# New phone", "Enter the same address and password, tap “connect and check”, then “restore from Google Drive”.", "# What is not in the backup", "The trash, the AI key and the Drive password are not in the backup. Notes are.", "If it says “NOT SAVED!”, the phone did not write the data, usually because storage is full."],
     ["excel", "Excel", "Settings → Excel saves the open project as a spreadsheet or imports one.", "In the Android app, “share Excel” sends the spreadsheet to Viber, WhatsApp, email or Drive.", "A spreadsheet is imported into this project or a new one.", "A row whose date does not exist or is not recognized gets today’s date. The notice says how many there were."],
     ["look", "Language, theme and text", "The app language is Serbian or English. AI also writes the expense descriptions in it.", "The theme changes the look. There are five, and the change shows right away.", "Text size is normal, larger or largest. It is remembered separately for each theme.", "Project details and Excel apply only to the open project. Other settings apply to all."],
     ["ver", "New version and errors", "The version number is at the bottom of Settings.", "A new version downloads by itself when you open the app or come back to it, and the screen refreshes.", "If you are doing something, it does not interrupt you. A notice says it is here, and tapping it refreshes.", "If an error happens, a red count appears below the version.", "Tapping it opens the error log, and “Copy” copies it so you can send it."]
@@ -5798,30 +5854,9 @@ function openSettingsSub(which){
   } else if(which==='backup'){
     title = t('tile_backup');
     body =
-      '<div class="set-group">'+t('gd_grp')+'</div><div class="settings-card">'+
-      '<button class="settings-row" onclick="gdOpen()"><span class="row-icon">'+ic('☁️','sUp')+'</span><span class="row-label">'+t('gd_title')+'<small id="gdRowSt">'+gdRowHtml()+'</small></span><span class="chevron">›</span></button>'+
-      (_telIma ? '<button class="settings-row" onclick="telOpen()"><span class="row-icon">'+ic('📱','sFolder')+'</span><span class="row-label">'+t('tel_title')+'<small id="telRowSt">'+telRowHtml()+'</small></span><span class="chevron">›</span></button>' : '')+'</div>'+
-      '<div class="settings-hint">'+(_telIma ? t('tel_hint') : t('gd_hint').replace('{x}', gdEvTx(gdEvery())))+'</div>'+
-      '<div class="set-group">'+t('bk_man')+'</div><div class="settings-card">'+
-      (canShareBackup() ? '<button class="settings-row" onclick="shareBackup()"><span class="row-icon">'+ic('📤','sShare')+'</span><span class="row-label">'+t('backup_share')+'</span><span class="chevron">›</span></button>' : '')+
-      '<button class="settings-row" onclick="exportBackup()"><span class="row-icon">'+ic('💾','sDown')+'</span><span class="row-label">'+t('backup_export')+'</span><span class="chevron">›</span></button>'+
-      '<button class="settings-row" onclick="triggerImportBackup()"><span class="row-icon">'+ic('📂','sUp')+'</span><span class="row-label">'+t('backup_import')+'</span><span class="chevron">›</span></button>'+
-      (backupDirSupported() ?
-        '<button class="settings-row" onclick="chooseBackupDir()"><span class="row-icon">'+ic('📁','sFolder')+'</span><span class="row-label">'+t('bdir_title')+'<small id="backupDirName">'+escapeHtml(backupDirHandle ? backupDirHandle.name : t('bdir_none'))+'</small></span><span class="chevron">›</span></button>'+
-        '<button class="settings-row" id="backupDirForget" onclick="forgetBackupDir()"'+(backupDirHandle?'':' style="display:none"')+'><span class="row-icon">'+ic('↩️','sRestore')+'</span><span class="row-label">'+t('bdir_forget')+'</span><span class="chevron">›</span></button>' : '')+
-      '</div>'+
-      '<input type="file" id="backupFileInput" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="handleImportFile(this)">'+
-      '<div class="set-group">'+t('bk_rem')+'</div><div class="settings-card">'+
-      '<div class="settings-field"><label for="backupIntervalInput">'+t('backup_interval_label')+'</label><input type="text" inputmode="numeric" id="backupIntervalInput" value="'+getBackupIntervalDays()+'" oninput="saveBackupInterval(this.value)" autocomplete="off"></div>'+
-      '</div>'+
-      '<div class="settings-hint">'+t(telSama() ? 'tel_rem' : gdSama() ? 'gd_rem' : 'backup_interval_hint')+'</div>'+
-      (gdSama() || telSama() ? '' : '<div class="settings-hint" id="lastBackupHint">'+t('last_backup_label')+': '+lastBackupDisplay()+'</div>')+
-      '<div class="settings-hint" id="persistHint">'+persistHintHtml()+'</div>';
-  } else if(which==='tel'){
-    title = t('tel_title');
-    body = '<div id="telBody">'+telBodyHtml()+'</div>';
+      kopBodyHtml();
   } else if(which==='drive'){
-    title = t('gd_title');
+    title = t(gdOn() ? 'kop_adrl' : 'kop_pov');
     body = '<div id="gdBody">'+gdBodyHtml()+'</div>';
   } else if(which==='font'){
     title = t('tile_font');
@@ -5867,7 +5902,6 @@ function settingsBackDomOnly(){
 /* strelica ‹ i "otkaži" na pod-ekranu */
 function settingsBack(){
   if(_aiStk.length){ aiLvlDom(); popOverlayEntry(aiLvlDom); return; }
-  if(_gdForm && gdOn()){ gdEditDom(); popOverlayEntry(gdEditDom); return; }
   if(_gdLvl){ gdLvlDom(); popOverlayEntry(gdLvlDom); return; }
   if(_setDirect){ closeModal(); return; }   /* v95 */
   if(_aiFrom){ closeModal(); return; }   /* AI otvoren iz provere: nazad tačno tamo */
@@ -5927,7 +5961,7 @@ async function aiTryKey(v){
   if(from){ closeModal(); afterBack(from); return; }
   const n = dropSubLvl(); _aiStage = 'main'; aiDraw(); if(n) programmaticHistoryGo(n);
 }
-function dropSubLvl(){ let n = 0; _gdLvl = _gdForm = false; [gdEditDom, gdLvlDom].forEach(f=>{ const i = overlayStack.lastIndexOf(f); if(i>=0){ overlayStack.splice(i,1); n++; } }); while(_aiStk.length){ _aiStk.pop(); const i = overlayStack.lastIndexOf(aiLvlDom); if(i>=0){ overlayStack.splice(i,1); n++; } } return n; }
+function dropSubLvl(){ let n = 0; _gdLvl = false; [gdLvlDom].forEach(f=>{ const i = overlayStack.lastIndexOf(f); if(i>=0){ overlayStack.splice(i,1); n++; } }); while(_aiStk.length){ _aiStk.pop(); const i = overlayStack.lastIndexOf(aiLvlDom); if(i>=0){ overlayStack.splice(i,1); n++; } } return n; }
 /* prozor sa objašnjenjem i dva dugmeta → Promise<bool>; „nazad“ = ne */
 let _aiAskEnd = null;
 function aiAskDom(){ const b = document.getElementById('aiAskBackdrop'); if(b) b.remove(); releaseScrollLockIfNoModals(); const f = _aiAskEnd; _aiAskEnd = null; if(f) f(false); }

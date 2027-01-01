@@ -6,9 +6,12 @@ import android.content.Intent;
 import android.content.UriPermission;
 import android.database.Cursor;
 import android.net.Uri;
+import android.os.ParcelFileDescriptor;
 import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
+import android.util.Base64;
 import androidx.activity.result.ActivityResult;
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -202,6 +205,66 @@ public class SacuvajKaoPlugin extends Plugin {
             JSObject r = new JSObject();
             r.put("ime", imeFascikle(tree));
             call.resolve(r);
+        }).start();
+    }
+
+    /* v122 (APK 6): „vrati sa telefona“ — samo NAŠE kopije (troskovi-kopija-DATUM.json) iz izabrane fascikle; ništa se ne menja */
+    private boolean mozeCitanje(String uri) {
+        if (uri == null || uri.isEmpty()) return false;
+        for (UriPermission p : getContext().getContentResolver().getPersistedUriPermissions())
+            if (p.isReadPermission() && p.getUri().toString().equals(uri)) return true;
+        return false;
+    }
+
+    @PluginMethod
+    public void spisakFascikle(PluginCall call) {
+        final String uri = call.getString("uri");
+        if (!mozeCitanje(uri)) { JSObject r = new JSObject(); r.put("nemaPrava", true); call.resolve(r); return; }
+        new Thread(() -> {
+            try {
+                Uri tree = Uri.parse(uri);
+                JSArray l = new JSArray();
+                for (String[] d : deca(tree, DocumentsContract.getTreeDocumentId(tree))) if (d[1] != null && KOPIJA.matcher(d[1]).matches()) {
+                    JSObject o = new JSObject();
+                    o.put("ime", d[1]);
+                    l.put(o);
+                }
+                JSObject r = new JSObject();
+                r.put("fajlovi", l);
+                call.resolve(r);
+            } catch (Exception e) { call.reject("SPISAK: " + e.getMessage()); }
+        }).start();
+    }
+
+    private static final int DEO = 3 * 256 * 1024;   // deljivo sa 3: svaki deo je ceo base64
+
+    @PluginMethod
+    public void citajIzFascikle(PluginCall call) {
+        final String uri = call.getString("uri"), ime = call.getString("ime");
+        final long od = call.getInt("od", 0);
+        if (!mozeCitanje(uri) || ime == null || !KOPIJA.matcher(ime).matches()) { call.reject("PRAVO: nema prava čitanja"); return; }
+        new Thread(() -> {
+            try {
+                Uri tree = Uri.parse(uri);
+                String id = null;
+                for (String[] d : deca(tree, DocumentsContract.getTreeDocumentId(tree))) if (ime.equals(d[1])) id = d[0];
+                if (id == null) throw new Exception("NEMA_FAJLA");
+                try (ParcelFileDescriptor pfd = getContext().getContentResolver().openFileDescriptor(DocumentsContract.buildDocumentUriUsingTree(tree, id), "r")) {
+                    if (pfd == null) throw new Exception("NEMA_ULAZA");
+                    try (FileInputStream in = new FileInputStream(pfd.getFileDescriptor())) {
+                        long vel = in.getChannel().size();
+                        in.getChannel().position(od);
+                        byte[] b = new byte[(int) Math.max(0, Math.min(DEO, vel - od))];
+                        int n = 0, r;
+                        while (n < b.length && (r = in.read(b, n, b.length - n)) > 0) n += r;
+                        if (n < b.length) throw new Exception("fajl je kraći");
+                        JSObject o = new JSObject();
+                        o.put("podaci", Base64.encodeToString(b, Base64.NO_WRAP));
+                        o.put("kraj", od + n >= vel);
+                        call.resolve(o);
+                    }
+                }
+            } catch (Exception e) { call.reject("CITANJE: " + e.getMessage()); }
         }).start();
     }
 
